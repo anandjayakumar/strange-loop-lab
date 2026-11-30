@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, ChevronDown, FlaskConical } from "lucide-react";
+import { ArrowUpRight, BookOpen, ChevronDown, FlaskConical, Github } from "lucide-react";
 import { hrefFor, type VersionId } from "../lib/router";
 import { cn } from "../lib/cn";
 import { V0Lab } from "../v0/V0Lab";
@@ -167,7 +167,7 @@ export function ResearchLabPage({
         <div className="mx-auto max-w-[1560px] px-5 pt-7 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 pb-4">
             <div>
-              <div className="kicker">Interactive simulation lab · V0.1 → V0.6</div>
+              <div className="kicker">Interactive simulation lab · V0.1 → V0.6.1</div>
               <h1 className="display mt-2 text-[34px] leading-[0.98] sm:text-[44px]">
                 Six generations, <span className="italic text-lab-amber">one organism</span>
               </h1>
@@ -176,11 +176,37 @@ export function ResearchLabPage({
                 inspect the exact mechanism that was added, ablate it, and watch what the loop does
                 to survival, tracking and diagnosis.
               </p>
+              <a
+                href={hrefFor("/findings#v06-indicators")}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  onNavigate("/findings#v06-indicators");
+                }}
+                className="mt-3 inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 border-l-2 border-lab-amber pl-3 text-[11.5px] leading-relaxed text-lab-muted transition-colors hover:text-lab-text"
+              >
+                <span className="font-sans text-[8.5px] font-semibold uppercase tracking-[0.16em] text-lab-amber">New · V0.6.1</span>
+                The loop is a competence mechanism, not a survival mechanism. A one-parameter
+                safety floor matches it on survival; the loop retains fork, coherence, attribution
+                and reversal capabilities.
+                <ArrowUpRight size={11} />
+              </a>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pb-1">
-              <span className="chip">28,100 main-protocol runs</span>
+              <span className="chip">79,880 episodes · 72,300 confirmatory</span>
               <span className="chip">73 tests</span>
               <span className="chip">white-box</span>
+              <a
+                className="btn h-7 gap-1.5 px-3"
+                href="https://github.com/anandjayakumar/strange-loop-lab"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Open the Strange Loop Lab GitHub repository"
+              >
+                <Github size={12} />
+                GitHub
+                <ArrowUpRight size={10} />
+              </a>
               <span className="hidden font-serif text-[12px] italic text-lab-faint md:inline">
                 current: {meta.label} · {meta.era}
               </span>

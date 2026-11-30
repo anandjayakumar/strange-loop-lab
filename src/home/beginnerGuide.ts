@@ -234,7 +234,7 @@ Removing individual mechanisms disrupts specific behaviours, suggesting that the
 
 **5. There are real trade-offs.**
 
-The final architecture performs well on some tasks but has weaknesses in sensor attribution, reliability estimation and foraging performance.
+The final architecture performs well on some tasks but has weaknesses in sensor attribution, reliability estimation and foraging performance. A new stress test adds the most important correction: under a lying energy sense, the loop alone is capable but fragile, a one-parameter safety floor alone is viable but behaviourally inert, and the loop plus the floor is the only condition that is both. The loop is a competence mechanism, not a survival mechanism.
 
 The research also has important limitations:
 - The environment is small, deterministic and non-neural.
@@ -242,8 +242,9 @@ The research also has important limitations:
 - Shadow reliability AUROC remains below 0.75.
 - Some experiments use smaller samples: 20 seeds for the V0.5 absorption pilot and 40 paired runs for the V0.4 attention-schema recovery experiment.
 - The integrated architecture does not outperform simpler controls on every task.
+- The safety floor is a policy wrapper, not an integrated pessimistic bound; the epistemic stress test uses a constant bias plus one sign flip.
 
-The main protocol contains 28,100 runs, with 800 additional corruption probes. A separate 8,700-episode V0.6 holdout reproduces the main full-architecture results without parameter retuning.
+The main protocol contains 28,100 runs, with 800 additional corruption probes. A separate 8,700-episode V0.6 holdout reproduces the main full-architecture results without parameter retuning. The V0.6.1 stress test adds 28,500 confirmatory episodes and 7,580 calibration/pilot episodes, for 79,880 total episodes (72,300 confirmatory).
 
 And one distinction matters more than anything else:
 

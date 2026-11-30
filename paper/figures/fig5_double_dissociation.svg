@@ -71,6 +71,6 @@
 <rect x="794" y="300" width="138" height="40" fill="rgb(192,207,187)" stroke="#ffffff" stroke-width="1" />
 <text x="863" y="318" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#111111" text-anchor="middle">29.6</text>
 <line x1="224" y1="102" x2="934" y2="102" stroke="#e3e0d8" stroke-width="1" />
-<text x="28" y="392" font-family="Helvetica, Arial, sans-serif" font-size="13.3" font-weight="400" fill="#5b6169" text-anchor="start">V0.6 wins conflict coherence and fork solving; reactive control wins Gen 1–2 resources; flat blackboard wins Gen 3.</text>
+<text x="28" y="392" font-family="Helvetica, Arial, sans-serif" font-size="13.3" font-weight="400" fill="#5b6169" text-anchor="start">V0.6 wins conflict coherence and fork solving; the Gen 1–2 reactive resource advantage is not significant; the flat blackboard wins Gen 3.</text>
 <text x="28" y="410" font-family="Helvetica, Arial, sans-serif" font-size="13.3" font-weight="400" fill="#5b6169" text-anchor="start" font-style="italic">No single architecture dominates the capability profile.</text>
 </svg>

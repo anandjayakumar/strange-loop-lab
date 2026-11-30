@@ -133,14 +133,15 @@ const TOC_LABELS = [
   "Body or senses",
   "The trade-off",
   "The whole loop",
+  "Safety vs competence",
   "Conclusion",
 ];
 
 const GLANCE = [
   { icon: FlaskConical, label: "Domain", value: "Cognitive science, artificial life, self-reference" },
   { icon: Layers, label: "Method", value: "Evolutionary simulation of a self-modelling agent" },
-  { icon: BarChart3, label: "Key finding", value: "Self-reference improves adaptation but can create stable, hard-to-escape traps" },
-  { icon: CalendarDays, label: "Published", value: "Nov 19, 2026" },
+  { icon: BarChart3, label: "Key finding", value: "A safety floor buys viability; the loop buys competence. Neither is sufficient alone" },
+  { icon: CalendarDays, label: "Published", value: "Nov 30, 2026" },
   { icon: Clock3, label: "Read time", value: `~${READING_MINUTES} minutes` },
 ];
 
@@ -159,9 +160,9 @@ export function HomePage({ onNavigate }: { onNavigate: (target: string) => void 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[8.5px] font-semibold uppercase tracking-[0.2em] text-[#6d6153]">
               <span>Research narrative</span>
               <span className="text-[#b5532a]">·</span>
-              <span>Vol. 02</span>
+              <span>Vol. 03</span>
               <span className="text-[#b5532a]">·</span>
-              <span>Nov 19, 2026</span>
+              <span>Nov 30, 2026</span>
               <span className="text-[#b5532a]">·</span>
               <span>~{READING_MINUTES} min read</span>
             </div>
@@ -179,7 +180,8 @@ export function HomePage({ onNavigate }: { onNavigate: (target: string) => void 
 
             <p className="mt-5 max-w-[60ch] font-sans text-[13.5px] leading-[1.75] text-[#5d5144]">
               Six generations of a non-neural agent exploring self-modelling, metacognition, epistemic
-              traps, and the measurable trade-offs of consciousness indicators.
+              traps, and the measurable trade-offs of consciousness indicators — plus a V0.6.1 stress
+              test showing that safety and competence are different jobs.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-2.5">

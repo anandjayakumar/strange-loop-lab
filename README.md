@@ -10,21 +10,24 @@ question: **can a system learn a useful model of itself, and can that model beco
 entangled with the processes that produce it?** It does not claim that the agent is conscious.
 It does not contain an LLM, a neural-network library, a pretrained model or a backend.
 
-The repository now contains the full **V0.1–V0.6** research ladder: six opt-in engines, 281
-development conditions, an untouched V0.6 holdout, and a 16-page manuscript. The interactive
-laboratory is at **https://strangeloops.pages.dev**; the paper, figures and findings are
-reachable from `/paper` and `/findings`.
+The repository now contains the full **V0.1–V0.6** research ladder plus the **V0.6.1** stakes
+stress test: six opt-in engines, 281 development conditions, an untouched V0.6 holdout, a
+viability–competence dissociation, and a manuscript. The interactive laboratory is at
+**https://strangeloops.pages.dev**; the paper, figures and findings are reachable from `/paper`
+and `/findings`.
 
 ### Current paper
 
 > **When Self-Models Trap Themselves: Causal Ablations, Functional Dissociation, and Precision
 > Trade-Offs of Consciousness Indicators in a White-Box Agent**
 
-`paper/main.pdf` (16 pages) and `paper/arxiv/main.pdf` (14 pages). The manuscript reports
-28,100 main-protocol episodes plus 800 V0.1 corruption probes, an 8,700-episode untouched V0.6
-holdout, and 6,200 hardening episodes — **43,800 unique seeded episodes** in total. It documents
-positive results and negative results, including weak off-policy reliability discrimination
-(AUROC 0.43–0.59) and foraging advantages for flat/reactive controls.
+`paper/main.pdf` and `paper/arxiv/main.pdf`. The manuscript reports 28,100 main-protocol
+episodes, 800 V0.1 corruption probes, an 8,700-episode untouched V0.6 holdout, 6,200 hardening
+episodes and 36,080 Experiment 1 episodes — **79,880 seeded episodes** in total (72,300
+confirmatory). It documents positive and negative results, including weak off-policy reliability
+discrimination (AUROC 0.43–0.59), the Gen 1–2 null resource result, and the V0.6.1
+viability–competence dissociation: a one-parameter safety floor matches or beats the loop on
+survival, while the loop retains fork, coherence, attribution and reversal capabilities.
 
 ---
 
@@ -305,8 +308,8 @@ from **Findings** and **Paper**.
 
 ## Publication and reproducibility
 
-- **Manuscript:** `paper/main.pdf` (16 pages); arXiv source `paper/arxiv/main.pdf` (14 pages) and
-  `paper/arxiv/arxiv-submission.zip`.
+- **Manuscript:** `paper/main.pdf` (20 pages, 5 figures); arXiv source `paper/arxiv/main.pdf`
+  (17 pages) and `paper/arxiv/arxiv-submission.zip`.
 - **Title:** *When Self-Models Trap Themselves: Causal Ablations, Functional Dissociation, and
   Precision Trade-Offs of Consciousness Indicators in a White-Box Agent*.
 - **Paper page:** `/paper`; **findings:** `/findings`; **live lab:** https://strangeloops.pages.dev.
@@ -318,7 +321,11 @@ from **Findings** and **Paper**.
 | V0.6 untouched holdout | 87 | 100 | 8,700 |
 | V0.3 2×2 factorial | 8 | 100 | 800 |
 | V0.4 9-point sweep | 54 | 100 | 5,400 |
-| **Total unique** | | | **43,800** |
+| **Subtotal, confirmatory** | | | **43,800** |
+| Experiment 1 confirmatory | | | 28,500 |
+| **Subtotal, all confirmatory** | | | **72,300** |
+| Experiment 1 calibration/pilot | | | 7,580 |
+| **Total episodes run** | | | **79,880** |
 
 - **Archived release:** [10.5281/zenodo.24371773](https://doi.org/10.5281/zenodo.24371773)
   (concept DOI: [10.5281/zenodo.24371772](https://doi.org/10.5281/zenodo.24371772)).

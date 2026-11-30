@@ -37,7 +37,7 @@ const SECTIONS = [
   { id: "figures", label: "Figures", n: "02" },
   { id: "matrix", label: "Matrix", n: "03" },
   { id: "versions", label: "Deep dives", n: "04" },
-  { id: "v06-indicators", label: "V0.6 results", n: "05" },
+  { id: "v06-indicators", label: "V0.6.1 results", n: "05" },
   { id: "frameworks", label: "Theory map", n: "06" },
 ];
 
@@ -73,6 +73,14 @@ const FIGURES = [
     caption:
       "PP-1 pulse absorption against stationary MAE, with marker area encoding four-way attribution macro-F1. Absorbing the illusion buys calm at a measured cost to tracking and diagnosis; no point dominates the frontier.",
     note: "Negative result · Pareto frontier",
+  },
+  {
+    id: "fig5",
+    src: "/paper/figures/fig5_double_dissociation.svg",
+    title: "The V0.6 functional dissociation",
+    caption:
+      "Conflict coherence, fork solving and resources across the held-out suites. V0.6 wins coherence and fork solving; the reactive control is numerically higher in Gen 1–2 but the paired difference is not significant; the flat blackboard wins Gen 3.",
+    note: "V0.6 · adversarial controls",
   },
 ];
 
@@ -180,7 +188,7 @@ export function FindingsPage({
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="label text-lab-amber">Findings</span>
             <span className="font-serif text-[13px] italic text-lab-faint">
-              cross-version scientific record · V0.1 → V0.6
+              cross-version scientific record · V0.1 → V0.6.1
             </span>
           </div>
           <a
@@ -216,17 +224,20 @@ export function FindingsPage({
                 when an agent learns a model of its own body (M₁) and then a second-order model of when
                 that model can be trusted (M₂), do those models <em className="text-lab-text">causally</em>{" "}
                 change what it does, what it learns and whether it survives? Across six architectures
-                and 28,100 main-protocol paired runs (28,900 including the 800 V0.1 corruption
-                probes), the answer is conditional. A self-model is behaviourally inert
-                when errors are cheap, harmful when doubt is symmetric, and decisive when the agent can
-                act on an asymmetric, risk-sensitive estimate of its own reliability. The same loop that
-                makes the model useful — trusting it enough to act — is what makes it hard to correct.
+                and 79,880 episodes (72,300 confirmatory), the answer is conditional. A self-model is
+                behaviourally inert when errors are cheap, harmful when doubt is symmetric, and decisive
+                when the agent can act on an asymmetric, risk-sensitive estimate of its own reliability.
+                The same loop that makes the model useful — trusting it enough to act — is what makes it
+                hard to correct. A new V0.6.1 stress test adds the missing piece: the loop is a
+                competence mechanism, not a survival mechanism. A one-parameter safety floor matches or
+                beats it on survival; the loop retains the fork, coherence, attribution and reversal
+                capabilities. The two jobs have to be engineered separately, then composed.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-lab-line pt-3">
                 {[
                   ["6", "architectures"],
                   ["100", "paired seeds"],
-                  ["14", "findings"],
+                  ["17", "findings"],
                   ["0", "consciousness claims"],
                 ].map(([value, label]) => (
                   <div key={label} className="flex items-baseline gap-2">
@@ -279,6 +290,7 @@ export function FindingsPage({
                   "Four-way causal failure attribution from action-conditioned MOVE/REST contrasts.",
                   "Escape from self-fulfilling belief traps via decision-value-of-information probing.",
                   "Attention-schema recovery from post-glitch precision perseveration (AST-1).",
+                  "A viability–competence dissociation: a one-parameter safety floor matches the loop on survival, while the loop retains fork, coherence, attribution and reversal capabilities.",
                 ].map((item) => (
                   <li key={item} className="flex gap-3 text-[13px] leading-[1.65] text-lab-muted">
                     <span className="mt-[9px] h-[5px] w-[5px] shrink-0 rounded-full bg-lab-green" />
@@ -300,6 +312,7 @@ export function FindingsPage({
                   "A free-lunch Pareto improvement: top-down illusion absorption has a measured cost to tracking and attribution.",
                   "A contextual meta-model that transfers to survival when the failure is uniform (the Goodhart gap).",
                   "Universal trap escape: V0.5 reached 80% because some agents hit a genuine energy plateau.",
+                  "That the loop is a survival mechanism: under epistemic stakes a one-parameter floor matches or beats it, and the loop adds nothing on top of the floor.",
                 ].map((item) => (
                   <li key={item} className="flex gap-3 text-[13px] leading-[1.65] text-lab-muted">
                     <span className="mt-[9px] h-[5px] w-[5px] shrink-0 rounded-full bg-lab-red" />
@@ -312,11 +325,11 @@ export function FindingsPage({
 
           <blockquote className="mt-12 border-l-2 border-lab-amber pl-6">
             <p className="font-serif text-[22px] leading-[1.35] text-lab-text sm:text-[26px]">
-              The central finding is a trade-off, not a triumph: once an agent trusts a prior enough
-              to absorb a sensory lie, it is slower to track the truth and harder to diagnose.
+              The central finding is a division of labour, not a triumph: a safety floor buys
+              viability, the loop buys competence, and neither is sufficient alone.
             </p>
             <footer className="mt-3 label">
-              the trade-off is measured, not argued
+              V0.6.1 · the loop survives only when it is not asked to keep itself alive
             </footer>
           </blockquote>
         </section>
@@ -326,7 +339,7 @@ export function FindingsPage({
           <SectionHead
             n="01"
             tag="findings"
-            title="Fourteen discoveries across six versions"
+            title="Seventeen discoveries across six versions"
             subtitle="Each entry carries a plain-English account and the exact statistical record behind it. Switch the reading layer; the audit line is always the trail back to the report."
             right={
               <div className="inline-flex gap-0.5 rounded-full border border-lab-line2 p-0.5">
@@ -366,7 +379,7 @@ export function FindingsPage({
           <SectionHead
             n="02"
             tag="publication figures"
-            title="Four figures, every value recomputed"
+            title="Five figures, every value recomputed"
             subtitle="The paper's vector figures are rendered here from the same per-seed JSON used by the reports. Open any figure at full size to inspect the plotted values."
           />
           <div className="grid grid-cols-1 gap-x-12 gap-y-12 xl:grid-cols-2">
@@ -478,7 +491,9 @@ export function FindingsPage({
           <p className="mt-3 max-w-[80ch] font-serif text-[12px] italic leading-relaxed text-lab-faint">
             Values are from each version&rsquo;s report at the 100-seed protocol. V0.5 figures use the
             100-seed run unless marked pilot; V0.6 figures use the 100-seed validation (8,700
-            episodes). &ldquo;—&rdquo; means the mechanism did not exist in that version.
+            episodes). V0.6.1 adds 28,500 confirmatory episodes and the viability–competence
+            dissociation; it is reported in the V0.6.1 section rather than as a new matrix column.
+            &ldquo;—&rdquo; means the mechanism did not exist in that version.
           </p>
         </section>
 
@@ -638,8 +653,8 @@ export function FindingsPage({
         <section id="v06-indicators" className="mt-20 scroll-mt-32">
           <SectionHead
             n="05"
-            tag="V0.6"
-            title="Unified architecture: indicator properties under adversarial control"
+            tag="V0.6.1"
+            title="Unified architecture: competence under adversarial control, viability under a floor"
             subtitle="Four competing modules, a capacity-limited workspace, global broadcast, a higher-order monitor, an attention schema and a bounded cognitive rollout — each independently ablated and compared with four matched-compute controls."
           />
 
@@ -660,8 +675,12 @@ export function FindingsPage({
                 the original null: the recurrent loop is load-bearing, taking single-tick absorption to 0.814
                 against 0.290 without it. The costs remain explicit: confidence calibration stays
                 below target under energy-channel corruption, attribution is weak for shared
-                degradation, and the architecture loses to simpler controls on two of three
-                unseen-environment suites.
+                degradation, and the significant resource losses are standard shift and conflict. In
+                the held-out maps the apparent reactive advantage is not significant. The V0.6.1
+                stress test then separates viability from competence: a one-parameter safety floor
+                matches or beats the loop on survival, while the loop retains the fork, coherence,
+                attribution and reversal capabilities. The loop plus the floor is the only condition
+                that is both alive and competent.
               </p>
               <div className="mt-6 flex flex-wrap gap-2.5">
                 <a
@@ -687,6 +706,10 @@ export function FindingsPage({
                   ["0.051", "conflict thrash", "vs 0.356 without bottleneck"],
                   ["19", "ticks to recover", "vs 256 without AST"],
                   ["0.502", "4-way macro-F1", "vs 0.000 without HOT"],
+                  ["+50–69 pp", "full vs reflex", "epistemic E3–E4 survival"],
+                  ["+22–48 pp", "floor vs full", "the floor wins on survival"],
+                  ["90%", "fork solved", "loop + floor at E3"],
+                  ["2", "ticks to detect", "reversal, loop + floor"],
                 ].map(([value, label, note]) => (
                   <div key={label} className="bg-lab-panel px-4 py-4">
                     <div className="num text-[28px] leading-none text-lab-text">{value}</div>

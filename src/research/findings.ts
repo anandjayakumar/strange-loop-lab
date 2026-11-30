@@ -44,11 +44,11 @@ export const DISCOVERIES: Discovery[] = [
     title: "Self-modeling only matters when life has cliffs",
     version: "v02",
     plain:
-      "In the forgiving V0.1 world, an agent that never learns anything about itself survives and forages about as well as one that does — its hand-set priors are good enough. Put the same agent near a metabolic cliff, where small prediction errors kill, and the learned self-model becomes decisive. A model of the self is only worth its cost when being wrong is expensive.",
+      "In the forgiving V0.1 world, an agent that never learns anything about itself survives and forages about as well as one that does — its hand-set priors are good enough. Put the same agent near a metabolic cliff, where small prediction errors kill, and the learned self-model becomes decisive. A model of the self is only worth its cost when being wrong is expensive. Push further and the frozen model is worse than having no self-model at all: a stale model keeps issuing confident wrong advice, while a model-free controller simply reacts.",
     stats:
-      "V0.1: frozen-self 64.6 resources vs learned 61.0 (paired −3.5, p = 0.057); frozen-world 76.6 vs learned 62.9; no-world 28.2 vs learned 61.7 (p < 0.001). Under V0.2 harsh dynamics: frozen-self 22.4 vs learned 32.4 (+10.0 versus frozen), 100/100 survival in both. The sign of the self-model's value reverses between the two worlds.",
+      "V0.1: frozen-self 64.6 resources vs learned 61.0 (paired −3.5, p = 0.057); frozen-world 76.6 vs learned 62.9; no-world 28.2 vs learned 61.7 (p < 0.001). Under V0.2 harsh dynamics: frozen-self 22.4 vs learned 32.4 (+10.0 versus frozen), 100/100 survival in both. V0.1 harshness ladder (holdout 10001–10100, 1,600 ticks): benign 100% vs 100% survival (frozen even forages more, +0.36 R/100, p = 0.0027); near-lethal 89% vs 100%; lethal 4% vs 100%, while a no-self-model controller survives 100%. Meta-on 97% vs meta-off 100% (p = 0.25). The sign of the self-model's value reverses between the two worlds.",
     evidence:
-      "The V0.1 ablation shows self-modeling is behaviourally inert in a benign world and only changes survival under cliff pressure. The V0.2 result reverses V0.1's sign.",
+      "The V0.1 ablation shows self-modeling is behaviourally inert in a benign world and only changes survival under cliff pressure. The V0.2 result reverses V0.1's sign; the V0.6.1 harshness ladder shows that a frozen model is worse than no model when errors are lethal.",
     tone: "good",
   },
   {
@@ -171,7 +171,7 @@ export const DISCOVERIES: Discovery[] = [
   },
   {
     id: "bottleneck",
-    index: 6,
+    index: 11,
     title: "A capacity-limited workspace prevents policy thrashing",
     version: "v06",
     plain:
@@ -184,7 +184,7 @@ export const DISCOVERIES: Discovery[] = [
   },
   {
     id: "fork",
-    index: 7,
+    index: 12,
     title: "A probe is only worth paying for if the future self can use it",
     version: "v06",
     plain:
@@ -197,7 +197,7 @@ export const DISCOVERIES: Discovery[] = [
   },
   {
     id: "routing",
-    index: 8,
+    index: 13,
     title: "Second-order monitoring protects the model it monitors",
     version: "v06",
     plain:
@@ -210,7 +210,7 @@ export const DISCOVERIES: Discovery[] = [
   },
   {
     id: "rpt-load-bearing",
-    index: 9,
+    index: 14,
     title: "Within-tick recurrence is what absorbs the lie",
     version: "v06",
     plain:
@@ -219,6 +219,45 @@ export const DISCOVERIES: Discovery[] = [
       "V0.6 ambiguous-glitch suite, 100 seeds: absorption 0.814 [0.782, 0.842] with K=3 vs 0.290 [0.258, 0.324] with K=1 (+0.524 [0.482, 0.567], dz 2.38, Holm p = 0.0020); stationary MAE 1.431 vs 1.446 (full better by 0.015, dz −0.30, p = 0.0030). Against matched feedforward, full wins MAE (−0.022, dz −0.43, p = 0.0005) but not absorption (+0.014, p = 0.558).",
     evidence:
       "V0.6 report Table A. The earlier null result was caused by K=1 already receiving the hard outlier clamp; the revised soft K=1 pass removes that pre-emption.",
+    tone: "good",
+  },
+  {
+    id: "stakes",
+    index: 15,
+    title: "Epistemic stakes—not scarcity—make self-modeling matter",
+    version: "v06",
+    plain:
+      "We thought the missing ingredient was simply a harsher world. It is not. Making food scarce leaves the reflex in front: nobody dies, and it still out-forages the loop. Making the body fragile makes every controller cautious, and the reflex survives by almost never moving. What breaks the reflex is a lying sense: bias, noise and staleness in the energy channel combined with a cliff that makes a wrong estimate lethal. Stakes are epistemological, not metabolic.",
+    stats:
+      "V0.6.1, Gen 1, 100 paired seeds. Scarcity (resourceGain 8): 0 deaths; reactive 6.91 vs full 5.49 R/100 (Δ −1.42 [−2.07, −0.86], p = 0.0001). Fragility F4: full 84% / 3.76, reactive 90% / 0.18, cautious floor 100% / 4.95. Epistemic E3: full 76% / 3.97, reactive 7% / 0.38; E4: full 50% / 2.44, reactive 0% / 0.24. Only the epistemic ladder produces a survival crossover.",
+    evidence:
+      "Experiment 1 calibration, confirm and holdout; `research/experiments-1/README.md`. The three axes were calibrated on disjoint seeds 21–30; the confirmatory set is 1–100 and the holdout 10001–10100.",
+    tone: "good",
+  },
+  {
+    id: "safety-floor",
+    index: 16,
+    title: "The loop is not a survival mechanism; a safety floor is",
+    version: "v06",
+    plain:
+      "Under epistemic stakes the full loop beats a naive reflex by 50–69 percentage points. That looks like vindication until you add the simplest possible safety rule: rest whenever your estimated energy falls below a fixed floor. The floor alone survives 100% of runs, matches or beats the full loop on survival, and the loop adds nothing on top of it. The loop's survival advantage was caution, and one parameter of caution is enough.",
+    stats:
+      "E3–E4, 100 paired seeds: full vs reactive +50 to +69 pp survival (p = 0.0001); cautious floor 60 vs full +22 to +48 pp and +1.7 to +2.9 R/100 (p = 0.0001). Full + floor 60 equalizes survival at 100% but does not recover throughput (−0.61 [−1.13, −0.06] at E3 Gen 1; −0.73 [−1.22, −0.21] at E3 Gen 2). The floor was tuned on seeds 21–30 and evaluated on 1–100 and 10001–10100.",
+    evidence:
+      "Experiment 1 confirm and holdout; the floor is a policy wrapper on the same self-model estimate, with no extra information or module.",
+    tone: "warn",
+  },
+  {
+    id: "competence",
+    index: 17,
+    title: "The loop's value is competence: fork, coherence, attribution",
+    version: "v06",
+    plain:
+      "The loop is not useless; it is doing a different job. A system that only survives is not a system that understands its own errors. The floor alone stays alive but probes almost no forks, has zero attribution accuracy and never notices a reversal. The loop alone does all of those things but dies. Put them together and you get the only condition that is both alive and competent: 100% survival, 90% fork solving, 0.431 attribution macro-F1 and 2-tick reversal detection.",
+    stats:
+      "Holdout 10001–10100, 100 seeds. Fork E3: full 75% / 67%, full+floor 100% / 90%, floor-only 100% / 2%, reactive 29% / 0%. Conflict E3 coherence: 0.93 / 0.85 / 0.59 / 0.87. Attribution E3 macro-F1: 0.357 / 0.431 / 0 / 0. Glitch E0 absorption: 0.81 / 0.82 / 0.29 / 0.27. Reversal E3 detection: 101 / 2 / never / never ticks.",
+    evidence:
+      "Experiment 1 capability panel (2a–2e), 100-seed confirm and 100-seed holdout. The double dissociation is the paper's constructive result: separate safety from competence, then compose them.",
     tone: "good",
   },
 ];
@@ -616,6 +655,10 @@ export const VERSIONS: VersionDetail[] = [
       { label: "Reliability AUROC (energy / shared)", value: "0.59 / 0.58", note: "target 0.75 - fail", tone: "bad" },
       { label: "PP-1 absorption (RPT / no-RPT)", value: "0.814 / 0.290", note: "p = 0.0020", tone: "good" },
       { label: "Stationary MAE", value: "1.431", note: "feedforward 1.453", tone: "good" },
+      { label: "Epistemic E4, full vs reactive", value: "50% vs 0% survival", note: "+50 pp, p = 0.0001", tone: "good" },
+      { label: "Epistemic E4, floor vs full", value: "98% vs 50% survival", note: "+48 pp, p = 0.0001", tone: "bad" },
+      { label: "Loop + floor, E3", value: "100% survival, 90% fork", note: "floor-only 2% fork", tone: "good" },
+      { label: "Scarcity / fragility", value: "no survival crossover", note: "scarcity 0 deaths; fragility passivity", tone: "bad" },
     ],
     successes: [
       "Capacity competition, broadcast, HOT, AST and AE-2 each show an ablation-based functional dissociation.",
@@ -623,16 +666,18 @@ export const VERSIONS: VersionDetail[] = [
       "HOT routing preserves first-order accuracy under sensor corruption.",
       "RPT is load-bearing: K=3 absorption 0.814 vs 0.290 at K=1.",
       "The epistemic fork is solved on 84% of runs vs 1% without AE-2.",
+      "Loop + safety floor is both viable and competent: 100% survival, 90% fork, 0.431 macro-F1, 2-tick reversal detection.",
     ],
     failures: [
       "HOT-2 shadow AUROC remains below 0.75 on every shift (self 0.46, energy 0.59, fatigue 0.43, shared 0.58).",
       "4-way attribution macro-F1 is 0.502; shared recall is 0.39.",
       "The fork solve rate is 84%, one point below the 85% target.",
       "AST recovery gain is 0.036, below the +0.04 target, although recovery latency is 19 vs 256 ticks.",
-      "Flat and reactive controls out-forage the architecture in standard shift, conflict and Gen3.",
+      "The loop alone is not viable under epistemic stakes; a one-parameter floor matches or beats it, and the loop adds nothing on top of the floor.",
+      "The Gen 1–2 reactive resource advantage is not statistically significant (Δ −2.54 [−8.25, 3.75] and −1.03 [−6.89, 4.41]).",
     ],
     verdict:
-      "A genuine ablation-based functional dissociation with one residual bottleneck: workspace competition, broadcast, recurrence, AST and cognitive rollout are load-bearing; HOT calibration and shared attribution are not yet at target, and the architecture remains a stronger instrument than a forager.",
+      "A genuine ablation-based functional dissociation and a viability–competence dissociation: workspace competition, broadcast, recurrence, AST and cognitive rollout are load-bearing for competence, but a one-parameter safety floor is load-bearing for survival. The loop is a stronger instrument than a forager, and the two jobs should be engineered separately.",
     launchMode: "four modules · workspace · HOT · cognitive rollout",
   },
 ];

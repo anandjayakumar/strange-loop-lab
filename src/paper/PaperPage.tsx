@@ -47,9 +47,10 @@ export function PaperPage({ onNavigate }: { onNavigate: (target: string) => void
               Anand Jayakumar
             </p>
             <p className="mt-3 max-w-[72ch] text-[13.5px] leading-relaxed text-lab-muted">
-              Epistemic probing, risk-sensitive metacognition and precision trade-offs in a white-box
-              self-referential agent. Six architectures, 100 paired seeds per generation, an empirically
-              observed three-way trade-off, and a unified-architecture ablation-based functional dissociation.
+              Epistemic probing, risk-sensitive metacognition, precision trade-offs and a
+              viability–competence dissociation in a white-box self-referential agent. Six
+              architectures, 79,880 seeded episodes (72,300 confirmatory), an empirically observed
+              three-way trade-off, and a unified-architecture ablation-based functional dissociation.
             </p>
           </div>
 

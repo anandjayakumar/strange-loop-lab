@@ -167,4 +167,12 @@ export const LESSON_CALLOUTS: Record<string, LessonCallout> = {
     researchVersion: "v06",
     findingsAnchor: "v06-indicators",
   },
+  "lesson-7": {
+    metric: "Loop + safety floor at epistemic E3",
+    from: "75%",
+    to: "100%",
+    detail: "survival, full loop → full loop + floor · 90% of forks solved · floor alone survives but probes 2% and has zero attribution",
+    researchVersion: "v06",
+    findingsAnchor: "v06-indicators",
+  },
 };

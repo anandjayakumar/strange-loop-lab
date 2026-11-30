@@ -24,6 +24,8 @@ Then we ran a scientific audit—and caught ourselves in a classic trap. We perf
 
 Why? Because our world was too forgiving, and we had accidentally initialized the organism’s brain with polite "designer guesses" close to the true physics. In an easy world where exhaustion carries no harsh penalty, self-knowledge is an unnecessary luxury. 
 
+But the story flips when the world is genuinely harsh. In a new stress test we added a slow metabolic drain and lowered the energy cap, food payoff and sensor quality. In the benign version, the lobotomized organism still survived every run and even ate slightly more. In the lethal version, it survived only **4 out of 100** runs while the learning organism survived all 100 — and an organism with **no self-model at all** also survived all 100. A frozen self-model is worse than no self-model: it keeps giving confident, stale advice. The value of learning is not that it beats a simple reflex; it is that it prevents the model from going stale.
+
 In **Version 0.2**, we erased all pre-programmed knowledge—forcing the organism to learn the physics of its own body from random guesses—and introduced a **"metabolic cliff."** Now, if the organism pushed itself while exhausted, it suffered severe energy collapse. Instantly, self-modeling became a matter of life and death. Organisms with a working self-model thrived, while lobotomized ones starved or collapsed. Even better, by combining the memory of its actions with its noisy internal feelings, the organism learned to estimate its true energy **more accurately than its own raw senses could feel**.
 
 ---
@@ -90,11 +92,27 @@ Even in a tiny digital creature, there is no single "perfect" brain setting. Eve
 
 The result is an **ablation-based functional dissociation**. Remove the competition and the agent thrashes between actions under conflict. Remove the broadcast and it loses binding even when the winner is unchanged. Remove the higher-order monitor and it can no longer tell whether its body, its energy sense, or its fatigue sense is wrong—and it starts rewriting its body model around a lying sensor. Remove the attention schema and it never recovers after a glitch. Remove the cognitive simulation and it refuses to pay for a diagnostic probe, because it cannot imagine that the probe will change what it knows. A conventional planner that simulates only physical states, with the same horizon, also refuses.
 
-But the same experiments produced uncomfortable negatives. Confidence calibration stayed **below target** when the energy channel itself started lying. Attribution was weak for shared degradation. A simple reactive control out-foraged the full architecture during sensor disruptions. And the architecture was out-foraged by simpler controls in all three unseen worlds (by reactive control in Gen 1–2 and by the flat blackboard in Gen 3), even while V0.6 won conflict coherence and epistemic fork solving. The loop buys real capabilities, but not a better forager—and not every elegant mechanism earns its keep. The one earlier negative that did not survive scrutiny was recurrent settling: the first V0.6 run let the one-pass filter keep a hard outlier clamp, which hid the loop's contribution. With that artefact removed, three settling passes raise one-tick illusion absorption from 0.290 to 0.814, so the loop is load-bearing after all.
+But the same experiments produced uncomfortable negatives. Confidence calibration stayed **below target** when the energy channel itself started lying. Attribution was weak for shared degradation. The significant resource losses were in standard shift and conflict; in the held-out maps the reactive advantage was not statistically significant, and the flat blackboard wins Gen 3. The loop buys real capabilities, but not a better forager—and not every elegant mechanism earns its keep. The one earlier negative that did not survive scrutiny was recurrent settling: the first V0.6 run let the one-pass filter keep a hard outlier clamp, which hid the loop's contribution. With that artefact removed, three settling passes raise one-tick illusion absorption from 0.290 to 0.814, so the loop is load-bearing after all.
+
+Then we asked a harder question: **are these capabilities enough to keep the organism alive when its senses start lying?** We added three kinds of hardship and scored death as absorbing. Making food scarce killed nobody and the reflex still foraged better. Making the body fragile just made everyone cautious: the reflex survived by almost never moving. Only a **lying energy sense**—bias, noise and staleness combined with a cliff that makes a wrong estimate lethal—created a survival crossover. There, the full loop beat the naive reflex by 50–69 percentage points.
+
+That looked like vindication until we added the simplest possible safety rule: **rest whenever your estimated energy falls below a fixed floor.** The floor alone survived 100% of runs, matched or beat the full loop on survival, and adding the loop on top of the floor bought nothing. The loop's survival advantage was caution, and one parameter of caution was enough.
 
 ---
 
-### What Did We Actually Build?
+### Lesson 7: Safety and Competence Are Different Jobs
+
+If the loop is not a survival mechanism, what is it for? We ran the four architectures through the same battery of cognitive tests and found a clean **double dissociation**.
+
+* **The loop alone is capable but fragile.** It solves 67% of the epistemic forks, reaches 0.357 attribution macro-F1 and detects a reversal in 101 ticks — but only 75% of runs survive the lying-sense condition.
+* **The safety floor alone is viable but inert.** It survives 100% of runs, but probes only 2% of forks, has zero attribution accuracy, never detects the reversal, and absorbs glitches no better than a reflex. It stays alive by resting: it collects almost no food.
+* **The loop plus the floor is both.** It survives 100% of runs, solves 90% of forks, reaches 0.431 attribution macro-F1, absorbs 0.53 of a one-tick glitch and detects a reversal in 2 ticks.
+
+The lesson is architectural, not metaphorical. A system that needs to **survive** and a system that needs to **understand its own errors** are not the same subsystem. Safety should be a hard constraint; metacognition should be free to spend the remaining budget on epistemic work. The correct engineering slogan is not "add a strange loop for robustness." It is: **separate the safety mechanism from the epistemic mechanism, then compose them.**
+
+The same pattern appears in the first version. A frozen self-model is harmless in an easy world, lethal in a harsh one, and worse than no self-model at all. The loop's value is competence — fork solving, coherence, attribution, recovery — not the ability to keep itself alive. That is a narrower claim than we originally hoped for, and a more useful one.
+
+---
 
 Did we build a conscious creature? **No—and we are emphatic about that.** Our organism has no feelings, no inner theatre, and no subjective experience. 
 

@@ -778,7 +778,7 @@ function fig5() {
 
   body.push(line(left, top - 2, left + cw * cols.length, top - 2, GRID, 1));
   body.push(
-    text(28, 392, "V0.6 wins conflict coherence and fork solving; reactive control wins Gen 1–2 resources; flat blackboard wins Gen 3.", {
+    text(28, 392, "V0.6 wins conflict coherence and fork solving; the Gen 1–2 reactive resource advantage is not significant; the flat blackboard wins Gen 3.", {
       size: 9.5,
       fill: MUTED,
     }),
