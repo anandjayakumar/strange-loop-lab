@@ -237,7 +237,7 @@ export function FindingsPage({
                 {[
                   ["6", "architectures"],
                   ["100", "paired seeds"],
-                  ["17", "findings"],
+                  [String(DISCOVERIES.length), "findings"],
                   ["0", "consciousness claims"],
                 ].map(([value, label]) => (
                   <div key={label} className="flex items-baseline gap-2">
@@ -339,7 +339,7 @@ export function FindingsPage({
           <SectionHead
             n="01"
             tag="findings"
-            title="Seventeen discoveries across six versions"
+            title={`${DISCOVERIES.length} discoveries across six versions`}
             subtitle="Each entry carries a plain-English account and the exact statistical record behind it. Switch the reading layer; the audit line is always the trail back to the report."
             right={
               <div className="inline-flex gap-0.5 rounded-full border border-lab-line2 p-0.5">
@@ -368,8 +368,13 @@ export function FindingsPage({
           />
 
           <div className="grid grid-cols-1 gap-x-14 gap-y-9 lg:grid-cols-2">
-            {DISCOVERIES.map((discovery) => (
-              <DiscoveryCard key={discovery.id} discovery={discovery} layers={layers} />
+            {DISCOVERIES.map((discovery, index) => (
+              <DiscoveryCard
+                key={discovery.id}
+                discovery={discovery}
+                layers={layers}
+                index={index + 1}
+              />
             ))}
           </div>
         </section>
@@ -938,7 +943,15 @@ export function FindingsPage({
   );
 }
 
-function DiscoveryCard({ discovery, layers }: { discovery: Discovery; layers: Layers }) {
+function DiscoveryCard({
+  discovery,
+  layers,
+  index,
+}: {
+  discovery: Discovery;
+  layers: Layers;
+  index: number;
+}) {
   const showPlain = layers !== "stats";
   const showStats = layers !== "plain";
   return (
@@ -946,7 +959,7 @@ function DiscoveryCard({ discovery, layers }: { discovery: Discovery; layers: La
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-baseline gap-3">
           <span className="display text-[26px] leading-none text-lab-line2 transition-colors group-hover:text-lab-amber">
-            {String(discovery.index).padStart(2, "0")}
+            {String(index).padStart(2, "0")}
           </span>
           <VersionBadge version={discovery.version} />
         </div>

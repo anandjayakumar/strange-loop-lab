@@ -143,7 +143,7 @@ The meta-model's reliability estimate does not scale the self-model's influence 
 \end{equation}
 where $\hat{e}$ is the estimated error and $k$ the risk gain. Near the energy cliff, the agent acts on a \emph{lower} bound of its energy estimate; away from it, it behaves close to the point estimate. This asymmetry is the whole result. Symmetric doubt removes the exhaustion warning; asymmetric pessimism keeps the warning and adds caution.
 
-Across eight regimes, meta-on beats meta-off by $\mathbf{+12.34}$ to $\mathbf{+28.82}$ resources ($dz$ 0.45--1.13, all $p<0.001$). In the standard condition the paired gain is $\mathbf{+16.26\ [10.64,21.88]}$. Severe-prior survival is 100/100 with meta on versus 93/100 with meta off. This is the loop-level contrast (meta feedback on versus off), not the isolated risk-bound effect; the $2\times2$ decomposition in \S3.5 shows the gain is not attributable to the risk bound alone. Meta-control is no longer a calibration exercise; it is a survival mechanism.
+Across eight regimes, meta-on beats meta-off by $\mathbf{+12.34}$ to $\mathbf{+28.82}$ resources ($dz$ 0.45--1.13, all $p<0.001$). In the standard condition the paired gain is $\mathbf{+16.26\ [10.64,21.88]}$. Severe-prior survival is 100/100 with meta on versus 93/100 with meta off. This is the loop-level contrast (meta feedback on versus off), not the isolated risk-bound effect; the $2\times2$ decomposition in \S3.5 shows the gain is not attributable to the risk bound alone. Within V0.3's regime, meta-control shifts from a calibration exercise to a survival aid---a claim \S7 stress-tests against a one-parameter safety floor under harsh epistemic stakes.
 
 \subsection{Skill-gated world model and temporal attribution}
 
@@ -454,9 +454,8 @@ reactive / 1\% MPC / 73\% flat / 31\% feedforward) and conflict coherence (0.915
 flat / 0.831 reactive). The significant resource losses are standard shift ($-17.38\
 [-21.81,-13.81]$ resources) and conflict ($-11.30\ [-14.67,-7.79]$); in the held-out maps the
 apparent reactive advantage is not significant (Gen~1 $-2.54\ [-8.25,3.75]$; Gen~2
-$-1.03\ [-6.89,4.41]$). Flat and reactive controls do not out-forage the architecture in Gen~3
-either: the flat blackboard does (47.5 vs 32.7), while the reactive control collapses to 2.7
-resources. The architecture is a stronger instrument, not a better forager.
+$-1.03\ [-6.89,4.41]$). In Gen~3, the reactive control collapses to 2.7 resources, while the
+flat blackboard out-forages V0.6 (47.5 vs 32.7). The architecture is a stronger instrument, not a better forager.
 
 \subsection{Untouched holdout replication}
 
@@ -562,8 +561,8 @@ attribution cells report macro-F1 across the four disruption classes.}
 \toprule
 Test & Full & Full + floor 60 & Floor only & Reactive \\
 \midrule
-Fork E0, probe / solved & 95 / 75 & 100 / 96 & 100 / 0 & 100 / 2 \\
-Fork E3, probe / solved & 75 / 67 & 100 / 90 & 100 / 2 & 29 / 0 \\
+Fork E0, solved (\%) & 95 / 75 & 100 / 96 & 100 / 0 & 100 / 2 \\
+Fork E3, solved (\%) & 75 / 67 & 100 / 90 & 100 / 2 & 29 / 0 \\
 Conflict E3, coherence & 75 / 0.93 & 100 / 0.85 & 100 / 0.59 & 3 / 0.87 \\
 Attribution E0, macro-F1 & 99 / 0.604 & 100 / 0.617 & 100 / 0 & 71 / 0 \\
 Attribution E3, macro-F1 & 71 / 0.357 & 100 / 0.431 & 100 / 0 & 4 / 0 \\
