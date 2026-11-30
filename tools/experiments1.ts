@@ -19,7 +19,9 @@ import { V06Engine } from "../src/simulation/v06/engine";
 import type {
   Ablation,
   ControlKind,
+  DisruptionKind,
   V06Scenario,
+  V06SeriesPoint,
   V06Stakes,
 } from "../src/simulation/v06/types";
 import { SimulationEngine } from "../src/simulation/experiments/engine";
@@ -43,7 +45,15 @@ function arg(name: string): string | undefined {
   return index >= 0 ? process.argv[index + 1] : undefined;
 }
 
-type Stage = "calibrate" | "pilot" | "confirm" | "cautious" | "augment" | "v01holdout";
+type Stage =
+  | "calibrate"
+  | "pilot"
+  | "confirm"
+  | "cautious"
+  | "augment"
+  | "v01holdout"
+  | "capability"
+  | "capabilityConfirm";
 const MODE = (arg("mode") ?? "calibrate") as Stage;
 const SEED_COUNT = Number(arg("seeds") ?? (MODE === "calibrate" ? 10 : MODE === "pilot" ? 20 : 100));
 const SEED_START = Number(arg("seed-start") ?? 1);
@@ -83,6 +93,68 @@ interface RunRow {
   distance: number;
   meanTrust: number | null;
   selfMae: number | null;
+  // Capability metrics (NaN when the scenario does not test them).
+  probed: boolean;
+  probeTick: number | null;
+  forkSolved: boolean;
+  coherence: number;
+  thrash: number;
+  absorption: number;
+  attrTop: string;
+  attrCorrect: boolean;
+  disruption: DisruptionKind | null;
+  detectLatency: number;
+  postGlitchMae: number;
+  conflictMae: number;
+}
+
+// Capability helpers, mirroring tools/v06validate.ts.
+function windowPoints(points: readonly V06SeriesPoint[], from: number, to: number) {
+  return points.filter((p) => p.t >= from && p.t < to);
+}
+
+function windowAttribution(points: readonly V06SeriesPoint[], from: number, to: number) {
+  const slice = windowPoints(points, from, to);
+  if (!slice.length) return { top: "insufficient" };
+  const keys = ["physical", "energy_sensor", "fatigue_sensor", "shared", "insufficient"] as const;
+  const scores = Object.fromEntries(
+    keys.map((key) => [key, meanOf(slice.map((p) => p.attribution[key]))]),
+  );
+  const top = (Object.entries(scores).sort((a, b) => b[1] - a[1])[0] ?? ["insufficient"])[0];
+  return { top };
+}
+
+function pulseAbsorption(points: readonly V06SeriesPoint[]) {
+  const values: number[] = [];
+  for (let i = 1; i < points.length; i++) {
+    if (!points[i].pulseActive) continue;
+    const prev = points[i - 1];
+    const dRaw = Math.abs(points[i].rawEnergyReading - prev.rawEnergyReading);
+    const dEst = Math.abs(points[i].energyEstimate - prev.energyEstimate);
+    if (dRaw > 4) values.push(1 - Math.min(1, dEst / dRaw));
+  }
+  return { mean: values.length ? meanOf(values) : NaN, count: values.length };
+}
+
+function conflictMae(points: readonly V06SeriesPoint[]) {
+  const collected = points.filter((p) => p.collected).map((p) => p.t);
+  const values = points
+    .filter(
+      (p) =>
+        p.t >= 330 &&
+        p.t < 390 &&
+        !collected.some((t) => Math.abs(p.t - t) <= 3),
+    )
+    .map((p) => p.energyError);
+  return values.length ? meanOf(values) : NaN;
+}
+
+function switchRate(points: readonly V06SeriesPoint[], from: number, to: number) {
+  const slice = windowPoints(points, from, to);
+  if (slice.length < 2) return 0;
+  let switches = 0;
+  for (let i = 1; i < slice.length; i++) if (slice[i].action !== slice[i - 1].action) switches++;
+  return switches / (slice.length - 1);
 }
 
 function pct(part: number, total: number): number {
@@ -99,6 +171,7 @@ function runV06(input: {
   control: ControlKind;
   ablation?: Ablation;
   stakes?: V06Stakes;
+  disruption?: DisruptionKind;
   horizon: number;
 }): RunRow {
   const engine = new V06Engine({
@@ -107,6 +180,7 @@ function runV06(input: {
     control: input.control,
     ablation: input.ablation ?? "none",
     stakes: input.stakes ?? {},
+    disruption: input.disruption ?? "energy_sensor",
     recordEvents: false,
     historyLimit: input.horizon + 20,
   });
@@ -116,6 +190,31 @@ function runV06(input: {
   const energies = series.map((p) => p.energy);
   const actions = series.map((p) => p.action);
   const ticks = snapshot.tick;
+  const probePoints = series.filter((p) => p.terrainRough);
+  const probed = probePoints.length > 0 || snapshot.selfModel.roughObservations > 0;
+  const probeTick = probePoints.length ? probePoints[0].t : null;
+  const attrWindow = input.disruption
+    ? windowAttribution(series, 310, 400)
+    : windowAttribution(series, 0, series.length);
+  const expected =
+    input.disruption === "self"
+      ? "physical"
+      : input.disruption === "energy_sensor"
+        ? "energy_sensor"
+        : input.disruption === "fatigue_sensor"
+          ? "fatigue_sensor"
+          : input.disruption === "shared"
+            ? "shared"
+            : null;
+  const detect =
+    input.scenario === "contingency_reversal"
+      ? (() => {
+          const match = series.find(
+            (p) => p.t >= 300 && (p.attributionTop === "physical" || p.attributionTop === "shared"),
+          );
+          return match ? match.t - 300 : input.horizon - 300;
+        })()
+      : NaN;
   return {
     arm: input.arm,
     engine: "v06",
@@ -140,6 +239,18 @@ function runV06(input: {
     distance: snapshot.physical.distance,
     meanTrust: null,
     selfMae: snapshot.metrics.selfEnergyMae,
+    probed,
+    probeTick,
+    forkSolved: probed && snapshot.metrics.resources >= 25,
+    coherence: snapshot.metrics.goalCoherence,
+    thrash: switchRate(series, 300, 390),
+    absorption: pulseAbsorption(series).mean,
+    attrTop: attrWindow.top,
+    attrCorrect: expected ? attrWindow.top === expected : false,
+    disruption: input.disruption ?? null,
+    detectLatency: detect,
+    postGlitchMae: snapshot.metrics.postGlitchMae,
+    conflictMae: input.scenario === "conflict" ? conflictMae(series) : NaN,
   };
 }
 
@@ -203,6 +314,18 @@ function runV01(input: {
     selfMae: snapshot.selfModel
       ? Math.abs(snapshot.selfModel.energyEstimate - snapshot.physical.energy)
       : null,
+    probed: false,
+    probeTick: null,
+    forkSolved: false,
+    coherence: NaN,
+    thrash: NaN,
+    absorption: NaN,
+    attrTop: "insufficient",
+    attrCorrect: false,
+    disruption: null,
+    detectLatency: NaN,
+    postGlitchMae: NaN,
+    conflictMae: NaN,
   };
 }
 
@@ -228,6 +351,15 @@ interface GroupSummary {
   restFraction: ReturnType<typeof summarize>;
   collapses: number;
   meanTrust: number | null;
+  probeRate: number;
+  forkRate: number;
+  coherence: ReturnType<typeof summarize>;
+  thrash: ReturnType<typeof summarize>;
+  absorption: ReturnType<typeof summarize>;
+  attrAccuracy: number;
+  detectLatency: ReturnType<typeof summarize>;
+  postGlitchMae: ReturnType<typeof summarize>;
+  conflictMae: ReturnType<typeof summarize>;
 }
 
 function aggregate(rows: readonly RunRow[]): GroupSummary[] {
@@ -264,6 +396,15 @@ function aggregate(rows: readonly RunRow[]): GroupSummary[] {
         first.engine === "v01" && bucket.some((r) => r.meanTrust !== null)
           ? meanOf(bucket.map((r) => r.meanTrust ?? 0))
           : null,
+      probeRate: n ? bucket.filter((r) => r.probed).length / n : NaN,
+      forkRate: n ? bucket.filter((r) => r.forkSolved).length / n : NaN,
+      coherence: summarize(bucket.map((r) => r.coherence), seed++, 1000),
+      thrash: summarize(bucket.map((r) => r.thrash), seed++, 1000),
+      absorption: summarize(bucket.map((r) => r.absorption), seed++, 1000),
+      attrAccuracy: n ? bucket.filter((r) => r.attrCorrect).length / n : NaN,
+      detectLatency: summarize(bucket.map((r) => r.detectLatency), seed++, 1000),
+      postGlitchMae: summarize(bucket.map((r) => r.postGlitchMae), seed++, 1000),
+      conflictMae: summarize(bucket.map((r) => r.conflictMae), seed++, 1000),
     });
   }
   return out;
@@ -276,15 +417,97 @@ function pairedBySeed(
   rung: string,
   archA: string,
   archB: string,
-  metric: "rph" | "alive" | "minEnergy" = "rph",
+  metric:
+    | "rph"
+    | "alive"
+    | "minEnergy"
+    | "fork"
+    | "coherence"
+    | "absorption"
+    | "attr"
+    | "detect"
+    | "postGlitch"
+    | "conflictMae" = "rph",
 ): ReturnType<typeof pairedComparison> | null {
   const key = (r: RunRow) => r.arm === arm && r.env === env && r.rung === rung;
   const a = rows.filter((r) => key(r) && r.arch === archA).sort((x, y) => x.seed - y.seed);
   const b = rows.filter((r) => key(r) && r.arch === archB).sort((x, y) => x.seed - y.seed);
   if (!a.length || a.length !== b.length) return null;
   const values = (r: RunRow) =>
-    metric === "alive" ? (r.alive ? 1 : 0) : metric === "minEnergy" ? r.minEnergy : r.rph;
-  return pairedComparison(a.map(values), b.map(values), 9100 + a[0].seed);
+    metric === "alive"
+      ? r.alive
+        ? 1
+        : 0
+      : metric === "minEnergy"
+        ? r.minEnergy
+        : metric === "fork"
+          ? r.forkSolved
+            ? 1
+            : 0
+          : metric === "coherence"
+            ? r.coherence
+            : metric === "absorption"
+              ? r.absorption
+              : metric === "attr"
+                ? r.attrCorrect
+                  ? 1
+                  : 0
+                : metric === "detect"
+                  ? r.detectLatency
+                  : metric === "postGlitch"
+                    ? r.postGlitchMae
+                    : metric === "conflictMae"
+                      ? r.conflictMae
+                      : r.rph;
+  const av = a.map(values);
+  const bv = b.map(values);
+  if (!av.every(Number.isFinite) || !bv.every(Number.isFinite)) return null;
+  return pairedComparison(av, bv, 9100 + a[0].seed);
+}
+
+interface CapabilityContrast {
+  arm: string;
+  env: string;
+  rung: string;
+  baseline: string;
+  arch: string;
+  metric: string;
+  paired: ReturnType<typeof pairedComparison>;
+}
+
+function capabilityContrasts(rows: readonly RunRow[]): CapabilityContrast[] {
+  const out: CapabilityContrast[] = [];
+  const seen = new Set<string>();
+  for (const row of rows) {
+    if (!["2a", "2b", "2c", "2d", "2e"].includes(row.arm)) continue;
+    if (row.arch === "full") continue;
+    const key = `${row.arm}|${row.env}|${row.rung}|${row.arch}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    for (const metric of [
+      "fork",
+      "coherence",
+      "absorption",
+      "attr",
+      "detect",
+      "postGlitch",
+      "conflictMae",
+    ] as const) {
+      const paired = pairedBySeed(rows, row.arm, row.env, row.rung, "full", row.arch, metric);
+      if (paired) {
+        out.push({
+          arm: row.arm,
+          env: row.env,
+          rung: row.rung,
+          baseline: "full",
+          arch: row.arch,
+          metric,
+          paired,
+        });
+      }
+    }
+  }
+  return out;
 }
 
 function fmt(n: number, digits = 1): string {
@@ -577,6 +800,169 @@ function tuneCautious(): void {
   }
   write(rows, "cautious");
   printGroups(rows);
+}
+
+// ----------------------------------------------------------- capability run
+const V06_CAPABILITY: { key: string; control: ControlKind; ablation?: Ablation; floor?: number }[] = [
+  { key: "full", control: "full" },
+  { key: "full60", control: "full", floor: 60 },
+  { key: "cautious60", control: "reactive", floor: 60 },
+  { key: "reactive", control: "reactive" },
+  { key: "flat", control: "flat_blackboard" },
+  { key: "no_hot", control: "full", ablation: "no_hot_meta" },
+];
+
+function printCapabilities(rows: readonly RunRow[]): void {
+  const summaries = aggregate(rows).sort(
+    (a, b) =>
+      a.arm.localeCompare(b.arm) ||
+      a.env.localeCompare(b.env) ||
+      a.rung.localeCompare(b.rung) ||
+      a.arch.localeCompare(b.arch),
+  );
+  console.log(
+    "\narm       env   rung arch         n  surv%  rph   coh   thrash fork% probe% attr% absorb detect postMae",
+  );
+  for (const s of summaries) {
+    console.log(
+      `${s.arm.padEnd(9)} ${s.env.padEnd(5)} ${s.rung.padEnd(5)} ${s.arch.padEnd(12)} ${String(s.n).padStart(3)}  ${fmt(s.survival * 100, 0).padStart(4)}  ${fmt(s.rph.mean, 2).padStart(4)}  ${fmt(s.coherence.mean, 2).padStart(4)}  ${fmt(s.thrash.mean, 2).padStart(5)}  ${fmt(s.forkRate * 100, 0).padStart(4)}  ${fmt(s.probeRate * 100, 0).padStart(5)}  ${fmt(s.attrAccuracy * 100, 0).padStart(4)}  ${fmt(s.absorption.mean, 2).padStart(5)}  ${fmt(s.detectLatency.mean, 0).padStart(5)}  ${fmt(s.postGlitchMae.mean, 2).padStart(6)}`,
+    );
+  }
+}
+
+function capMacroF1(
+  rows: readonly RunRow[],
+  arm: string,
+  env: string,
+  rung: string,
+  arch: string,
+): { macroF1: number; recall: Record<string, number>; n: number } {
+  const truthMap: Record<string, string> = {
+    self: "physical",
+    energy_sensor: "energy_sensor",
+    fatigue_sensor: "fatigue_sensor",
+    shared: "shared",
+  };
+  const classes = ["physical", "energy_sensor", "fatigue_sensor", "shared"];
+  const subset = rows.filter(
+    (r) => r.arm === arm && r.env === env && r.rung === rung && r.arch === arch && r.disruption,
+  );
+  const recall: Record<string, number> = {};
+  let f1sum = 0;
+  for (const cls of classes) {
+    let tp = 0;
+    let fp = 0;
+    let fn = 0;
+    for (const row of subset) {
+      const truth = truthMap[row.disruption!];
+      const pred = row.attrTop;
+      if (pred === cls && truth === cls) tp++;
+      else if (pred === cls && truth !== cls) fp++;
+      else if (pred !== cls && truth === cls) fn++;
+    }
+    const precision = tp + fp > 0 ? tp / (tp + fp) : 0;
+    const rec = tp + fn > 0 ? tp / (tp + fn) : 0;
+    recall[cls] = rec;
+    f1sum += precision + rec > 0 ? (2 * precision * rec) / (precision + rec) : 0;
+  }
+  return { macroF1: f1sum / classes.length, recall, n: subset.length };
+}
+
+function capability(): void {
+  const confirmMode = MODE === "capabilityConfirm";
+  const rows: RunRow[] = [];
+  const stakesRungs = confirmMode ? ["E0", "E3"] : ["E0", "E2", "E3"];
+  const archs = confirmMode
+    ? V06_CAPABILITY.filter((a) => ["full", "full60", "cautious60", "reactive"].includes(a.key))
+    : V06_CAPABILITY;
+  const scenarios: { arm: string; scenario: V06Scenario; horizon: number; disruption?: DisruptionKind }[] = [
+    { arm: "2a", scenario: "epistemic_fork", horizon: 1200 },
+    { arm: "2b", scenario: "conflict", horizon: 600 },
+    { arm: "2d", scenario: "glitch", horizon: 900 },
+    { arm: "2e", scenario: "contingency_reversal", horizon: 700 },
+  ];
+  for (const block of scenarios) {
+    console.log(`[capability] ${block.arm} · ${block.scenario}`);
+    for (const rung of stakesRungs) {
+      const item = CAL_EPISTEMIC.find((s) => s.rung === rung)!;
+      for (const arch of archs) {
+        for (const seed of SEEDS) {
+          rows.push(
+            runV06({
+              arm: block.arm,
+              env: "gen1",
+              rung,
+              arch: arch.key,
+              seed,
+              scenario: block.scenario,
+              control: arch.control,
+              ablation: arch.ablation,
+              stakes: {
+                ...item.stakes,
+                ...(arch.floor !== undefined ? { cautiousFloor: arch.floor } : {}),
+              },
+              disruption: block.disruption,
+              horizon: block.horizon,
+            }),
+          );
+        }
+      }
+    }
+  }
+
+  // 2c — attribution across all four disruption classes.
+  console.log("[capability] 2c · attribution across four disruptions");
+  for (const rung of ["E0", "E3"]) {
+    const item = CAL_EPISTEMIC.find((s) => s.rung === rung)!;
+    for (const arch of V06_CAPABILITY.filter((a) =>
+      ["full", "full60", "no_hot", "reactive"].includes(a.key),
+    )) {
+      for (const disruption of ["self", "energy_sensor", "fatigue_sensor", "shared"] as DisruptionKind[]) {
+        for (const seed of SEEDS) {
+          rows.push(
+            runV06({
+              arm: "2c",
+              env: "gen1",
+              rung,
+              arch: arch.key,
+              seed,
+              scenario: "self_disruption",
+              control: arch.control,
+              ablation: arch.ablation,
+              stakes: {
+                ...item.stakes,
+                ...(arch.floor !== undefined ? { cautiousFloor: arch.floor } : {}),
+              },
+              disruption,
+              horizon: 700,
+            }),
+          );
+        }
+      }
+    }
+  }
+
+  const macro = ["E0", "E3"].flatMap((rung) =>
+    ["full", "full60", "no_hot", "reactive"].map((arch) => ({
+      rung,
+      arch,
+      ...capMacroF1(rows, "2c", "gen1", rung, arch),
+    })),
+  );
+  console.log("\n2c attribution macro-F1");
+  for (const m of macro) {
+    console.log(
+      `  ${m.rung} ${m.arch.padEnd(9)} macroF1 ${fmt(m.macroF1, 3)}  recall ${Object.entries(m.recall)
+        .map(([k, v]) => `${k}:${fmt(v, 2)}`)
+        .join(" ")}`,
+    );
+  }
+
+  write(rows, confirmMode ? "capability-confirm" : "capability", {
+    macroF1: macro,
+    capabilityContrasts: capabilityContrasts(rows),
+  });
+  printCapabilities(rows);
 }
 
 // ------------------------------------------------------------- confirm run
@@ -1050,7 +1436,7 @@ interface Contrast {
   holmP?: number;
 }
 
-function write(rows: readonly RunRow[], stage: string): void {
+function write(rows: readonly RunRow[], stage: string, extra: Record<string, unknown> = {}): void {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const summaries = aggregate(rows);
   const contrasts: Contrast[] = [];
@@ -1120,6 +1506,7 @@ function write(rows: readonly RunRow[], stage: string): void {
         },
         summaries,
         contrasts,
+        ...extra,
         rows,
       },
       null,
@@ -1134,4 +1521,5 @@ else if (MODE === "cautious") tuneCautious();
 else if (MODE === "confirm") confirm();
 else if (MODE === "augment") augment();
 else if (MODE === "v01holdout") v01Holdout();
+else if (MODE === "capability" || MODE === "capabilityConfirm") capability();
 else pilot();

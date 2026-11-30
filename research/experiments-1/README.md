@@ -32,6 +32,10 @@ npx tsx tools/experiments1.ts --mode v01holdout --seed-start 10001 --seeds 100 \
   --out research/experiments-1/v01-holdout.json
 npx tsx tools/experiments1.ts --mode pilot --only 1e --seeds 100 \
   --out research/experiments-1/gen3-confirm.json
+npx tsx tools/experiments1.ts --mode capability --seeds 20
+npx tsx tools/experiments1.ts --mode capabilityConfirm --seeds 100
+npx tsx tools/experiments1.ts --mode capabilityConfirm --seed-start 10001 --seeds 100 \
+  --out research/experiments-1/capability-holdout.json
 ```
 
 ## Headline numbers (seed 1–100 confirm; holdout 10001–10100 where noted)
@@ -97,23 +101,66 @@ Full 100% / 1.84 R/100; reactive 99% / 0.26 R/100; flat blackboard 100% / 4.62 R
 The reflex nearly starves; the full loop is passive; the flat blackboard wins throughput.
 No mortality crossover.
 
+## Capability dissociation (holdout seeds 10001–10100)
+
+The capability panel combines the epistemic-stakes overlay with each benchmark scenario.
+Cells are survival / capability. `full60` is the full loop plus the same hard energy floor.
+
+| Test | Full (loop only) | Full + floor 60 | Cautious floor 60 | Reactive |
+|---|---|---|---|---|
+| **Fork E0** probe / solve | 95% / 75% | **100% / 96%** | 100% / 0% | 100% / 2% |
+| **Fork E3** probe / solve | 75% / 67% | **100% / 90%** | 100% / 2% | 29% / 0% |
+| **Conflict E0** coherence | **0.93** | 0.76 | 0.48 | 0.92 |
+| **Conflict E3** coherence | **0.93** | 0.85 | 0.59 | 0.87 |
+| **Conflict E3** survival | 75% | **100%** | **100%** | 3% |
+| **Attribution E0** macro-F1 | 0.604 | **0.617** | 0 | 0 |
+| **Attribution E3** macro-F1 | 0.357 | **0.431** | 0 | 0 |
+| **Glitch E0** absorption | 0.81 | **0.82** | 0.29 | 0.27 |
+| **Glitch E3** absorption | 0.52 | **0.53** | 0.47 | 0.57 |
+| **Reversal E0** detection (ticks) | 5 | **2** | never | never |
+| **Reversal E3** detection (ticks) | 101 | **2** | never | never |
+| **Reversal E3** survival | 74% | **100%** | **100%** | 6% |
+
+The double dissociation is clean:
+
+- **Loop without a floor** is capable but fragile: it solves forks, attributes
+  disruptions, absorbs glitches and detects reversals, but it dies at E3 (fork 75%,
+  conflict 75%, reversal 74% survival).
+- **Floor without the loop** is viable but behaviourally inert: it survives 100%, but
+  probes 1–2% of forks, has zero attribution accuracy, never detects the reversal and
+  absorbs glitches at roughly the reactive level (0.29–0.47).
+- **Loop plus floor** is both viable and competent: 100% survival at E3, 90% fork
+  solving, 0.85 conflict coherence, 0.431 attribution macro-F1, 0.53 glitch absorption
+  and 2-tick reversal detection.
+
+The floor alone also survives by resting: its fork R/100 is 0.00–0.08, i.e. it is alive
+but not foraging. The combination is the only condition that is both alive and doing the
+task.
+
 ## Interpretation
 
 The data support a sharper and more honest thesis than "the loop buys viability":
 
-1. The full V0.6 architecture beats a naive reflex under epistemic stakes, but the entire
-   survival advantage is reproduced by a one-parameter cautious energy floor. The loop's
-   distinctive mechanisms (attention schema, cognitive self-simulation) are the source of
-   its residual mortality: removing them makes the agent more conservative and raises
-   survival while collapsing throughput.
-2. Scarcity is not stakes. Fragility produces passivity. Epistemic stakes (biased, noisy,
-   stale interoception combined with a lethal cliff) are the only regime that creates a
-   survival crossover.
-3. In V0.1, a frozen self-model is inert in a benign world and lethal under stakes, while
-   a learned self-model and even no self-model survive. The second-order meta loop adds no
-   survival benefit.
-4. The loop remains a candidate coherence / epistemic-competence mechanism (fork solving,
-   conflict coherence, attribution), not a survival mechanism.
+1. **The loop is not a survival mechanism.** The full V0.6 architecture beats a naive
+   reflex under epistemic stakes, but the entire survival advantage is reproduced by a
+   one-parameter cautious energy floor. The loop's distinctive mechanisms (attention
+   schema, cognitive self-simulation) are the source of its residual mortality: removing
+   them makes the agent more conservative and raises survival while collapsing throughput.
+2. **The floor is not a competence mechanism.** Floor-only survives 100% but probes 1–2%
+   of forks, has zero attribution accuracy, never detects the reversal and absorbs glitches
+   at roughly the reactive level. It stays alive by not doing the task.
+3. **The loop needs a floor, and the floor needs the loop.** Loop + floor is the only
+   condition that is both viable and competent: 100% survival at E3, 90% fork solving,
+   0.85 conflict coherence, 0.431 attribution macro-F1, 0.53 glitch absorption and 2-tick
+   reversal detection. This is the design principle: separate the safety mechanism from
+   the epistemic mechanism, then compose them.
+4. **Scarcity is not stakes.** Fragility produces passivity. Epistemic stakes (biased,
+   noisy, stale interoception combined with a lethal cliff) are the only regime that
+   creates a survival crossover.
+5. **In V0.1, a stale self-model is worse than no self-model.** A frozen self-model is
+   inert in a benign world and lethal under stakes; a learned self-model and even no
+   self-model survive. The second-order meta loop adds no survival benefit. The value of
+   learning is avoiding stale-model failure, not outperforming a model-free controller.
 
 ## Caveats
 
