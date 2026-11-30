@@ -320,6 +320,53 @@ export interface ResearchOptions {
     collectGain?: number;
     fatigue?: number;
   };
+  /**
+   * Experimental control only. "raw" replaces the self-model's energy state in
+   * the risk/horizon term with the latest noisy interoceptive sample. The
+   * predicted delta still comes from the self-model. Default "self".
+   */
+  energyEstimator?: "self" | "raw";
+}
+
+/** Physical constants of the V0.1 substrate. Overridable for research only. */
+export interface AgentEnvironment {
+  startEnergy: number;
+  maxEnergy: number;
+  startFatigue: number;
+  moveBaseCost: number;
+  fatigueCostSlope: number;
+  energyWeight: number;
+  moveFatigue: number;
+  restGain: number;
+  restFatigueRelief: number;
+  fatigueSuccessSlope: number;
+  minSuccess: number;
+  maxSuccess: number;
+  slipEnergyFactor: number;
+  blockEnergyFactor: number;
+  resourceGain: number;
+  deathEnergy: number;
+  /**
+   * Energy drained every tick regardless of action. Default 0 preserves the
+   * published V0.1 behaviour, in which REST is a free survival action.
+   */
+  passiveMetabolism: number;
+}
+
+/** Interoceptive channel constants of the V0.1 substrate. */
+export interface SensorEnvironment {
+  noiseSigma: number;
+  staleChance: number;
+  /** Additive interoceptive bias. Default 0 preserves published V0.1. */
+  bias: number;
+}
+
+/** World-generation overrides for the legacy V0.1 substrate. */
+export interface WorldEnvironment {
+  width?: number;
+  height?: number;
+  obstacleDensity?: number;
+  resourceDensity?: number;
 }
 
 export interface EngineOptions {
@@ -332,6 +379,10 @@ export interface EngineOptions {
   recordEvents: boolean;
   historyLimit: number;
   research?: ResearchOptions;
+  /** Research-only overrides. Defaults reproduce the original V0.1 results. */
+  environment?: Partial<AgentEnvironment>;
+  sensor?: Partial<SensorEnvironment>;
+  world?: WorldEnvironment;
 }
 
 export interface EngineMetrics {

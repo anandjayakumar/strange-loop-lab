@@ -174,7 +174,11 @@ export class Agent {
             ? self.energyDelta * 0.45
             : self.energyDelta * 0.9;
         const fatigueTerm = -self.fatigueDelta * 4.5;
-        const nextEnergy = (this.selfModel?.energyEstimate ?? sensedEnergy) + self.energyDelta;
+        const stateEstimate =
+          this.research.energyEstimator === "raw"
+            ? sensedEnergy
+            : (this.selfModel?.energyEstimate ?? sensedEnergy);
+        const nextEnergy = stateEstimate + self.energyDelta;
         const risk =
           nextEnergy < SELECTION.riskThreshold
             ? -(SELECTION.riskThreshold - nextEnergy) * SELECTION.riskPenalty

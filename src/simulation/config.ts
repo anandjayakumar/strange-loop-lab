@@ -25,11 +25,13 @@ export const AGENT = {
   blockEnergyFactor: 0.5,
   resourceGain: 24,
   deathEnergy: 0,
+  passiveMetabolism: 0,
 } as const;
 
 export const INTEROCEPTION = {
   noiseSigma: 2.4,
   staleChance: 0.08,
+  bias: 0,
 } as const;
 
 export const SELECTION = {

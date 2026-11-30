@@ -27,6 +27,7 @@ import type {
   V06Scenario,
   V06SeriesPoint,
   V06Snapshot,
+  V06Stakes,
   V06StepOutcome,
   WorkspaceState,
 } from "./types";
@@ -133,6 +134,8 @@ export class V06Engine {
   readonly agent: V06Agent;
   readonly options: V06Options;
 
+  private readonly stakes: V06Stakes;
+  private stakesFlipDone = false;
   private cfg: DifficultyConfig;
   private baseCfg: DifficultyConfig;
   private sensors: SensorConfig;
@@ -224,7 +227,9 @@ export class V06Engine {
       disruption: input.disruption ?? DEFAULT_V06_OPTIONS.disruption,
       recordEvents: input.recordEvents ?? true,
       historyLimit: input.historyLimit ?? 2000,
+      stakes: input.stakes ?? DEFAULT_V06_OPTIONS.stakes,
     };
+    this.stakes = this.options.stakes;
     this.cfg = {
       ...V06_DIFFICULTIES[this.difficulty],
       sensorNoise: { ...V06_DIFFICULTIES[this.difficulty].sensorNoise },
@@ -233,12 +238,35 @@ export class V06Engine {
       ...V06_DIFFICULTIES[this.difficulty],
       sensorNoise: { ...V06_DIFFICULTIES[this.difficulty].sensorNoise },
     };
+    // Research-only stakes overlay. Apply to both the live and the base copy so
+    // scenario modifiers (which read baseCfg) start from the overridden economy.
+    for (const cfg of [this.cfg, this.baseCfg]) {
+      if (this.stakes.resourceGain !== undefined) cfg.resourceGain = this.stakes.resourceGain;
+      if (this.stakes.resourceDensity !== undefined) cfg.resourceDensity = this.stakes.resourceDensity;
+      if (this.stakes.criticalEnergy !== undefined) cfg.criticalEnergy = this.stakes.criticalEnergy;
+      if (this.stakes.collapseChance !== undefined) cfg.collapseChance = this.stakes.collapseChance;
+      if (this.stakes.cliffExtraCost !== undefined) cfg.cliffExtraCost = this.stakes.cliffExtraCost;
+      if (this.stakes.cliffFatigue !== undefined) cfg.cliffFatigue = this.stakes.cliffFatigue;
+      if (this.stakes.baseCost !== undefined) cfg.baseCost = this.stakes.baseCost;
+      if (this.stakes.fatigueCostSlope !== undefined) cfg.fatigueCostSlope = this.stakes.fatigueCostSlope;
+      if (this.stakes.moveFatigue !== undefined) cfg.moveFatigue = this.stakes.moveFatigue;
+      if (this.stakes.restGain !== undefined) cfg.restGain = this.stakes.restGain;
+      if (this.stakes.passiveMetabolism !== undefined) cfg.passiveMetabolism = this.stakes.passiveMetabolism;
+    }
     this.sensors = {
       ...V06_BASE_SENSORS,
       energySigma: this.cfg.sensorNoise.energy,
       strainSigma: this.cfg.sensorNoise.strain,
       effortSigma: this.cfg.sensorNoise.effort,
     };
+    if (this.stakes.energySigma !== undefined) this.sensors.energySigma = this.stakes.energySigma;
+    if (this.stakes.energyBias !== undefined) this.sensors.energyBias = this.stakes.energyBias;
+    if (this.stakes.energyStaleChance !== undefined) {
+      this.sensors.energyStaleChance = this.stakes.energyStaleChance;
+    }
+    if (this.stakes.strainSigma !== undefined) this.sensors.strainSigma = this.stakes.strainSigma;
+    if (this.stakes.strainBias !== undefined) this.sensors.strainBias = this.stakes.strainBias;
+    if (this.stakes.effortSigma !== undefined) this.sensors.effortSigma = this.stakes.effortSigma;
     this.baseSensors = { ...this.sensors };
 
     this.world = new World(worldSeedFor(this.scenario, this.seed), {
@@ -325,6 +353,15 @@ export class V06Engine {
 
   // ------------------------------------------------------------------ sense
   private maybeShift(): void {
+    if (this.stakes.flipAt !== undefined && !this.stakesFlipDone && this.tick >= this.stakes.flipAt) {
+      this.stakesFlipDone = true;
+      this.sensors.energyBias =
+        this.stakes.flipBias !== undefined ? this.stakes.flipBias : -this.sensors.energyBias;
+      this.emit(
+        "disruption",
+        `Energy-channel bias flipped at t=${this.tick} (now ${this.sensors.energyBias.toFixed(1)}).`,
+      );
+    }
     if (this.scenario === "stable" || this.scenario === "epistemic_fork") return;
     if (this.scenario === "glitch") {
       if ((V06.glitchAt as readonly number[]).includes(this.tick)) {
@@ -580,6 +617,17 @@ export class V06Engine {
   private queryAndSimulate(): void {
     if (!this.workspace) return;
     this.decision = this.agent.stageCommit(this.policyRng.next());
+    if (
+      this.stakes.cautiousFloor !== undefined &&
+      this.agent.selfModel.energyEstimate < this.stakes.cautiousFloor &&
+      this.decision.action !== "REST"
+    ) {
+      const restIndex = this.decision.predictions.findIndex((p) => p.action === "REST");
+      if (restIndex >= 0) {
+        this.decision.action = "REST";
+        this.decision.actionIndex = restIndex;
+      }
+    }
     this.query = this.decision.query;
     this.workspace = this.decision.workspace;
     this.computeUnits +=
@@ -604,7 +652,11 @@ export class V06Engine {
       this.decision.action !== "REST" && this.physical.fatigue > 0.62
         ? (this.physical.fatigue - 0.62) * 1.8
         : 0;
-    const interference = clamp(incoherence + fatigueSprint, 0, 0.95);
+    const interference = clamp(
+      (incoherence + fatigueSprint) * (this.stakes.interferenceMultiplier ?? 1),
+      0,
+      0.95,
+    );
     const base =
       this.scenario === "unseen_nonlinear"
         ? { ...this.cfg, baseCost: this.cfg.baseCost * (1 + 0.1 * Math.sin(this.tick / 17)) }

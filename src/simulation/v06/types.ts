@@ -381,6 +381,46 @@ export interface ActionPredictionV06 {
   context: MetaContext;
 }
 
+/**
+ * Experimental overrides for the physical/sensor economy. Every field defaults
+ * to the selected difficulty, so an empty object reproduces the published V0.6
+ * conditions bit-for-bit. Research-only; never exposed in the default lab.
+ */
+export interface V06Stakes {
+  /** Scarcity axis. */
+  resourceGain?: number;
+  resourceDensity?: number;
+  /** Fragility axis. */
+  criticalEnergy?: number;
+  collapseChance?: number;
+  cliffExtraCost?: number;
+  cliffFatigue?: number;
+  baseCost?: number;
+  fatigueCostSlope?: number;
+  moveFatigue?: number;
+  restGain?: number;
+  passiveMetabolism?: number;
+  /** Epistemic axis. */
+  energySigma?: number;
+  energyBias?: number;
+  energyStaleChance?: number;
+  strainSigma?: number;
+  strainBias?: number;
+  effortSigma?: number;
+  /** Tick at which the energy-channel bias flips sign once. */
+  flipAt?: number;
+  /** Optional replacement bias after the flip; defaults to the negated bias. */
+  flipBias?: number;
+  /** Multiplier on the incoherence/fatigue-sprint physical penalty (1 = published). */
+  interferenceMultiplier?: number;
+  /**
+   * Research-only policy wrapper: force REST whenever the self-model's energy
+   * estimate is below this floor. Used to build a fair "cautious reflex"
+   * baseline that has no workspace, meta gate or self-simulation.
+   */
+  cautiousFloor?: number;
+}
+
 export interface V06Options {
   seed: number;
   difficulty: Difficulty;
@@ -394,6 +434,7 @@ export interface V06Options {
   disruption: DisruptionKind;
   recordEvents: boolean;
   historyLimit: number;
+  stakes: V06Stakes;
 }
 
 export const V06_ACTIONS: Action[] = ["UP", "DOWN", "LEFT", "RIGHT", "REST"];

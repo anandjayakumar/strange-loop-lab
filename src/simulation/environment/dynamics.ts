@@ -4,39 +4,50 @@ import type { Rng } from "../rng";
 import {
   ACTION_DELTAS,
   type Action,
+  type AgentEnvironment,
   type PhysicalState,
   type StepOutcome,
   type Vec,
 } from "../types";
 import type { World } from "./world";
 
-export function effectiveMoveCost(energy: number, fatigue: number): number {
+export function effectiveMoveCost(
+  energy: number,
+  fatigue: number,
+  env: AgentEnvironment = AGENT,
+): number {
   return (
-    AGENT.moveBaseCost +
-    fatigue * AGENT.fatigueCostSlope +
-    (energy / AGENT.maxEnergy) * AGENT.energyWeight
+    env.moveBaseCost +
+    fatigue * env.fatigueCostSlope +
+    (energy / env.maxEnergy) * env.energyWeight
   );
 }
 
-export function effectiveSuccess(fatigue: number): number {
+export function effectiveSuccess(
+  fatigue: number,
+  env: AgentEnvironment = AGENT,
+): number {
   return clamp(
-    1 - fatigue * AGENT.fatigueSuccessSlope,
-    AGENT.minSuccess,
-    AGENT.maxSuccess,
+    1 - fatigue * env.fatigueSuccessSlope,
+    env.minSuccess,
+    env.maxSuccess,
   );
 }
 
-export function createPhysicalState(start: Vec): PhysicalState {
+export function createPhysicalState(
+  start: Vec,
+  env: AgentEnvironment = AGENT,
+): PhysicalState {
   return {
     x: start.x,
     y: start.y,
-    energy: AGENT.startEnergy,
-    fatigue: AGENT.startFatigue,
+    energy: env.startEnergy,
+    fatigue: env.startFatigue,
     alive: true,
     lastAction: null,
     previousAction: null,
-    effectiveCost: effectiveMoveCost(AGENT.startEnergy, AGENT.startFatigue),
-    effectiveSuccess: effectiveSuccess(AGENT.startFatigue),
+    effectiveCost: effectiveMoveCost(env.startEnergy, env.startFatigue, env),
+    effectiveSuccess: effectiveSuccess(env.startFatigue, env),
     totalMoves: 0,
     totalRests: 0,
     resourcesCollected: 0,
@@ -56,12 +67,13 @@ export function applyAction(
   action: Action,
   tick: number,
   rng: Rng,
+  env: AgentEnvironment = AGENT,
 ): StepOutcome {
   const before: Vec = { x: state.x, y: state.y };
   const energyBefore = state.energy;
   const fatigueBefore = state.fatigue;
-  const cost = effectiveMoveCost(state.energy, state.fatigue);
-  const successProbability = effectiveSuccess(state.fatigue);
+  const cost = effectiveMoveCost(state.energy, state.fatigue, env);
+  const successProbability = effectiveSuccess(state.fatigue, env);
 
   let moved = false;
   let blocked = false;
@@ -74,24 +86,24 @@ export function applyAction(
   state.lastAction = action;
 
   if (action === "REST") {
-    gained = Math.min(AGENT.restGain, AGENT.maxEnergy - state.energy);
-    state.energy = clamp(state.energy + AGENT.restGain, 0, AGENT.maxEnergy);
-    state.fatigue = clamp(state.fatigue - AGENT.restFatigueRelief, 0, 1);
+    gained = Math.min(env.restGain, env.maxEnergy - state.energy);
+    state.energy = clamp(state.energy + env.restGain, 0, env.maxEnergy);
+    state.fatigue = clamp(state.fatigue - env.restFatigueRelief, 0, 1);
     state.totalRests++;
   } else {
     state.totalMoves++;
-    state.fatigue = clamp(state.fatigue + AGENT.moveFatigue, 0, 1);
+    state.fatigue = clamp(state.fatigue + env.moveFatigue, 0, 1);
     const delta = ACTION_DELTAS[action];
     const targetX = state.x + delta.x;
     const targetY = state.y + delta.y;
 
     slipped = rng.next() > successProbability;
     if (slipped) {
-      spent = cost * AGENT.slipEnergyFactor;
+      spent = cost * env.slipEnergyFactor;
       state.slips++;
     } else if (!world.inBounds(targetX, targetY) || world.isObstacle(targetX, targetY)) {
       blocked = true;
-      spent = cost * AGENT.blockEnergyFactor;
+      spent = cost * env.blockEnergyFactor;
       state.blockedAttempts++;
     } else {
       moved = true;
@@ -101,20 +113,24 @@ export function applyAction(
       state.distance++;
       if (world.isResourcePresent(targetX, targetY, tick) && world.collect(targetX, targetY, tick)) {
         collected = true;
-        gained = AGENT.resourceGain;
+        gained = env.resourceGain;
         state.resourcesCollected++;
       }
     }
-    state.energy = clamp(state.energy - spent + gained, 0, AGENT.maxEnergy);
+    state.energy = clamp(state.energy - spent + gained, 0, env.maxEnergy);
   }
 
-  if (state.energy <= AGENT.deathEnergy) {
+  if (env.passiveMetabolism > 0) {
+    state.energy = clamp(state.energy - env.passiveMetabolism, 0, env.maxEnergy);
+  }
+
+  if (state.energy <= env.deathEnergy) {
     state.energy = 0;
     state.alive = false;
   }
 
-  state.effectiveCost = effectiveMoveCost(state.energy, state.fatigue);
-  state.effectiveSuccess = effectiveSuccess(state.fatigue);
+  state.effectiveCost = effectiveMoveCost(state.energy, state.fatigue, env);
+  state.effectiveSuccess = effectiveSuccess(state.fatigue, env);
 
   return {
     tick,

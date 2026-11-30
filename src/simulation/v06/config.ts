@@ -85,6 +85,7 @@ export const DEFAULT_V06_OPTIONS = {
   disruption: "energy_sensor" as const,
   recordEvents: true,
   historyLimit: 2000,
+  stakes: {},
 };
 
 /** Human-readable descriptions used by the lab. */

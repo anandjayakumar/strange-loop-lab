@@ -1,5 +1,5 @@
 import { Agent, type RuntimeControls } from "../agent/agent";
-import { DEFAULT_SEED, INTEROCEPTION } from "../config";
+import { AGENT, DEFAULT_SEED, INTEROCEPTION } from "../config";
 import { applyAction, createPhysicalState } from "../environment/dynamics";
 import { World } from "../environment/world";
 import {
@@ -25,6 +25,7 @@ import {
   MODE_META,
   type Action,
   type ActionPrediction,
+  type AgentEnvironment,
   type EngineMetrics,
   type EngineOptions,
   type EngineSnapshot,
@@ -35,6 +36,7 @@ import {
   type PhysicalState,
   type PredictionSet,
   type Selection,
+  type SensorEnvironment,
   type SeriesPoint,
   type SimEvent,
   type StepOutcome,
@@ -104,6 +106,10 @@ export class SimulationEngine {
   readonly physical: PhysicalState;
   readonly agent: Agent;
   readonly options: EngineOptions;
+  /** Research-only physical constants. Defaults reproduce V0.1 exactly. */
+  readonly env: AgentEnvironment;
+  /** Research-only interoceptive constants. */
+  readonly sensorCfg: SensorEnvironment;
   private readonly controls: RuntimeControls;
   private readonly senseRng: Rng;
   private readonly dynamicsRng: Rng;
@@ -157,15 +163,20 @@ export class SimulationEngine {
       recordEvents: input.recordEvents ?? DEFAULTS.recordEvents,
       historyLimit: input.historyLimit ?? DEFAULTS.historyLimit,
       research: input.research,
+      environment: input.environment,
+      sensor: input.sensor,
+      world: input.world,
     };
+    this.env = { ...AGENT, ...(input.environment ?? {}) };
+    this.sensorCfg = { ...INTEROCEPTION, ...(input.sensor ?? {}) };
     this.controls = {
       selfFeedback: this.options.selfFeedback,
       metaFeedback: this.options.metaFeedback,
       plasticity: this.options.plasticity,
       priorWeighting: this.options.priorWeighting,
     };
-    this.world = new World(this.seed);
-    this.physical = createPhysicalState(this.world.start);
+    this.world = new World(this.seed, input.world);
+    this.physical = createPhysicalState(this.world.start, this.env);
     this.agent = new Agent(this.mode, input.research);
     this.senseRng = new Rng(streamSeed(this.seed, "interoception"));
     this.dynamicsRng = new Rng(streamSeed(this.seed, "dynamics"));
@@ -343,6 +354,7 @@ export class SimulationEngine {
       this.selection.action,
       this.tick,
       this.dynamicsRng,
+      this.env,
     );
     this.lastOutcome = outcome;
     this.lastSignal = {
@@ -657,10 +669,13 @@ export class SimulationEngine {
   }
 
   private readInteroception(): { value: number; noise: number; stale: boolean } {
-    const noise = this.senseRng.gaussian() * INTEROCEPTION.noiseSigma;
-    const stale = this.lastSensed !== null && this.senseRng.chance(INTEROCEPTION.staleChance);
+    const noise = this.senseRng.gaussian() * this.sensorCfg.noiseSigma;
+    const stale = this.lastSensed !== null && this.senseRng.chance(this.sensorCfg.staleChance);
     const trueEnergy = this.physical.energy;
-    const value = stale && this.lastSensed ? this.lastSensed.value : clamp(trueEnergy + noise, 0, 112);
+    const value =
+      stale && this.lastSensed
+        ? this.lastSensed.value
+        : clamp(trueEnergy + this.sensorCfg.bias + noise, 0, 112);
     const reading = { value, noise: value - trueEnergy, stale };
     this.lastSensed = reading;
     return reading;
