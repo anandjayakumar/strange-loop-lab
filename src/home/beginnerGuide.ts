@@ -79,6 +79,8 @@ Even when its self-model was almost completely inaccurate, the organism survived
 
 It performed comparably to the organism with a learned self-model.
 
+Later, under a lethal metabolic ladder, the frozen model survived only **4%** of runs, while both the learned model and a controller with **no self-model at all** survived **100%**. A stale self-model is worse than no self-model: it keeps giving confident, wrong advice.
+
 **What we learned:** Having a model of yourself isn't automatically useful. It matters when being wrong has consequences.
 
 ### V0.2 — What if the organism starts doubting itself?
@@ -100,6 +102,8 @@ We changed how the organism used uncertainty.
 Instead of doubting everything equally, it became more cautious when approaching a dangerous energy limit.
 
 In the standard experiment, the complete second-order feedback loop improved resources by 16.26 compared with the version without that feedback.
+
+Later, a 2 × 2 factorial showed the gain is a loop-level effect of closing second-order feedback, not attributable to the risk-sensitive bound or the residual model alone.
 
 **What we learned:** It's not enough to recognise uncertainty. A system needs a useful way to respond to it.
 
@@ -208,13 +212,24 @@ The physical planner is especially interesting. Despite having the same planning
 
 This suggests that modelling possible future cognitive states contributes something beyond ordinary physical planning.
 
-But V0.6 is not universally superior. The flat blackboard and reactive architectures outperform it in some foraging environments.
+But V0.6 is not universally superior. In Gen 1–2 the resource difference is not statistically significant, while V0.6 holds a +10–12 minimum-energy margin. The robust foraging losses are in standard shift, conflict, and Gen 3 (flat blackboard 47.5 vs V0.6 32.7). It has a different set of capabilities, not an across-the-board performance advantage.
 
-It has a different set of capabilities, not an across-the-board performance advantage.
+### Safety vs. competence: why you need both a reflex and a loop
+
+Think of a brainstem reflex that keeps you breathing and a cortical loop that lets you investigate a strange noise. The reflex keeps you alive; the loop lets you learn. The V0.6.1 stress test found the same division of labour in the organism.
+
+| Architecture | Survival at E3 | Forks solved | Attribution macro-F1 | Reversal detection |
+|---|---:|---:|---:|---:|
+| Loop only | 75% | 67% | 0.357 | 101 ticks |
+| Safety floor only | 100% | 2% | 0 | never |
+| Loop + floor | 100% | 90% | 0.431 | 2 ticks |
+| Reactive reflex | 3% | 0% | 0 | never |
+
+The loop alone is capable but fragile. The floor alone is viable but vegetative: it survives by resting and almost never investigates. The loop plus the floor is the only condition that is both alive and competent. Safety should be a hard constraint; metacognition should be free to spend the remaining budget on epistemic work.
 
 ## 6. What did we actually establish?
 
-After six generations and thousands of experimental runs, the research points to several findings:
+After six generations and 79,880 seeded episodes, the research points to several findings:
 
 **1. Self-models are not automatically useful.**
 
@@ -236,6 +251,10 @@ Removing individual mechanisms disrupts specific behaviours, suggesting that the
 
 The final architecture performs well on some tasks but has weaknesses in sensor attribution, reliability estimation and foraging performance. A new stress test adds the most important correction: under a lying energy sense, the loop alone is capable but fragile, a one-parameter safety floor alone is viable but behaviourally inert, and the loop plus the floor is the only condition that is both. The loop is a competence mechanism, not a survival mechanism.
 
+**6. A stale self-model is worse than no self-model.**
+
+Under lethal metabolic stakes, the frozen self-model survived 4% of runs, while the learned model and a no-self-model controller both survived 100%. The value of learning is avoiding stale-model failure, not outperforming a reflex.
+
 The research also has important limitations:
 - The environment is small, deterministic and non-neural.
 - Sensor attribution remains imperfect, with a macro-F1 score of 0.502.
@@ -244,7 +263,18 @@ The research also has important limitations:
 - The integrated architecture does not outperform simpler controls on every task.
 - The safety floor is a policy wrapper, not an integrated pessimistic bound; the epistemic stress test uses a constant bias plus one sign flip.
 
-The main protocol contains 28,100 runs, with 800 additional corruption probes. A separate 8,700-episode V0.6 holdout reproduces the main full-architecture results without parameter retuning. The V0.6.1 stress test adds 28,500 confirmatory episodes and 7,580 calibration/pilot episodes, for 79,880 total episodes (72,300 confirmatory).
+The full evidence base is **79,880 episodes (72,300 confirmatory)**:
+
+| Protocol | Episodes |
+|---|---:|
+| V0.1–V0.6 development main protocol | 28,100 |
+| V0.1 corruption probes | 800 |
+| V0.6 untouched holdout (10001–10100) | 8,700 |
+| V0.3 factorial + V0.4 9-point sweep | 6,200 |
+| Experiment 1 confirmatory | 28,500 |
+| **Subtotal, all confirmatory** | **72,300** |
+| Experiment 1 calibration / pilot | 7,580 |
+| **Total episodes run** | **79,880** |
 
 And one distinction matters more than anything else:
 

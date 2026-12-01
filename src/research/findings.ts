@@ -85,7 +85,7 @@ export const DISCOVERIES: Discovery[] = [
     plain:
       "Simply turning down the self-model's influence when the meta-model is unsure sounds prudent, but it made V0.2 forage less and die more: the agent ignored its own warning lights exactly when they mattered. What worked was more surgical — correct the known bias, become pessimistic only near the cliff, and keep probing when far from it.",
     stats:
-      "V0.2: meta-on 32.4 vs meta-off 39.3, a −6.84 paired resource deficit. V0.3: meta-on beat meta-off in all eight regimes, +12.34 to +28.82 resources, dz 0.45–1.13, all p < 0.001; severe-prior survival 100/100 vs 93/100. V0.5 preserved the effect: +13.75 to +28.37, all p < 0.001.",
+      "V0.2: meta-on 32.4 vs meta-off 39.3, a −6.84 paired resource deficit. V0.3: meta-on beat meta-off in all eight regimes, +12.34 to +28.82 resources, dz 0.45–1.13, all p < 0.001; severe-prior survival 100/100 vs 93/100. A 2 × 2 factorial on the V0.3 engine found neither the residual model nor the risk-sensitive bound alone was significant; the gain is a loop-level effect of closing second-order feedback (L5). V0.5 preserved the effect: +13.75 to +28.37, all p < 0.001.",
     evidence:
       "V0.3 report §4; V0.5 report §3. The pessimistic cliff term itself was resource-neutral versus naive scaling; the gain comes from using meta signals at all.",
     tone: "good",
@@ -205,7 +205,7 @@ export const DISCOVERIES: Discovery[] = [
     stats:
       "V0.6 sensor-disruption suite, 100 seeds: the somatic learning gain during corruption is 0.774 [0.747, 0.799] with HOT and 1.00 without it; first-order energy MAE is lower with HOT. Attribution macro-F1 is 0.502 vs 0.000, with recall physical 0.90, energy 0.63, fatigue 0.63, shared 0.39. Shadow AUROC remains below 0.75 on every shift.",
     evidence:
-      "V0.6 report §5.3. The monitor protects the model it monitors; attribution is weak for shared degradation (0.44) even though routing succeeds.",
+      "V0.6 report §5.3. The monitor protects the model it monitors; attribution is weak for shared degradation (0.39 recall) even though routing succeeds.",
     tone: "good",
   },
   {
@@ -222,42 +222,29 @@ export const DISCOVERIES: Discovery[] = [
     tone: "good",
   },
   {
-    id: "stakes",
+    id: "stale-model",
     index: 15,
-    title: "Epistemic stakes—not scarcity—make self-modeling matter",
-    version: "v06",
+    title: "A stale self-model is worse than no self-model",
+    version: "v0",
     plain:
-      "We thought the missing ingredient was simply a harsher world. It is not. Making food scarce leaves the reflex in front: nobody dies, and it still out-forages the loop. Making the body fragile makes every controller cautious, and the reflex survives by almost never moving. What breaks the reflex is a lying sense: bias, noise and staleness in the energy channel combined with a cliff that makes a wrong estimate lethal. Stakes are epistemological, not metabolic.",
+      "A frozen self-model is harmless when errors are cheap, lethal when they are not, and worse than having no self-model at all. Under a calibrated metabolic ladder the frozen model survives only 4% of runs, while both the learned model and a controller with no self-model survive 100%. A confident, stale model keeps issuing wrong advice; a model-free controller simply reacts.",
     stats:
-      "V0.6.1, Gen 1, 100 paired seeds. Scarcity (resourceGain 8): 0 deaths; reactive 6.91 vs full 5.49 R/100 (Δ −1.42 [−2.07, −0.86], p = 0.0001). Fragility F4: full 84% / 3.76, reactive 90% / 0.18, cautious floor 100% / 4.95. Epistemic E3: full 76% / 3.97, reactive 7% / 0.38; E4: full 50% / 2.44, reactive 0% / 0.24. Only the epistemic ladder produces a survival crossover.",
+      "V0.1 holdout 10001–10100, 1,600 ticks. Benign: frozen 100% vs learned 100% (frozen forages more, +0.36 R/100, p = 0.0027). Near-lethal: 89% vs 100%. Lethal: frozen 4% vs learned 100% vs no-self-model 100%; recursive frozen 0%. Learned vs frozen +96 pp [92, 99], p = 0.0001. Meta-on 97% vs meta-off 100% (p = 0.25); raw-sensor control 98% vs 97% (ns).",
     evidence:
-      "Experiment 1 calibration, confirm and holdout; `research/experiments-1/README.md`. The three axes were calibrated on disjoint seeds 21–30; the confirmatory set is 1–100 and the holdout 10001–10100.",
-    tone: "good",
-  },
-  {
-    id: "safety-floor",
-    index: 16,
-    title: "The loop is not a survival mechanism; a safety floor is",
-    version: "v06",
-    plain:
-      "Under epistemic stakes the full loop beats a naive reflex by 50–69 percentage points. That looks like vindication until you add the simplest possible safety rule: rest whenever your estimated energy falls below a fixed floor. The floor alone survives 100% of runs, matches or beats the full loop on survival, and the loop adds nothing on top of it. The loop's survival advantage was caution, and one parameter of caution is enough.",
-    stats:
-      "E3–E4, 100 paired seeds: full vs reactive +50 to +69 pp survival (p = 0.0001); cautious floor 60 vs full +22 to +48 pp and +1.7 to +2.9 R/100 (p = 0.0001). Full + floor 60 equalizes survival at 100% but does not recover throughput (−0.61 [−1.13, −0.06] at E3 Gen 1; −0.73 [−1.22, −0.21] at E3 Gen 2). The floor was tuned on seeds 21–30 and evaluated on 1–100 and 10001–10100.",
-    evidence:
-      "Experiment 1 confirm and holdout; the floor is a policy wrapper on the same self-model estimate, with no extra information or module.",
+      "V0.6.1 V0.1 harshness ladder, holdout seeds 10001–10100; paper §2.3 and §7.5; `research/experiments-1/README.md`.",
     tone: "warn",
   },
   {
-    id: "competence",
-    index: 17,
-    title: "The loop's value is competence: fork, coherence, attribution",
+    id: "viability-competence",
+    index: 16,
+    title: "The loop is competence; a safety floor is viability",
     version: "v06",
     plain:
-      "The loop is not useless; it is doing a different job. A system that only survives is not a system that understands its own errors. The floor alone stays alive but probes almost no forks, has zero attribution accuracy and never notices a reversal. The loop alone does all of those things but dies. Put them together and you get the only condition that is both alive and competent: 100% survival, 90% fork solving, 0.431 attribution macro-F1 and 2-tick reversal detection.",
+      "Under epistemic stakes the loop alone is capable but fragile, a one-parameter safety floor alone is viable but behaviourally inert, and the loop plus the floor is the only condition that is both. Scarcity creates no deaths; fragility creates passivity; only a lying energy sense creates a survival crossover. The loop's survival advantage was caution; its distinctive value is competence.",
     stats:
-      "Holdout 10001–10100, 100 seeds. Fork E3: full 75% / 67%, full+floor 100% / 90%, floor-only 100% / 2%, reactive 29% / 0%. Conflict E3 coherence: 0.93 / 0.85 / 0.59 / 0.87. Attribution E3 macro-F1: 0.357 / 0.431 / 0 / 0. Glitch E0 absorption: 0.81 / 0.82 / 0.29 / 0.27. Reversal E3 detection: 101 / 2 / never / never ticks.",
+      "E3–E4, 100 paired seeds: full vs reactive +50–69 pp survival (p = 0.0001); floor 60 vs full +22–48 pp and +1.7–2.9 R/100 (p = 0.0001); full+floor equalizes survival but not throughput. Capability holdout 10001–10100: loop alone 75% survival / 67% fork; floor alone 100% / 2% / 0 attribution / never detects reversal; loop+floor 100% / 90% fork / 0.85 coherence / 0.431 macro-F1 / 2-tick detection.",
     evidence:
-      "Experiment 1 capability panel (2a–2e), 100-seed confirm and 100-seed holdout. The double dissociation is the paper's constructive result: separate safety from competence, then compose them.",
+      "Experiment 1 capability panel (2a–2e), 100-seed confirm and holdout; paper §7. The constructive result is a division of labour: separate safety from competence, then compose them.",
     tone: "good",
   },
 ];
@@ -535,7 +522,7 @@ export const VERSIONS: VersionDetail[] = [
       "Breaking L1 raised trap escape — self-reference is what creates the vulnerability.",
       "Frozen world became identical to no-world under skill gating.",
     ],
-    verdict: "The strongest overall version. It set the Pareto frontier that V0.4 and V0.5 would trade against.",
+    verdict: "The strongest overall version. It set the empirically observed three-way trade-off that V0.4 and V0.5 would trade against.",
     launchMode: "standard · VoI · trap and shift controls",
   },
   {
@@ -616,7 +603,7 @@ export const VERSIONS: VersionDetail[] = [
       "Explicitly demonstrated the three-way trade-off rather than hiding it.",
     ],
     failures: [
-      "No simultaneous Pareto improvement: absorption, MAE and attribution remain coupled.",
+      "No simultaneous three-way optimum: absorption, MAE and attribution remain coupled.",
       "Contextual meta transfer did not appear in the conditional regime.",
       "Learned-world advantage recovered to +4.72 resources (p = 0.027), still far below V0.3.",
       "Trap escape reached 74/100, not the 90% target.",

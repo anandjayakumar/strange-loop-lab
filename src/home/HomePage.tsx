@@ -141,6 +141,7 @@ const GLANCE = [
   { icon: FlaskConical, label: "Domain", value: "Cognitive science, artificial life, self-reference" },
   { icon: Layers, label: "Method", value: "Evolutionary simulation of a self-modelling agent" },
   { icon: BarChart3, label: "Key finding", value: "A safety floor buys viability; the loop buys competence. Neither is sufficient alone" },
+  { icon: FileText, label: "Evidence base", value: "79,880 episodes · 72,300 confirmatory" },
   { icon: CalendarDays, label: "Published", value: "Nov 30, 2026" },
   { icon: Clock3, label: "Read time", value: `~${READING_MINUTES} minutes` },
 ];
@@ -181,7 +182,8 @@ export function HomePage({ onNavigate }: { onNavigate: (target: string) => void 
             <p className="mt-5 max-w-[60ch] font-sans text-[13.5px] leading-[1.75] text-[#5d5144]">
               Six generations of a non-neural agent exploring self-modelling, metacognition, epistemic
               traps, and the measurable trade-offs of consciousness indicators — plus a V0.6.1 stress
-              test showing that safety and competence are different jobs.
+              test showing that safety and competence are different jobs. Evidence base: 79,880
+              episodes (72,300 confirmatory).
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
@@ -329,6 +331,32 @@ export function HomePage({ onNavigate }: { onNavigate: (target: string) => void 
                   <FileText size={13} />
                   Full manuscript
                 </CTA>
+              </div>
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#2a1d14]/10 pt-4 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6d6153]">
+                <a
+                  className="transition-colors hover:text-[#1c1915]"
+                  href="https://github.com/anandjayakumar/strange-loop-lab"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub ↗
+                </a>
+                <a
+                  className="transition-colors hover:text-[#1c1915]"
+                  href="https://doi.org/10.5281/zenodo.24371773"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Zenodo DOI ↗
+                </a>
+                <a
+                  className="transition-colors hover:text-[#1c1915]"
+                  href="https://doi.org/10.5281/zenodo.24371772"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Concept DOI ↗
+                </a>
               </div>
             </footer>
           </article>

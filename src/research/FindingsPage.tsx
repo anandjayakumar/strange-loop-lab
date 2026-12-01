@@ -38,6 +38,7 @@ const SECTIONS = [
   { id: "matrix", label: "Matrix", n: "03" },
   { id: "versions", label: "Deep dives", n: "04" },
   { id: "v06-indicators", label: "V0.6.1 results", n: "05" },
+  { id: "v061-stakes", label: "Stakes & safety", n: "05B" },
   { id: "frameworks", label: "Theory map", n: "06" },
 ];
 
@@ -71,8 +72,8 @@ const FIGURES = [
     src: "/paper/figures/fig4_trilemma_pareto.svg",
     title: "The illusion–tracking–diagnostic trade-off",
     caption:
-      "PP-1 pulse absorption against stationary MAE, with marker area encoding four-way attribution macro-F1. Absorbing the illusion buys calm at a measured cost to tracking and diagnosis; no point dominates the frontier.",
-    note: "Negative result · Pareto frontier",
+      "PP-1 pulse absorption against stationary MAE, with marker area encoding four-way attribution macro-F1. The 9-point suppression sweep (5,400 episodes) runs from absorption 0.167 / MAE 1.466 / F1 0.615 to 0.931 / 4.586 / 0.444: absorbing the illusion buys calm at a measured cost to tracking and diagnosis, and no point dominates all three.",
+    note: "Negative result · empirically observed three-way trade-off",
   },
   {
     id: "fig5",
@@ -83,6 +84,118 @@ const FIGURES = [
     note: "V0.6 · adversarial controls",
   },
 ];
+
+const RUN_ACCOUNTING: [string, string][] = [
+  ["V0.1–V0.6 development main protocol", "28,100"],
+  ["V0.1 corruption probes", "800"],
+  ["V0.6 untouched holdout (10001–10100)", "8,700"],
+  ["V0.3 factorial + V0.4 9-point sweep", "6,200"],
+  ["Experiment 1 confirmatory", "28,500"],
+  ["Subtotal, all confirmatory", "72,300"],
+  ["Experiment 1 calibration / pilot", "7,580"],
+  ["Total episodes run", "79,880"],
+];
+
+const V06_CROSSED: { head: string[]; rows: string[][] } = {
+  head: ["ablation", "exp 1 RPT/PP-1", "exp 2 conflict", "exp 3 attribution", "exp 4 fork", "exp 5 reversal"],
+  rows: [
+    ["No RPT (K = 1)", "+2.38*", "+0.13", "0.520", "+0.78*", "−0.08"],
+    ["No GWT bottleneck", "+0.10", "+2.53*", "0.621", "+0.20", "−0.04"],
+    ["No GWT broadcast", "+0.16", "+1.13*", "0.579", "+0.92*", "+0.16"],
+    ["No HOT monitor", "+0.10", "+0.79*", "0.000", "−0.13", "−88.74*"],
+    ["No AST schema", "−0.03", "+0.00", "0.535", "+0.91*", "+0.20"],
+    ["No cognitive self-sim", "−0.14", "+0.08", "0.541", "+2.20*", "+0.08"],
+  ],
+};
+
+const EPISTEMIC_LADDER: string[][] = [
+  ["E0 · fragility, clean sensor", "99 / 5.24", "97 / 3.65", "100 / 5.63"],
+  ["E2 · bias 6, σ 6, stale .18", "96 / 4.70", "76 / 2.92", "99 / 5.64"],
+  ["E3 · bias 9, σ 9, stale .26", "76 / 3.97", "7 / 0.38", "100 / 5.64"],
+  ["E4 · bias 12, σ 12, stale .34", "50 / 2.44", "0 / 0.24", "98 / 5.34"],
+];
+
+const CAPABILITY_PANEL: string[][] = [
+  ["Fork E0 · solved (%)", "95 / 75", "100 / 96", "100 / 0", "100 / 2"],
+  ["Fork E3 · solved (%)", "75 / 67", "100 / 90", "100 / 2", "29 / 0"],
+  ["Conflict E3 · coherence", "75 / 0.93", "100 / 0.85", "100 / 0.59", "3 / 0.87"],
+  ["Attribution E0 · macro-F1", "99 / 0.604", "100 / 0.617", "100 / 0", "71 / 0"],
+  ["Attribution E3 · macro-F1", "71 / 0.357", "100 / 0.431", "100 / 0", "4 / 0"],
+  ["Glitch E0 · absorption", "100 / 0.81", "100 / 0.82", "100 / 0.29", "99 / 0.27"],
+  ["Glitch E3 · absorption", "81 / 0.52", "100 / 0.53", "100 / 0.47", "6 / 0.57"],
+  ["Reversal E3 · detection", "74 / 101", "100 / 2", "100 / never", "6 / never"],
+];
+
+const V01_LADDER: string[][] = [
+  ["V0 benign", "100 / 4.59", "100 / 4.95", "100 / 4.98", "100 / 4.59", "100 / 4.83", "100 / 4.94"],
+  ["V1b near-lethal", "100 / 4.31", "89 / 3.91", "100 / 4.18", "100 / 4.31", "27 / 1.48", "100 / 3.84"],
+  ["V2 lethal", "100 / 2.91", "4 / 0.64", "97 / 2.88", "100 / 2.91", "0 / 0.40", "100 / 2.78"],
+];
+
+const EVIDENCE_LEVELS: string[][] = [
+  ["RPT-1/2", "Yes", "Yes · absorption 0.814 vs 0.290", "None"],
+  ["GWT-1–4", "Yes", "Yes · bottleneck and broadcast", "None"],
+  ["HOT-2/3/4", "Yes", "Yes, task-specific", "None"],
+  ["AST-1", "Yes", "Yes · recovery 19 vs 256 ticks", "None"],
+  ["PP-1", "Yes", "Yes · three-way trade-off", "None"],
+  ["AE-1/2", "Yes", "Partial · AE-2 fork; AE-1 implementation only", "None"],
+];
+
+function DataTable({
+  head,
+  rows,
+  note,
+  minWidth = 720,
+}: {
+  head: string[];
+  rows: string[][];
+  note?: string;
+  minWidth?: number;
+}) {
+  return (
+    <div className="mt-4">
+      <div className="overflow-x-auto border-y border-lab-line">
+        <table className="w-full border-collapse text-left" style={{ minWidth }}>
+          <thead>
+            <tr className="border-b border-lab-line">
+              {head.map((label) => (
+                <th
+                  key={label}
+                  className="px-3 py-2 font-sans text-[8.5px] font-medium uppercase tracking-[0.14em] text-lab-faint"
+                >
+                  {label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, index) => (
+              <tr key={index} className="border-b border-lab-line/70">
+                {row.map((cell, cellIndex) => (
+                  <td
+                    key={cellIndex}
+                    className={
+                      cellIndex === 0
+                        ? "px-3 py-2 font-serif text-[12.5px] text-lab-text"
+                        : "px-3 py-2 font-mono text-[10px] text-lab-muted"
+                    }
+                  >
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {note ? (
+        <p className="mt-2 max-w-[84ch] font-serif text-[11.5px] italic leading-relaxed text-lab-faint">
+          {note}
+        </p>
+      ) : null}
+    </div>
+  );
+}
 
 function VersionBadge({ version }: { version: VersionKey }) {
   return (
@@ -237,6 +350,7 @@ export function FindingsPage({
                 {[
                   ["6", "architectures"],
                   ["100", "paired seeds"],
+                  ["79,880", "episodes"],
                   [String(DISCOVERIES.length), "findings"],
                   ["0", "consciousness claims"],
                 ].map(([value, label]) => (
@@ -245,6 +359,49 @@ export function FindingsPage({
                     <span className="label">{label}</span>
                   </div>
                 ))}
+              </div>
+              <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 border-t border-lab-line pt-4 lg:grid-cols-12">
+                <div className="lg:col-span-8">
+                  <div className="label">run accounting · Table 14</div>
+                  <DataTable
+                    head={["protocol", "episodes"]}
+                    rows={RUN_ACCOUNTING}
+                    minWidth={440}
+                    note="72,300 confirmatory episodes; the 7,580 calibration/pilot episodes are reported separately because they include tuning seeds and overlapping condition–seed cells."
+                  />
+                </div>
+                <div className="lg:col-span-4">
+                  <div className="label">data & code</div>
+                  <div className="mt-3 flex flex-col items-start gap-2.5 text-[12px] leading-relaxed">
+                    <a
+                      className="btn-link"
+                      href="https://github.com/anandjayakumar/strange-loop-lab"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      GitHub repository
+                      <ArrowUpRight size={11} />
+                    </a>
+                    <a
+                      className="btn-link"
+                      href="https://doi.org/10.5281/zenodo.24371773"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Zenodo DOI · 10.5281/zenodo.24371773
+                      <ArrowUpRight size={11} />
+                    </a>
+                    <a
+                      className="btn-link"
+                      href="https://doi.org/10.5281/zenodo.24371772"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Concept DOI · 10.5281/zenodo.24371772
+                      <ArrowUpRight size={11} />
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -309,9 +466,9 @@ export function FindingsPage({
               <ul className="mt-4 space-y-3">
                 {[
                   "Consciousness, sentience or subjective experience of any kind.",
-                  "A free-lunch Pareto improvement: top-down illusion absorption has a measured cost to tracking and attribution.",
+                  "A free-lunch three-way optimum: top-down illusion absorption has a measured cost to tracking and attribution.",
                   "A contextual meta-model that transfers to survival when the failure is uniform (the Goodhart gap).",
-                  "Universal trap escape: V0.5 reached 80% because some agents hit a genuine energy plateau.",
+                  "Universal trap escape: V0.5 reached 74% (74/100) because some agents hit a genuine energy plateau.",
                   "That the loop is a survival mechanism: under epistemic stakes a one-parameter floor matches or beats it, and the loop adds nothing on top of the floor.",
                 ].map((item) => (
                   <li key={item} className="flex gap-3 text-[13px] leading-[1.65] text-lab-muted">
@@ -680,8 +837,9 @@ export function FindingsPage({
                 the original null: the recurrent loop is load-bearing, taking single-tick absorption to 0.814
                 against 0.290 without it. The costs remain explicit: confidence calibration stays
                 below target under energy-channel corruption, attribution is weak for shared
-                degradation, and the significant resource losses are standard shift and conflict. In
-                the held-out maps the apparent reactive advantage is not significant. The V0.6.1
+                degradation, and the robust resource losses are standard shift (−17.38), conflict
+                (−11.30), and Gen 3 (flat 47.5 vs full 32.7); in Gen 1–2 the paired differences are
+                −2.54 and −1.03 (ns), while V0.6 holds a +10–12 minimum-energy margin. The V0.6.1
                 stress test then separates viability from competence: a one-parameter safety floor
                 matches or beats the loop on survival, while the loop retains the fork, coherence,
                 attribution and reversal capabilities. The loop plus the floor is the only condition
@@ -728,52 +886,23 @@ export function FindingsPage({
             </div>
           </div>
 
-          <div className="mt-10 overflow-x-auto border-y border-lab-line">
-            <table className="w-full min-w-[720px] border-collapse text-left">
-              <thead>
-                <tr className="border-b border-lab-line">
-                  {["mechanism", "exp 1 settling", "exp 2 competition", "exp 3 meta", "exp 4 fork", "exp 5 reversal"].map(
-                    (label) => (
-                      <th
-                        key={label}
-                        className="px-3 py-2 font-sans text-[8.5px] font-medium uppercase tracking-[0.14em] text-lab-faint"
-                      >
-                        {label}
-                      </th>
-                    ),
-                  )}
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ["RPT (K = 3)", "++", "—", "—", "—", "—"],
-                  ["GWT bottleneck", "—", "++", "—", "—", "—"],
-                  ["GWT broadcast", "—", "+", "—", "—", "0"],
-                  ["HOT reliability", "—", "—", "++", "+", "++"],
-                  ["AST-1 schema", "+", "++", "—", "—", "—"],
-                  ["AE-2 cognitive rollout", "—", "—", "—", "++", "—"],
-                ].map((row) => (
-                  <tr key={row[0]} className="border-b border-lab-line/70">
-                    <td className="px-3 py-2 font-serif text-[13px] text-lab-text">{row[0]}</td>
-                    {row.slice(1).map((cell, index) => (
-                      <td key={index} className="px-3 py-2 font-mono text-[10px] text-lab-muted">
-                        <span
-                          className={
-                            cell === "++"
-                              ? "text-lab-green"
-                              : cell === "0"
-                                ? "text-lab-red"
-                                : ""
-                          }
-                        >
-                          {cell}
-                        </span>
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-10">
+            <div className="label">Table 8 · full 6 × 5 crossed ablation matrix</div>
+            <DataTable
+              head={V06_CROSSED.head}
+              rows={V06_CROSSED.rows}
+              minWidth={900}
+              note="Cells are Cohen's d_z for the primary contrast (Exp 1 absorption, Exp 2 coherence, Exp 4 fork solved, Exp 5 detection latency) and four-way attribution macro-F1 for Exp 3; * marks Holm-adjusted p < 0.05. Positive values mean the intact architecture is higher; negative values mean the ablation is higher."
+            />
+            <div className="mt-5 rounded-[3px] border border-lab-line bg-lab-panel px-4 py-3">
+              <div className="label">untouched 100-seed holdout · 10001–10100</div>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-lab-muted">
+                Absorption 0.808 vs 0.814; conflict coherence 0.932 vs 0.949; attribution
+                macro-F1 0.501 vs 0.502; fork solved 85% vs 84%; fork resources 58.3 vs 57.2.
+                Across 87 conditions the mean absolute resource difference was 1.95 (largest
+                6.53, No-GWT bottleneck Exp 1).
+              </p>
+            </div>
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-x-12 gap-y-6 lg:grid-cols-2">
@@ -835,11 +964,86 @@ export function FindingsPage({
                 </li>
                 <li>
                   <span className="text-lab-text">Generalization is mixed.</span> Full wins the fork
-                  and conflict coherence, but flat and reactive out-forage it in standard shift,
-                  conflict and the compound suite (flat 47.5 vs full 32.7 in Gen3).
+                  and conflict coherence. In Gen 1–2 the paired resource differences are −2.54
+                  [−8.25, 3.75] and −1.03 [−6.89, 4.41] (ns), while V0.6 holds a +10–12
+                  minimum-energy margin. The robust losses are standard shift (−17.38), conflict
+                  (−11.30), and Gen 3 (flat 47.5 vs 32.7).
                 </li>
               </ul>
             </div>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------ v0.6.1 stakes */}
+        <section id="v061-stakes" className="mt-20 scroll-mt-32">
+          <SectionHead
+            n="05B"
+            tag="Experiment 1"
+            title="Stakes, safety, and the viability–competence dissociation"
+            subtitle="Three stakes axes, a one-parameter safety floor, and a capability panel. Scarcity produces no deaths; fragility produces passivity; only epistemic stakes create a survival crossover."
+          />
+
+          <div className="grid grid-cols-1 gap-x-12 gap-y-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="editorial-drop max-w-[64ch] text-[14px] leading-[1.75] text-lab-muted">
+                The V0.6.1 stress test changes the interpretation of the loop. Under epistemic
+                stakes—biased, noisy, stale interoception combined with a lethal cliff—the full
+                loop beats a naive reflex by 50–69 percentage points. But a one-parameter safety
+                floor (rest whenever estimated energy is below 60) matches or beats the full loop
+                on survival, and giving the loop the same floor adds no throughput. The loop is not
+                a survival mechanism. Its distinctive value is competence.
+              </p>
+              <p className="mt-4 max-w-[64ch] text-[13.5px] leading-[1.75] text-lab-muted">
+                The capability panel is the constructive result. Loop alone: 75% survival, 67%
+                fork solving, 0.357 attribution macro-F1, 101-tick reversal detection. Floor
+                alone: 100% survival, 0–2% fork probing, zero attribution, never detects the
+                reversal. Loop + floor: 100% survival, 90% fork solving, 0.85 conflict coherence,
+                0.431 macro-F1 and 2-tick detection. Neither component is sufficient alone.
+              </p>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="rounded-[3px] border border-lab-line bg-lab-panel px-4 py-4">
+                <div className="label">the design principle</div>
+                <p className="mt-2 font-serif text-[17px] leading-snug text-lab-text">
+                  Safety should be a hard constraint. Metacognition should be free to spend the
+                  remaining budget on epistemic work.
+                </p>
+                <p className="mt-2 text-[12px] leading-relaxed text-lab-muted">
+                  Separate the safety mechanism from the epistemic mechanism, then compose them.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-2">
+            <div>
+              <div className="label">Table 10 · epistemic-stakes ladder</div>
+              <DataTable
+                head={["rung", "full", "reactive", "floor 60"]}
+                rows={EPISTEMIC_LADDER}
+                minWidth={560}
+                note="Gen 1, 100 paired seeds; cells are survival / resources per 100 scheduled ticks. Gen 2 replicates. At E3–E4 the full loop beats the reactive control by 50–69 pp, while floor 60 beats the full loop by 22–48 pp (p = 0.0001)."
+              />
+            </div>
+            <div>
+              <div className="label">Table 12 · V0.1 harshness ladder</div>
+              <DataTable
+                head={["rung", "B learned", "B frozen", "C", "C meta-off", "C frozen", "A no self"]}
+                rows={V01_LADDER}
+                minWidth={720}
+                note="Holdout 10001–10100, 1,600 ticks; cells are survival / R/100. At V2 the frozen self-model survives 4% vs 100% for the learned model and 100% for the no-self-model controller. Learned vs frozen +96 pp [92, 99], p = 0.0001."
+              />
+            </div>
+          </div>
+
+          <div className="mt-10">
+            <div className="label">Table 11 · capability panel under epistemic stakes</div>
+            <DataTable
+              head={["test", "full", "full + floor 60", "floor only", "reactive"]}
+              rows={CAPABILITY_PANEL}
+              minWidth={820}
+              note="Holdout seeds 10001–10100, 100 seeds. Cells are survival / capability. The loop alone is capable but fragile; the floor alone is viable but behaviourally inert; the combination is the only condition that is both."
+            />
           </div>
         </section>
 
@@ -906,6 +1110,16 @@ export function FindingsPage({
             ))}
           </div>
 
+          <div className="mt-12">
+            <div className="label">Table 13 · three-level evidence classification</div>
+            <DataTable
+              head={["indicator", "level 1 · implementation", "level 2 · controlled functional", "level 3 · broad theoretical"]}
+              rows={EVIDENCE_LEVELS}
+              minWidth={820}
+              note="This work claims Level 1–2 only. Level 3 would require convergent validation across independent tasks, theories and laboratories. No row reaches Level 3, and nothing here is evidence of phenomenal consciousness."
+            />
+          </div>
+
           <div className="mt-12 grid grid-cols-1 gap-x-14 gap-y-7 sm:grid-cols-2">
             {GUARDRAILS.map((guardrail) => (
               <div key={guardrail.title} className="border-t border-lab-line pt-4">
@@ -932,10 +1146,30 @@ export function FindingsPage({
                 evidence of consciousness, sentience or subjective experience.
               </p>
             </div>
-            <button className="btn h-8 px-3.5" onClick={onBack}>
-              <BookOpen size={12} />
-              Back to the lab
-            </button>
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                className="btn-link"
+                href="https://github.com/anandjayakumar/strange-loop-lab"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub
+                <ArrowUpRight size={11} />
+              </a>
+              <a
+                className="btn-link"
+                href="https://doi.org/10.5281/zenodo.24371773"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Zenodo DOI
+                <ArrowUpRight size={11} />
+              </a>
+              <button className="btn h-8 px-3.5" onClick={onBack}>
+                <BookOpen size={12} />
+                Back to the lab
+              </button>
+            </div>
           </div>
         </footer>
       </main>
