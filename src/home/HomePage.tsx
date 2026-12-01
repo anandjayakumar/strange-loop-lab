@@ -142,7 +142,7 @@ const GLANCE = [
   { icon: Layers, label: "Method", value: "Evolutionary simulation of a self-modelling agent" },
   { icon: BarChart3, label: "Key finding", value: "A safety floor buys viability; the loop buys competence. Neither is sufficient alone" },
   { icon: FileText, label: "Evidence base", value: "79,880 episodes · 72,300 confirmatory" },
-  { icon: CalendarDays, label: "Published", value: "Nov 30, 2026" },
+  { icon: CalendarDays, label: "Published", value: "Dec 1, 2026" },
   { icon: Clock3, label: "Read time", value: `~${READING_MINUTES} minutes` },
 ];
 
@@ -163,7 +163,7 @@ export function HomePage({ onNavigate }: { onNavigate: (target: string) => void 
               <span className="text-[#b5532a]">·</span>
               <span>Vol. 03</span>
               <span className="text-[#b5532a]">·</span>
-              <span>Nov 30, 2026</span>
+              <span>Dec 1, 2026</span>
               <span className="text-[#b5532a]">·</span>
               <span>~{READING_MINUTES} min read</span>
             </div>

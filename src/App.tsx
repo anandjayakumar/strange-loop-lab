@@ -26,7 +26,7 @@ export default function App() {
 
   useEffect(() => {
     const titles: Record<RouteState["name"], string> = {
-      home: "Strange Loop Lab — when self-models trap themselves",
+      home: "Viability Is Not Competence - Strange Loop Lab",
       research: "Interactive simulation lab — Strange Loop Lab",
       findings: "Scientific findings — Strange Loop Lab",
       paper: "Manuscript — Strange Loop Lab",

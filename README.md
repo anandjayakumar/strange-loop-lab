@@ -18,8 +18,8 @@ and `/findings`.
 
 ### Current paper
 
-> **When Self-Models Trap Themselves: Causal Ablations, Functional Dissociation, and Precision
-> Trade-Offs of Consciousness Indicators in a White-Box Agent**
+> **Viability Is Not Competence: Self-Models, Epistemic Traps, and Consciousness Indicators in a
+> White-Box Agent**
 
 `paper/main.pdf` and `paper/arxiv/main.pdf`. The manuscript reports 28,100 main-protocol
 episodes, 800 V0.1 corruption probes, an 8,700-episode untouched V0.6 holdout, 6,200 hardening
@@ -309,9 +309,9 @@ from **Findings** and **Paper**.
 ## Publication and reproducibility
 
 - **Manuscript:** `paper/main.pdf` (20 pages, 5 figures); arXiv source `paper/arxiv/main.pdf`
-  (17 pages) and `paper/arxiv/arxiv-submission.zip`.
-- **Title:** *When Self-Models Trap Themselves: Causal Ablations, Functional Dissociation, and
-  Precision Trade-Offs of Consciousness Indicators in a White-Box Agent*.
+  (16 pages) and `paper/arxiv/arxiv-submission.zip`.
+- **Title:** *Viability Is Not Competence: Self-Models, Epistemic Traps, and Consciousness
+  Indicators in a White-Box Agent*.
 - **Paper page:** `/paper`; **findings:** `/findings`; **live lab:** https://strangeloops.pages.dev.
 
 | Protocol | Cells | Seeds | Episodes |
@@ -344,8 +344,8 @@ If you use the software, cite the archived release:
 ```bibtex
 @software{jayakumar_strange_loop_lab_2026,
   author       = {Jayakumar, Anand},
-  title        = {Strange Loop Lab: A White-Box Laboratory for Self-Model and Consciousness-Indicator Research},
-  version      = {0.6.0},
+  title        = {Viability Is Not Competence: Self-Models, Epistemic Traps, and Consciousness Indicators in a White-Box Agent},
+  version      = {0.6.1},
   year         = {2026},
   doi          = {10.5281/zenodo.24371773},
   url          = {https://github.com/anandjayakumar/strange-loop-lab}

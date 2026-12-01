@@ -41,16 +41,20 @@ export function PaperPage({ onNavigate }: { onNavigate: (target: string) => void
           <div className="min-w-0">
             <div className="kicker">Formal manuscript · 2026</div>
             <h1 className="display mt-3 max-w-[34ch] text-[38px] leading-[0.98] sm:text-[52px]">
-              When Self-Models <span className="italic text-lab-amber">Trap Themselves</span>
+              Viability Is Not <span className="italic text-lab-amber">Competence</span>
             </h1>
-            <p className="mt-2 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-lab-text">
+            <p className="mt-2 max-w-[60ch] font-serif text-[17px] italic leading-snug text-lab-muted">
+              Self-Models, Epistemic Traps, and Consciousness Indicators in a White-Box Agent
+            </p>
+            <p className="mt-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-lab-text">
               Anand Jayakumar
             </p>
             <p className="mt-3 max-w-[72ch] text-[13.5px] leading-relaxed text-lab-muted">
-              Epistemic probing, risk-sensitive metacognition, precision trade-offs and a
-              viability–competence dissociation in a white-box self-referential agent. Six
-              architectures, 79,880 seeded episodes (72,300 confirmatory), an empirically observed
-              three-way trade-off, and a unified-architecture ablation-based functional dissociation.
+              Self-models, epistemic traps, consciousness-indicator mechanisms and a
+              viability–competence dissociation in a deterministic white-box agent. Six
+              architectures, 79,880 seeded episodes (72,300 confirmatory): a stale self-model is
+              worse than none, and a one-parameter safety floor buys viability while the loop buys
+              competence.
             </p>
           </div>
 

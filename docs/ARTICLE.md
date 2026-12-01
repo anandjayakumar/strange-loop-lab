@@ -1,4 +1,4 @@
-# When Self-Models Trap Themselves: What a Tiny Digital Organism Taught Us About Self-Reference and the Mind
+# Viability Is Not Competence: What a Tiny Digital Organism Taught Us About Self-Reference and the Mind
 
 In 1979, the cognitive scientist Douglas Hofstadter published *Gödel, Escher, Bach*, proposing a radical idea about how minds work. Consciousness and the sense of "I," Hofstadter argued, are not magical substances. Instead, they emerge from **strange loops**—tangled hierarchies where a system builds an internal model of the world, then builds a model of *itself*, and eventually allows those high-level self-beliefs to loop back down and rewrite its own low-level behavior and learning.
 

@@ -5,12 +5,12 @@ layout that arXiv can compile directly.
 
 ## Metadata
 
-- **Title:** When Self-Models Trap Themselves: Epistemic Probing, Risk-Sensitive
-  Metacognition, and Precision Trade-Offs in a White-Box Self-Referential Agent
+- **Title:** Viability Is Not Competence: Self-Models, Epistemic Traps, and
+  Consciousness Indicators in a White-Box Agent
 - **Author:** Anand Jayakumar
 - **Primary category:** cs.AI
 - **Cross-list:** q-bio.NC
-- **Comments:** 10 pages, 4 figures, 4 tables. Code and data statement included.
+- **Comments:** 16 pages, 5 figures, 14 tables. Code and data statement included.
 - **License:** CC BY 4.0 (recommended for maximum reuse; arXiv's default
   non-exclusive licence is the alternative)
 - **ORCID / affiliation:** add in the arXiv metadata form. "Independent
