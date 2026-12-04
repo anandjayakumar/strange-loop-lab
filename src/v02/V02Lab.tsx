@@ -226,7 +226,7 @@ export function V02Lab({
           </div>
         </div>
         <footer className="border-t border-lab-line/60 px-1 pb-5 pt-3 text-[9px] leading-relaxed text-lab-faint">
-          V0.2 is a research instrument, not a consciousness claim. The learned meta-model predicts
+          V0.2 is a research instrument for studying self-reference. The learned meta-model predicts
           observable first-order error; latent errors, shadow outcomes and regime labels are
           evaluation-only. V0.1 remains available through the V0.1 switch.
         </footer>

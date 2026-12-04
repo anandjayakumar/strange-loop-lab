@@ -127,8 +127,8 @@ export function V0Lab({ onNavigate }: { onNavigate: (target: string) => void }) 
           <div className="grid grid-cols-1 gap-8 pb-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="font-serif text-[19px] leading-snug text-lab-text">
-                Inspired by Hofstadter&rsquo;s strange loop; built as a falsifiable instrument, not a
-                theory of mind.
+                Inspired by Hofstadter&rsquo;s strange loop; built as a falsifiable instrument for
+                studying self-reference.
               </p>
               <p className="mt-3 max-w-[86ch] text-[11.5px] leading-relaxed text-lab-muted">
                 Every estimate on this page is computed locally from the seeded run. This is an

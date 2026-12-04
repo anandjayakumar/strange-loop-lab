@@ -433,7 +433,7 @@ export function V06Lab({ onNavigate }: { onNavigate: (target: string) => void })
         </div>
 
         <footer className="border-t border-lab-line/60 px-1 pb-5 pt-3 text-[9px] leading-relaxed text-lab-faint">
-          V0.6 is a research instrument, not a consciousness claim. Each module competes on an
+          V0.6 is a research instrument for studying self-reference. Each module competes on an
           observable salience signal; the workspace has a hard capacity limit; the broadcast is the
           only path by which a winner can change perception, learning or a partner module. Latent
           errors, shadow probes and scenario labels remain evaluation-only and are never read by the

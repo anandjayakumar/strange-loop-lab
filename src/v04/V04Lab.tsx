@@ -351,7 +351,7 @@ export function V04Lab({
           </div>
         </div>
         <footer className="border-t border-lab-line/60 px-1 pb-5 pt-3 text-[9px] leading-relaxed text-lab-faint">
-          V0.4 is a research instrument, not a consciousness claim. Reliability, skill and AUROC are
+          V0.4 is a research instrument for studying self-reference. Reliability, skill and AUROC are
           computed against observable outcomes; latent errors, shadow probes and regime labels remain
           evaluation-only. Ablation toggles rebuild the same seed without a feedback edge, so a
           difference between runs is causal, not a different random stream. V0.2 and V0.1 stay

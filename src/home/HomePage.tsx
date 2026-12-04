@@ -311,7 +311,7 @@ export function HomePage({ onNavigate }: { onNavigate: (target: string) => void 
                 Explore the evidence
               </div>
               <p className="mt-3 max-w-[70ch] font-serif text-[24px] leading-[1.35] text-[#1c1915]">
-                A falsifiable instrument for studying self-reference, built with no claim of consciousness.
+                A falsifiable instrument for studying self-reference in a computational system.
               </p>
               <p className="mt-3 max-w-[72ch] text-[13.5px] leading-[1.75] text-[#5d5144]">
                 The code, the seeds and the full statistical record are open. Read the cross-version

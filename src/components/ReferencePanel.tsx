@@ -69,7 +69,7 @@ export function ReferencePanel({ snapshot }: { snapshot: EngineSnapshot }) {
       </div>
 
       <div className="mt-2 rounded border border-lab-amber/15 bg-lab-amber/[0.035] px-2.5 py-2">
-        <div className="mono-label text-lab-amber/80">not a consciousness score</div>
+        <div className="mono-label text-lab-amber/80">functional measurement</div>
         <p className="mt-1 text-[9px] leading-relaxed text-lab-faint">
           These are measurements of prediction, influence and calibration in a computational
           system. The lab makes no claim that the agent is aware, sentient or intelligent.
