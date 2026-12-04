@@ -36,6 +36,7 @@ npx tsx tools/experiments1.ts --mode capability --seeds 20
 npx tsx tools/experiments1.ts --mode capabilityConfirm --seeds 100
 npx tsx tools/experiments1.ts --mode capabilityConfirm --seed-start 10001 --seeds 100 \
   --out research/experiments-1/capability-holdout.json
+npx tsx tools/trapPriorSensitivity.ts
 ```
 
 ## Headline numbers (seed 1–100 confirm; holdout 10001–10100 where noted)

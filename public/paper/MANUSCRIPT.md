@@ -1,15 +1,11 @@
-# Viability Is Not Competence: Self-Models, Epistemic Traps, and Consciousness Indicators in a White-Box Agent
+# The Loop and the Floor: How Competence and Survival Split in a Self-Modeling Agent
 
 
 **Anand Jayakumar**
 
 ## Abstract
 
-Self-models and consciousness-linked mechanisms—such as predictive processing, global workspaces, higher-order monitoring, and attention schemas—are often assumed to improve robustness and survival. We test that assumption in *Strange Loop Lab*, a deterministic, non-neural, white-box survival sandbox in which an agent learns a first-order body model (M₁), a second-order reliability monitor (M₂), and an internal model of its own precision allocation. Across six architectural generations (V0.1–V0.6.1) and 79,880 seeded episodes (72,300 confirmatory; 100 paired seeds per condition, including an untouched holdout), we find that **viability and epistemic competence are separate jobs**.
-
-First, self-models are behaviourally inert in forgiving worlds (frozen 0.09-accurate model: 99/100 survival), while under lethal stakes a stale self-model collapses to 4/100 even as both learned and no-self-model controllers survive 100/100: a stale self-model is worse than none. Second, naive second-order doubt harms control (−6.84 resources), whereas closing the second-order feedback loop reverses the sign (+12.3 to +28.8; loop-level in a 2×2 factorial). Third, policy-relevant body–terrain beliefs create self-confirming epistemic traps (0/100 pragmatic escapes) that second-order probing escapes in 66–74/100 runs with zero deaths, while precision gating exposes an empirically observed three-way trade-off across illusion absorption, tracking, and four-way attribution. Fourth, in our unified six-indicator architecture (V0.6), ablations reveal a functional dissociation across competition, broadcast, recurrence, higher-order monitoring, attention-schema recovery, and cognitive self-simulation (solving 84% of epistemic forks versus 1% for a horizon-matched physical MPC planner).
-
-Crucially, under harsh epistemic stakes (biased, noisy, stale interoception with a lethal cliff), the full loop is capable but fragile (75% survival, 67% forks), a one-parameter cautious energy floor is viable but inert (100% survival, 0–2% forks, zero attribution), and only their composition is both viable and competent (100% survival, 90% forks, 2-tick reversal detection). Costs remain explicit: off-policy shadow AUROC stays below 0.75, attribution macro-F1 is 0.431–0.502, and flat or reactive controls out-forage the architecture in shift and conflict. An untouched 100-seed holdout reproduces the full-architecture pattern. All mechanisms are inspectable predictors and controllers; nothing here is evidence of consciousness or subjective experience.
+Self-models and consciousness-linked mechanisms are often assumed to improve robustness. We test that assumption in a deterministic, non-neural, white-box survival sandbox. Across six architectural generations (V0.1–V0.6) and 79,880 seeded episodes (72,300 confirmatory; 100 paired seeds per condition, including an untouched holdout), survival and epistemic competence prove to be separate jobs. In forgiving worlds a self-model is behaviorally inert (frozen 0.09-accurate model: 99/100 survival). Under lethal stakes a stale self-model collapses to 4/100 while both learned and no-self-model controllers survive 100/100. Naive second-order doubt harms control (−6.84 resources); closing the second-order loop reverses the sign (+12.3 to +28.8). Policy-relevant body–terrain beliefs create self-confirming epistemic traps (0/100 pragmatic escapes) that second-order probing escapes in 66–74/100 runs with zero deaths. Precision gating exposes a three-way trade-off across illusion absorption, tracking, and attribution. In the unified six-indicator architecture (V0.6), under harsh epistemic stakes the full strange loop is capable but fragile (75% survival, 67% forks), and a one-parameter cautious energy floor is viable but inert (100% survival, 0–2% forks, zero attribution). Only their composition—the loop and the floor—is both viable and competent (100% survival, 90% forks, 2-tick reversal detection). Costs remain explicit (shadow AUROC < 0.75; attribution macro-F1 0.431–0.502), and an untouched 100-seed holdout reproduces the pattern.
 
 ---
 
@@ -19,15 +15,17 @@ Hofstadter's strange loop is a system that, through a hierarchy of levels, comes
 
 The work sits at the intersection of four literatures.
 
-**Operationalising consciousness and metacognitive indicators.** Butlin et al. [3] assembled a rubric of indicator properties — recurrent processing, global workspace [12], higher-order theories, predictive processing, attention schema, agency and embodiment — and asked which computational features are associated with consciousness in the science. Post-2023 applications of that rubric have been largely qualitative, and mostly aimed at black-box language models whose internal variables cannot be identified with a mechanism. Strange Loop Lab is a **mathematically transparent, non-neural, white-box survival sandbox** that jointly operationalises **RPT-1/2** (recurrent processing), **GWT-1–4** (global workspace and broadcast), **PP-1** (predictive processing), **HOT-2/3** (higher-order reliability monitoring), **AE-1/2** (agency and embodiment) and **AST-1** (attention schema) under strict counterfactual shadow-probe isolation, and it exhibits a quantitative **observed three-way trade-off** among them. Every indicator is a named variable in code, every edge is a switch, and every reported number is regenerated from seeded runs.
+**Operationalizing consciousness and metacognitive indicators.** Butlin et al. [3] assembled a rubric of indicator properties — recurrent processing, global workspace [12], higher-order theories, predictive processing, attention schema, agency and embodiment — and asked which computational features are associated with consciousness in the science. Post-2023 applications of that rubric have been largely qualitative, and mostly aimed at black-box language models whose internal variables cannot be identified with a mechanism. Our testbed is a **mathematically transparent, non-neural, white-box survival sandbox** that jointly operationalizes **RPT-1/2** (recurrent processing), **GWT-1–4** (global workspace and broadcast), **PP-1** (predictive processing), **HOT-2/3** (higher-order reliability monitoring), **AE-1/2** (agency and embodiment) and **AST-1** (attention schema) under strict counterfactual shadow-probe isolation, and it exhibits a quantitative **observed three-way trade-off** among them. Every indicator is a named variable in code, every edge is a switch, and every reported number is regenerated from seeded runs.
 
 **Embodied second-order metacognition.** Bayesian accounts of metacognition model confidence as a second-order estimate of first-order performance [4,5]. Most computational treatments are static perceptual wagering tasks. We embed second-order error prediction inside a homeostatic metabolic cliff environment where errors are lethal. Two results follow. First, naive confidence down-scaling *harms* survival: the agent stops trusting its own exhaustion warning and forages until collapse (**−6.84** resources, V0.2). Asymmetric risk-sensitive pessimism near the cliff — not symmetric doubt — produces the gain (**+12.34 to +28.82**). Second, compact one-parameter rolling residuals plus a persistent directional-bias head outperform a high-dimensional online contextual meta-regressor under non-stationary shifts; the contextual model is slightly *worse* than the baseline-only ablation on AUROC (Δ = −0.01 [−0.02, 0.01], p = 0.812).
 
-**Self-fulfilling epistemic traps and active inference.** Active inference treats action selection as minimising expected free energy, with epistemic value driving information-seeking [6,7]. Homeostatic and allostatic interoceptive control formalises the same loop for bodily regulation [10]. We connect this to the clinical avoidance paradox and to Hofstadterian self-reference. A pragmatic agent that believes rough terrain is catastrophically expensive never visits it, never collects the evidence that would correct the belief, and starves (**0/100** escapes, **0.0** resources). The crucial ablation is **L1**: a blind reactive agent with no causal self-model cannot be trapped by a false metabolic phobia, because it has no prior to act on. Acquiring the self-model creates the vulnerability. Escape requires second-order epistemic probing that is *evidence-discounted*: V0.3's decision-VoI escapes 66/100 with zero deaths; V0.5's plateau-breaking probe raises this to 74/100 at 78.1 resources with zero deaths, while random exploration escapes more often (93/100) but at roughly half the resources and with a death.
+**Self-fulfilling epistemic traps and active inference.** Active inference treats action selection as minimizing expected free energy, with epistemic value driving information-seeking [6,7]. Homeostatic and allostatic interoceptive control formalises the same loop for bodily regulation [10]. We connect this to the clinical avoidance paradox and to Hofstadterian self-reference. A pragmatic agent that believes rough terrain is catastrophically expensive never visits it, never collects the evidence that would correct the belief, and starves (**0/100** escapes, **0.0** resources). The crucial ablation is **L1**: a blind reactive agent with no causal self-model cannot be trapped by a false metabolic phobia, because it has no prior to act on. Acquiring the self-model creates the vulnerability. Escape requires second-order epistemic probing that is *evidence-discounted*: V0.3's decision-VoI escapes 66/100 with zero deaths; V0.5's plateau-breaking probe raises this to 74/100 at 78.1 resources with zero deaths, while random exploration escapes more often (93/100) but at roughly half the resources and with a death.
 
-**Internal precision and the attention schema.** Attention Schema Theory proposes that the brain models its own attentional state and that this model is what makes attention reportable [8,9]. AST work has mostly targeted external visual selection. We extend AST-1 to **internal 5-channel precision allocation**: M₂ estimates the agent's own precision weights over interoceptive channels, and the schema gates prior versus sensory gain. The test is post-glitch perseveration. After a transient single-channel anomaly ends, a precision filter can remain stuck distrusting the sensor. Modelling its own precision state lets the agent notice that the disagreement is gone and release suppression: recovery gain **0.237 vs 0.181 without the schema (dz = 1.13, p < 0.001)**.
+**Internal precision and the attention schema.** Attention Schema Theory proposes that the brain models its own attentional state and that this model is what makes attention reportable [8,9]. AST work has mostly targeted external visual selection. We extend AST-1 to **internal 5-channel precision allocation**: M₂ estimates the agent's own precision weights over interoceptive channels, and the schema gates prior versus sensory gain. The test is post-glitch perseveration. After a transient single-channel anomaly ends, a precision filter can remain stuck distrusting the sensor. Modeling its own precision state lets the agent notice that the disagreement is gone and release suppression: recovery gain **0.237 vs 0.181 without the schema (dz = 1.13, p < 0.001)**.
 
 **Contributions.** (1) A preserved six-generation ladder (V0.1 → V0.6) with 100 paired seeds each, released with raw per-run JSON. (2) A causal demonstration that a policy-relevant body–terrain cost model creates a self-confirming epistemic trap (L1 vulnerability) and that second-order probing resolves it (L2 rescue). (3) An asymmetric risk-sensitive control result showing why symmetric metacognitive doubt fails. (4) A quantitative illusion–tracking–diagnostic trade-off with a measured frontier rather than a single headline number. (5) A unified-architecture ablation-based functional dissociation: capacity competition, broadcast, higher-order monitoring, an attention schema, cognitive self-simulation and recurrent settling are each load-bearing for a different capability. (6) A reproducibility and reporting protocol that keeps negative and partial results in the record. (7) A viability–competence dissociation: in V0.6, a one-parameter safety floor reproduces the loop's survival advantage while the loop retains fork, coherence, attribution and reversal capabilities; the two components are separately necessary and jointly sufficient in this sandbox.
+
+**Scope.** The results below are an existence proof in a deliberately constructed regime, not an estimate of how often these dissociations occur in other architectures or in nature. The sandbox is deliberately small and non-neural: mechanism-level causal identification requires variables that can be read and switched, which a neural model would confound with optimization. The trap condition plants a prior roughly eleven times the true terrain cost; the stakes ladders calibrate severity on a ten-seed tuning block and then evaluate it on disjoint development and holdout seeds; and the capability suite is defined inside this sandbox. Necessity claims are therefore relative to this architecture, and every generalization beyond it is stated as a hypothesis rather than a result.
 
 ---
 
@@ -44,7 +42,7 @@ c(a,t) = c₀ · (1 + β·F(t)) · η(t)
 
 where `c₀` is the base movement cost, `F(t)` fatigue, `β = 1.35` the fatigue-cost slope, and `η(t)` a slip/terrain factor. Rest restores energy (`+2.7`) and relieves fatigue (`−0.16`). Resource cells return `+24` energy. Death occurs at zero energy. The environment is deterministic given the seed; resource regrowth follows a seeded schedule.
 
-Rough terrain is a decoupled cost field with its own parameter `roughCost`. In the trap condition, an injected pessimistic prior sets `roughCost = 25` while the true value is `2.2`. Crucially, the agent can only learn the true cost by *visiting* rough cells; the belief and the evidence are decoupled.
+Rough terrain is a decoupled cost field with its own parameter `roughCost`. In the trap condition, an injected pessimistic prior sets `roughCost = 25` while the true value is `2.2`. The agent can only learn the true cost by *visiting* rough cells; the belief and the evidence are decoupled.
 
 ### 2.2 Interoception
 
@@ -54,9 +52,9 @@ The agent does not read the physical state. It receives four noisy channels: ene
 
 V0.1 used designer-set priors. Its self-model was learned, but the world was forgiving enough that a **frozen** model — one that never updated — survived **99/100** runs and collected **64.6** resources versus **61.0** for the learned model (paired difference −3.5, p = 0.057). The frozen model's self-state accuracy was **0.09**, i.e. it was wrong about its own body almost always, and it did not matter.
 
-In the tested architecture and environment, this is the minimal-implementation trap: an architecture can contain a self-model, a meta-model and a strange loop, and still be behaviourally inert because the environment never charges for being wrong. Regulation requires a model of the regulated system [11], but the converse does not hold: an accurate model imposes no cost when its errors are harmless. V0.2 made three changes: randomized uninformed priors, a true metabolic cliff where small prediction errors kill, and a learned meta-model over the self-model's reliability. The audit result is the first substantive finding of this programme: **in the tested architecture and environment, stakes, not architecture, are what make self-modeling load-bearing.**
+This is the minimal-implementation trap: an architecture can contain a self-model, a meta-model and a strange loop, and still be behaviorally inert because the environment never charges for being wrong. Regulation requires a model of the regulated system [11], but the converse does not hold: an accurate model imposes no cost when its errors are harmless. V0.2 made three changes: randomized uninformed priors, a true metabolic cliff where small prediction errors kill, and a learned meta-model over the self-model's reliability. The audit result is the first substantive finding of this work: **in the tested architecture and environment, self-modeling becomes load-bearing only when errors are costly.**
 
-A later stress test made the frozen-model failure explicit. V0.1 has no passive metabolism and a free REST action, so death is impossible as long as the agent rests. Adding a default-zero passive metabolic cost and lowering the energy cap, resource payoff and sensor quality produced a three-rung ladder (benign, near-lethal, lethal; held-out seeds 10001–10100; 1,600 ticks). In the benign rung the frozen model still survived 100/100 and foraged *more* than the learned one (4.95 vs 4.59 resources per 100 scheduled ticks). At the near-lethal rung it fell to 89% versus 100%; at the lethal rung it fell to **4% versus 100%**, while a no-self-model controller survived **100%** (Table 11). The second-order meta loop added no survival benefit (meta-on 97% vs meta-off 100%, p = 0.25). A learned self-model is therefore not necessary for survival in this substrate; avoiding a *stale* self-model is. The value of learning is the avoidance of stale-model failure, not outperforming a model-free controller.
+A later stress test made the frozen-model failure explicit. V0.1 has no passive metabolism and a free REST action, so death is impossible as long as the agent rests. Adding a default-zero passive metabolic cost and lowering the energy cap, resource payoff and sensor quality produced a three-rung ladder (benign, near-lethal, lethal; held-out seeds 10001–10100; 1,600 ticks). In the benign rung the frozen model still survived 100/100 and foraged *more* than the learned one (4.95 vs 4.59 resources per 100 scheduled ticks). At the near-lethal rung it fell to 89% versus 100%; at the lethal rung it fell to **4% versus 100%**, while a no-self-model controller survived **100%** (Table 14, §7.5). The second-order meta loop added no survival benefit (meta-on 97% vs meta-off 100%, p = 0.25). A learned self-model is therefore not necessary for survival in this substrate; avoiding a *stale* self-model is. The value of learning is the avoidance of stale-model failure, not outperforming a model-free controller.
 
 ### 2.4 V0.2: uninformed priors and learned reliability
 
@@ -78,7 +76,7 @@ V0.2 also shows that the meta-model fails to *rank* latent failures (rolling BSS
 
 ### 2.5 Statistical methodology
 
-The seed is the experimental unit: every test treats paired seeds as independent units and never treats individual ticks or within-run observations as replicates. For a contrast A − B, each seed contributes one paired difference `d_s`; the reported effect is the mean of `d_s`. Two-sided p-values come from a **Monte Carlo paired sign-flip permutation test** with 2,000 randomly sampled sign assignments and the finite-sample +1 correction, `p = (b + 1)/(B + 1)`. This is an approximation, not an exhaustive enumeration; the minimum attainable p-value is 1/2001 ≈ 0.0005. Ninety-five percent confidence intervals are seed-level percentile bootstrap intervals (2,000 resamples). Effect sizes are Cohen's `d_z = mean(d_s)/sd(d_s)`. Holm–Bonferroni correction is applied within each analysis family returned by the analyzer (the five indicator experiments and the metric groups within each experiment); these families were specified in the analysis code, not in an independently dated preregistration. Every condition–seed cell produced a complete deterministic run, so there were zero missing or incomplete runs; deaths are outcomes, not missing data. Sample sizes differ by design and are reported with each result: 100 paired seeds for the main protocol, the 2 × 2 factorial cells and each sweep point; 40 paired glitch runs for the V0.4 AST-1 estimate; and 20 seeds for the V0.5 PP-1 absorption pilot. Seeds 1–100 are the exploratory/development set. The V0.6 holdout replication uses seeds 10001–10100 exactly once, with no development, figure-construction or tuning use, and is reported separately.
+The seed is the experimental unit: every test treats paired seeds as independent units and never treats individual ticks or within-run observations as replicates. For a contrast A − B, each seed contributes one paired difference `d_s`; the reported effect is the mean of `d_s`. Two-sided p-values come from a **Monte Carlo paired sign-flip permutation test** with 2,000 randomly sampled sign assignments and the finite-sample +1 correction, `p = (b + 1)/(B + 1)`. This is an approximation, not an exhaustive enumeration; the minimum attainable p-value is 1/2001 ≈ 0.0005. Ninety-five percent confidence intervals are seed-level percentile bootstrap intervals (2,000 resamples). Effect sizes are Cohen's `d_z = mean(d_s)/sd(d_s)`. Separations that are total in the sample—for example, 2-tick versus never reversal detection—produce very large `d_z` values; these index a deterministic separator, not a population effect. Holm–Bonferroni correction is applied within each analysis family returned by the analyzer (the five indicator experiments and the metric groups within each experiment); these families were specified in the analysis code, not in an independently dated preregistration. Every condition–seed cell produced a complete deterministic run, so there were zero missing or incomplete runs; deaths are outcomes, not missing data. Sample sizes differ by design and are reported with each result: 100 paired seeds for the main protocol, the 2 × 2 factorial cells and each sweep point; 40 paired glitch runs for the V0.4 AST-1 estimate; and 20 seeds for the V0.5 PP-1 absorption pilot. Seeds 1–100 are the exploratory/development set. The V0.6 holdout replication uses seeds 10001–10100 exactly once, with no development, figure-construction or tuning use, and is reported separately.
 
 ## 3. Closing the second-order loop: residual metacognition and risk-sensitive control (V0.3)
 
@@ -130,9 +128,9 @@ Among the V0.1–V0.5 control architectures, V0.3 sets the tracking/attribution 
 
 ### 3.5 Factorial decomposition of the V0.3 meta-control gain
 
-The earlier meta-on comparison changed the whole feedback loop. To separate the residual meta-model from the risk-sensitive bound, we ran a clean 2 × 2 factorial on the frozen V0.3 engine (100 paired seeds per cell; standard and physical-shift regimes; Table 2b). Neither component nor their interaction is significant in either regime. In the standard regime the both-on cell reaches 42.10 resources versus 41.56 for both-off; under shift it reaches 34.57 versus 36.52 (dz range −0.15 to 0.08). The previously reported meta-on gain is therefore a *loop-level* effect of enabling second-order feedback (L5), not an effect attributable to the risk-sensitive bound or the residual model in isolation. Finding 2 is scoped accordingly.
+The earlier meta-on comparison changed the whole feedback loop. To separate the residual meta-model from the risk-sensitive bound, we ran a clean 2 × 2 factorial on the frozen V0.3 engine (100 paired seeds per cell; standard and physical-shift regimes; Table 2). Neither component nor their interaction is significant in either regime. In the standard regime the both-on cell reaches 42.10 resources versus 41.56 for both-off; under shift it reaches 34.57 versus 36.52 (dz range −0.15 to 0.08). The previously reported meta-on gain is therefore a *loop-level* effect of enabling second-order feedback (L5), not an effect attributable to the risk-sensitive bound or the residual model in isolation. Finding 2 is scoped accordingly.
 
-*Table 2b. V0.3 2 × 2 factorial: residual meta-model × risk-sensitive cliff bound. Cells are paired main effects and the interaction in resources per 1,000 ticks, with 95% bootstrap CIs and two-sided Monte Carlo sign-flip p-values (2,000 sampled sign assignments).*
+*Table 2. V0.3 2 × 2 factorial: residual meta-model × risk-sensitive cliff bound. Cells are paired main effects and the interaction in resources per 1,000 ticks, with 95% bootstrap CIs and two-sided Monte Carlo sign-flip p-values (2,000 sampled sign assignments).*
 
 | Regime | Residual model main | Risk-sensitive bound main | Interaction |
 | --- | --- | --- | --- |
@@ -145,7 +143,7 @@ The earlier meta-on comparison changed the whole feedback loop. To separate the 
 
 ### 4.1 The trap
 
-The decoupled rough-terrain trap installs a false belief that rough terrain costs 25 energy per step while the true cost is 2.2. A pragmatic agent maximises expected value under its belief. Crossing rough terrain looks catastrophic, so it never crosses, never observes the true cost, and never corrects the belief. Because resource cells are rough terrain, it also never eats. Escape rate: **0/100**, resources **0.0**. The uncertainty-bonus agent fails identically (0/100): an undirected bonus is not enough when the agent's model says the probe is lethal.
+The decoupled rough-terrain trap installs a false belief that rough terrain costs 25 energy per step while the true cost is 2.2. A pragmatic agent maximizes expected value under its belief. Crossing rough terrain looks catastrophic, so it never crosses, never observes the true cost, and never corrects the belief. Because resource cells are rough terrain, it also never eats. Escape rate: **0/100**, resources **0.0**. The uncertainty-bonus agent fails identically (0/100): an undirected bonus is not enough when the agent's model says the probe is lethal.
 
 This is the computational analogue of the avoidance paradox. The belief is not irrational given the evidence the agent permits itself to collect. The trap is epistemic, not motivational. Here `roughCost` is a **body–terrain interaction term**—the agent's belief about the cost its body incurs on a terrain type—not a purely internal somatic variable. The experiment is therefore a controlled demonstration of a self-confirming epistemic trap, not a claim that clinical phobias reduce to one parameter.
 
@@ -179,11 +177,22 @@ L5 is the control link: removing meta feedback drops escape to 4/100 and resourc
 | V0.3 decision-VoI | 66/100 | 65.1 | 0 |
 | V0.5 plateau-VoI | **74/100** | **78.1** | **0** |
 
-![Figure 3. The decoupled epistemic trap: escape rate, mean resources and deaths for pragmatic, L1-broken, random, V0.3 decision-VoI and V0.5 plateau-VoI strategies.](/paper/figures/fig3_epistemic_trap_escape.svg)
+![Figure 2. The decoupled epistemic trap: escape rate, mean resources and deaths for pragmatic, L1-broken, random, V0.3 decision-VoI and V0.5 plateau-VoI strategies.](/paper/figures/fig3_epistemic_trap_escape.svg)
 
 Decision-VoI computes the value of sampling a never-observed rough context and compares it with the pessimistic cost bound. Because the probe has decision value only when the resulting belief could change the policy, the agent takes the risk exactly when it matters. VoI versus pragmatic is **+78.14 [69.29, 87.10]** resources (dz 1.69, p < 0.001); versus random it is **+34.03 [24.01, 43.69]** (dz 0.68, p < 0.001). Random exploration escapes more often but at roughly half the resources and with a death; VoI trades a small amount of escape rate for a large amount of foraging.
 
 V0.5's evidence-discounted gate and plateau-breaking probe raise escape to 74/100 and resources to 78.1 with zero deaths. The remaining 26 failures are energy plateaus below even the discounted floor: the agent's energy is too low to afford the probe, so the rest policy is locally optimal. Escape is therefore bounded by physiology, not by belief.
+
+**Trap sensitivity to the prior.** The 0/100 headline is the strong-mismatch end of a dose–response curve rather than a knife-edge. Re-running the trap at four planted priors against the same true cost of 2.2 (Table 5) leaves pragmatic escape at 0/100 for priors of 25 and 50, raises it to 26/100 at 10 and 90/100 at 5, while the plateau-VoI probe escapes 74–93/100 across the whole range. The value of second-order probing therefore grows with the severity of the false prior. The 0/100 result is not specific to the value 25—it also holds at 50 and weakens smoothly as the mismatch shrinks—and the strong prior is used because it makes the failure unambiguous.
+
+*Table 5. Trap sensitivity to the planted prior (V0.5, 100 paired seeds, 1,600-tick horizon). The true rough-terrain cost is 2.2. Escape uses the same criterion as Table 4: at least five rough-cell visits and a final cost estimate within 1.5 of the realized effort. Survival was 100/100 in every cell.*
+
+| Planted prior | Pragmatic escape | Pragmatic resources | VoI escape | VoI resources |
+| --- | --- | --- | --- | --- |
+| 5 | 90/100 | 65.2 | 93/100 | 86.5 |
+| 10 | 26/100 | 25.0 | 89/100 | 91.7 |
+| 25 | 0/100 | 0.0 | 74/100 | 78.1 |
+| 50 | 0/100 | 0.0 | 76/100 | 70.4 |
 
 ---
 
@@ -202,7 +211,7 @@ Here `ŷ_t` and `y_t` are energies, `g_t` is dimensionless, `c_t` and `c'_t` are
 
 ### 5.2 AST-1: a schema over internal precision
 
-AST-1 adds a five-window model of the agent's own precision weights. The schema estimates whether the agent is currently in a high-prior or high-sensor mode, and releases suppression when the disagreement that justified it has ended. The behavioural signature is post-glitch recovery: after a transient sensor anomaly, a filter without the schema remains stuck in a distrustful mode; with the schema, the agent returns to its normal gain.
+AST-1 adds a five-window model of the agent's own precision weights. The schema estimates whether the agent is currently in a high-prior or high-sensor mode, and releases suppression when the disagreement that justified it has ended. The behavioral signature is post-glitch recovery: after a transient sensor anomaly, a filter without the schema remains stuck in a distrustful mode; with the schema, the agent returns to its normal gain.
 
 In V0.4, schema-on versus schema-off recovery is **0.237 vs 0.181** (40 paired glitch runs, dz = 1.13, p < 0.001). The effect is smaller in V0.5 because selective gating already avoids most normal-operation suppression, leaving less perseverance for the schema to release.
 
@@ -216,7 +225,7 @@ In V0.4, schema-on versus schema-off recovery is **0.237 vs 0.181** (40 paired g
 
 ![Figure 4. The illusion–tracking–diagnostic trade-off. PP-1 absorption against stationary MAE, with marker area encoding attribution macro-F1; the dashed curve is the independent 9-point suppression sweep; inset shows AST-1 post-glitch recovery (dz = 1.13).](/paper/figures/fig4_trilemma_pareto.svg)
 
-The three targets cannot be maximised at once. Absorbing the illusion requires trusting the prior, which is the same gain that slows tracking. In V0.4 the cost is explicit: absorption rises from zero to 0.830 while stationary MAE rises from 1.68 to 2.74 and attribution macro-F1 falls from 0.604 to 0.515. V0.5's selective gating recovers part of the tracking cost (MAE 2.04) and part of the diagnostic cost (F1 0.577), but it does not reach V0.3's accuracy, and its absorption is measured only in the 20-seed pilot because the 100-seed harness still runs the legacy illusion probe.
+The three targets cannot be maximized at once. Absorbing the illusion requires trusting the prior, which is the same gain that slows tracking. In V0.4 the cost is explicit: absorption rises from zero to 0.830 while stationary MAE rises from 1.68 to 2.74 and attribution macro-F1 falls from 0.604 to 0.515. V0.5's selective gating recovers part of the tracking cost (MAE 2.04) and part of the diagnostic cost (F1 0.577), but it does not reach V0.3's accuracy, and its absorption is measured only in the 20-seed pilot because the 100-seed harness still runs the legacy illusion probe.
 
 The trade-off is the paper's central negative result. It is an *empirically observed three-way trade-off along the tested suppression-parameter sweep*, not a globally optimal Pareto frontier: each sweep point changes which capability is sacrificed, and no point dominates all three targets.
 
@@ -224,18 +233,18 @@ An independent 9-point sweep of the suppression exponent traces this curve direc
 
 At the full protocol V0.5 also reaches rolling BSS **0.027 [0.025, 0.028]** and latent-failure AUROC **0.785 [0.773, 0.797]**, and the learned world model beats the neutral ablation by **+4.72 [0.77, 8.68]** resources (dz 0.22, p = 0.027). The world-model advantage lost in V0.4 is therefore recovered, but at a tracking and diagnostic cost.
 
-![Figure 2. Cross-version progression at 100 paired seeds: meta-control resource gain with 95% intervals, latent-failure AUROC, and stationary energy MAE against the raw interoceptive reference (1.92).](/paper/figures/fig2_cross_version_progression.svg)
+![Figure 3. Cross-version progression at 100 paired seeds: meta-control resource gain with 95% intervals, latent-failure AUROC, and stationary energy MAE against the raw interoceptive reference (1.92).](/paper/figures/fig2_cross_version_progression.svg)
 
-### 5.4 The Goodhart check
+### 5.4 Goodhart controls
 
-A local metacognitive score can improve while system outcomes do not. We therefore test whether lower meta-Brier loss [14] predicts more resources across seeds. The correlation is **r = 0.313**, and the induced resource change is **+0.57 [−3.47, 4.73]** (n.s.). Local calibration and system-level success are related but not substitutable. An indicator programme that optimises the local score without checking the system outcome would report progress that the agent does not experience as improved survival.
+A local metacognitive score can improve while system outcomes do not. We therefore test whether lower meta-Brier loss [14] predicts more resources across seeds. The correlation is **r = 0.313**, and the induced resource change is **+0.57 [−3.47, 4.73]** (n.s.). Local calibration and system-level success are related but not substitutable. An evaluation program that optimizes the local score without checking the system outcome would report progress that the agent does not experience as improved survival.
 
 ---
 
 ## 6. A unified architecture under adversarial control (V0.6)
 
 The first five generations ask what a self-model buys. V0.6 asks whether the integrated,
-self-referential mechanisms are *causally necessary* for a set of cognitive capabilities, and
+self-referential mechanisms are *causally necessary within this architecture* for a set of cognitive capabilities, and
 whether those capabilities survive comparison with matched-compute alternatives. It is a
 different experiment, not a sixth survival iteration.
 
@@ -268,9 +277,9 @@ epistemic option value is the value of the decisions that a resolved uncertainty
 
 *AE-2 is the cognitive self-simulation rollout; “no cognitive self-sim” and the older “no-AE” label denote the same intervention. Routing is plasticity routing during corruption, not attribution accuracy; higher routing means less selective suppression.*
 
-![Figure 5. The V0.6 ablation-based functional dissociation. Cells show conflict coherence, fork solving and mean resources in the three held-out suites for V0.6 and the four adversarial controls; colour is min–max within each column, with darker green better. No control dominates every column: V0.6 wins coherence and fork solving, the reactive control is numerically higher in Gen 1–2 but the paired resource difference is not significant, and the flat blackboard wins Gen 3.](/paper/figures/fig5_double_dissociation.svg)
+![Figure 5. The V0.6 ablation-based functional dissociation. Cells show conflict coherence, fork solving and mean resources in the three held-out suites for V0.6 and the four adversarial controls; color is min–max within each column, with darker green better. No control dominates every column: V0.6 wins coherence and fork solving, the reactive control is numerically higher in Gen 1–2 but the paired resource difference is not significant, and the flat blackboard wins Gen 3.](/paper/figures/fig5_double_dissociation.svg)
 
-*Table 6. V0.6 versus the four adversarial controls (100 paired seeds). Conflict coherence is 1 − thrash; fork cells are probe / solve percentages; Gen 1–3 are mean resources in the three held-out suites. Bold marks the best value in each column; the Gen 1–2 reactive resource advantage is not statistically significant (paired Δ −2.54 [−8.25, 3.75] and −1.03 [−6.89, 4.41]).*
+*Table 8. V0.6 versus the four adversarial controls (100 paired seeds). Conflict coherence is 1 − thrash; fork cells are probe / solve percentages; Gen 1–3 are mean resources in the three held-out suites. Bold marks the best value in each column; the Gen 1–2 reactive resource advantage is not statistically significant (paired Δ −2.54 [−8.25, 3.75] and −1.03 [−6.89, 4.41]).*
 
 | Architecture | Conflict coherence | Fork probe / solved | Gen 1 | Gen 2 | Gen 3 |
 | --- | --- | --- | --- | --- | --- |
@@ -280,7 +289,7 @@ epistemic option value is the value of the decisions that a resolved uncertainty
 | Flat blackboard | 0.670 | 91 / 73 | 52.2 | 54.0 | **47.5** |
 | Matched feedforward | 0.847 | 88 / 31 | 29.1 | 32.0 | 29.6 |
 
-*Table 7. Full 6 × 5 crossed ablation matrix at 100 paired seeds. Cells are Cohen's `d_z` for the primary contrast (Exp 1 absorption, Exp 2 coherence, Exp 4 fork solved, Exp 5 detection latency) and four-way attribution macro-F1 for Exp 3; an asterisk marks Holm-adjusted p < 0.05. Positive values mean the intact architecture is higher on that metric; negative values mean the ablation is higher.*
+*Table 9. Full 6 × 5 crossed ablation matrix at 100 paired seeds. Cells are Cohen's `d_z` for the primary contrast (Exp 1 absorption, Exp 2 coherence, Exp 4 fork solved, Exp 5 detection latency) and four-way attribution macro-F1 for Exp 3; an asterisk marks Holm-adjusted p < 0.05. Positive values mean the intact architecture is higher on that metric; negative values mean the ablation is higher.*
 
 | Ablation | Exp 1 RPT/PP-1 | Exp 2 conflict | Exp 3 attribution | Exp 4 fork | Exp 5 reversal |
 | --- | --- | --- | --- | --- | --- |
@@ -291,11 +300,11 @@ epistemic option value is the value of the decisions that a resolved uncertainty
 | No AST schema | -0.03 | +0.00 | 0.535 | +0.91* | +0.20 |
 | No cognitive self-sim (AE-2 off) | -0.14 | +0.08 | 0.541 | +2.20* | +0.08 |
 
-The ablation-based functional dissociation is the central result (Figure 5; Tables 6 and 7). Capacity competition is necessary for policy coherence under simultaneous demands; broadcast is necessary for binding even when the winner is held fixed; the higher-order monitor is necessary for attribution, selective plasticity routing and first-order accuracy under sensor corruption; the attention schema is necessary for recovery; and cognitive self-simulation is necessary for paying the immediate cost of a diagnostic probe, and recurrent settling is necessary for single-tick absorption.
+The ablation-based functional dissociation is the central result (Figure 5; Tables 8 and 9). Capacity competition is necessary for policy coherence under simultaneous demands; broadcast is necessary for binding even when the winner is held fixed; the higher-order monitor is necessary for attribution, selective plasticity routing and first-order accuracy under sensor corruption; the attention schema is necessary for recovery; and cognitive self-simulation is necessary for paying the immediate cost of a diagnostic probe, and recurrent settling is necessary for single-tick absorption.
 
 The strongest control is the flat blackboard, not the physical planner: it solves 73% of forks versus 84% and out-forages V0.6 in the compound suite (47.5 vs 32.7 resources). A physical-only MPC planner with the same horizon and action space probes in only 2% of runs and solves 1%, which isolates cognitive state prediction rather than the planning horizon. The limiting weakness is off-policy reliability: shadow AUROC remains 0.43–0.59 across channels. **V0.6 demonstrates task-specific functional capabilities despite weak off-policy reliability discrimination.**
 
-### 6.3 What failed
+### 6.3 Shortfalls
 
 Three results constrain the interpretation. First, the fork now solves 84% of runs but remains
 one point below the 85% target. Second, reliability calibration still fails: shadow AUROC is 0.46
@@ -320,9 +329,11 @@ Exp 4.
 
 The entire V0.6 benchmark was rerun with no parameter or code change on seeds 10001–10100, which were never used for development, figure construction or tuning. The full architecture reproduced the development estimates: PP-1 absorption **0.808 [0.777, 0.836]** versus 0.814; conflict coherence **0.932** versus 0.949; attribution macro-F1 **0.501** versus 0.502; fork solved **85% [78, 92]** versus 84%; fork resources **58.3 [52.8, 64.2]** versus 57.2. Across all 87 conditions the mean absolute resource difference was **1.95** and the largest was **6.53** (No-GWT bottleneck, Experiment 1). Two secondary ablations were less stable—No-RPT fork solving 26% versus 39%, and No-AST detection latency 5.8 versus 1.3 ticks—which widens uncertainty on those contrasts but does not alter the full-architecture pattern.
 
-## 7. The viability–competence dissociation (V0.6.1)
+## 7. The viability–competence dissociation (V0.6)
 
-### 7.1 The held-out comparison was not a survival test
+Here *competence* means task competence on the capabilities measured in this sandbox—fork solving, conflict coherence, attribution, glitch absorption and reversal detection—and it is not intended as a general cognitive ability.
+
+### 7.1 Held-out comparison
 
 The published Gen 1–2 comparison is a held-out map (Gen 1) and a mean-zero cost oscillation (Gen 2), with the standard 22-energy resource payoff and no terminal-death penalty. Recomputing the paired seed differences shows that the apparent reactive resource advantage is not statistically supported: Gen 1 −2.54 [−8.25, 3.75] resources; Gen 2 −1.03 [−6.89, 4.41]. The robust losses are in standard shift (−17.38 [−21.81, −13.81]) and conflict (−11.30 [−14.67, −7.79]). The full architecture maintains a 10–12 energy higher minimum with no significant throughput cost (about 4% fewer resources per tick). Gen 1 is a new map, not a new world: the sensor, dynamics and policy streams are the same as the standard condition. Neither held-out suite makes errors lethal.
 
@@ -330,7 +341,7 @@ The published Gen 1–2 comparison is a held-out map (Gen 1) and a mean-zero cos
 
 We added a research-only overlay to the V0.6 physics with three separable axes: **scarcity** (resource payoff), **fragility** (critical energy, collapse probability and cliff cost), and **epistemic stakes** (energy-channel bias, noise, staleness and a sign flip at t = 400). Runs are scored on resources per 100 scheduled ticks, with death absorbing and zero accrual after death. Rungs were calibrated on disjoint seeds (21–30) to bracket reactive death rates; the confirmatory set is seeds 1–100 and the holdout is 10001–10100.
 
-*Table 8. Strongest rung of each stakes ladder (Gen 1, 100 paired seeds). Cells are survival / resources per 100 scheduled ticks.*
+*Table 10. Strongest rung of each stakes ladder (Gen 1, 100 paired seeds). Cells are survival / resources per 100 scheduled ticks.*
 
 | Axis | Full | Reactive | Cautious floor 60 |
 | --- | --- | --- | --- |
@@ -341,11 +352,13 @@ We added a research-only overlay to the V0.6 physics with three separable axes: 
 
 Scarcity produced no deaths in 100 seeds and the reactive control still out-foraged the full architecture (−1.42 [−2.07, −0.86] R/100 on Gen 1, p = 0.0001). Fragility produced passivity, not a loop advantage: at F4 the reactive survived 90% by resting 85–91% of ticks at 0.18 R/100. Only epistemic stakes produced a survival crossover.
 
-### 7.3 A one-parameter safety floor reproduces the survival advantage
+![Figure 6. The epistemic-stakes ladder (Gen 1, 100 paired seeds). (A) Survival and (B) resources per 100 scheduled ticks as severity rises from E0 to E4. The reactive control collapses, the full loop degrades, and the one-parameter floor remains viable; only the loop plus floor is both.](/paper/figures/fig6_stakes_ladder.svg)
+
+### 7.3 Safety floor
 
 The floor is a policy wrapper: force REST whenever the self-model's energy estimate is below a threshold. It adds no information and no module. We tuned the floor on seeds 21–30 and then evaluated it on seeds 1–100 and 10001–10100.
 
-*Table 9. Epistemic-stakes ladder (Gen 1, 100 paired seeds). Cells are survival / R/100. Gen 2 replicates.*
+*Table 11. Epistemic-stakes ladder (Gen 1, 100 paired seeds). Cells are survival / R/100. Gen 2 replicates.*
 
 | Rung | Full | Reactive | Cautious floor 60 |
 | --- | --- | --- | --- |
@@ -356,9 +369,18 @@ The floor is a policy wrapper: force REST whenever the self-model's energy estim
 
 The full loop beats the unmodified reactive by +50 to +69 pp at E3–E4 (p = 0.0001). The floor beats the full loop by +22 to +48 pp and +1.7 to +2.9 R/100 at the same rungs (p = 0.0001). Giving the full loop the same floor equalizes survival at 100% but does not recover throughput: −0.61 [−1.13, −0.06] R/100 at E3 Gen 1, −0.73 [−1.22, −0.21] at E3 Gen 2, and −0.38 [−0.84, 0.09] at E4 Gen 2. The loop is redundant once the floor is present.
 
+**Floor-threshold sensitivity.** The floor is not tuned to a knife-edge. On the ten-seed tuning grid (Table 12), survival is 100% at every threshold from 50 upward on both E3 and E4; below 50 it becomes threshold-sensitive (E4: 0% at 30, 50% at 40, 90% at 45). Floor 60 therefore lies in the interior of a broad viable plateau, and the dissociation does not depend on its exact value. The confirmatory runs use 60 for comparability with the published ladder.
+
+*Table 12. Floor-threshold sensitivity on the tuning seeds (21–30, ten seeds per cell; Gen 1). Cells are survival / resources per 100 scheduled ticks for the floor-only arm. The confirmatory threshold is 60.*
+
+| Rung | 30 | 40 | 50 | 60 | 70 | 80 |
+| --- | --- | --- | --- | --- | --- | --- |
+| E3 | 30 / 1.81 | 90 / 4.30 | 100 / 6.56 | 100 / 5.83 | 100 / 6.08 | 100 / 5.07 |
+| E4 | 0 / 0.29 | 50 / 2.32 | 100 / 5.83 | 100 / 7.10 | 100 / 6.47 | 100 / 6.17 |
+
 ### 7.4 Double dissociation: the loop is competence, the floor is viability
 
-*Table 10. Capability panel under epistemic stakes (holdout seeds 10001–10100, 100 seeds). Cells are survival / capability.*
+*Table 13. Capability panel under epistemic stakes (holdout seeds 10001–10100, 100 seeds). Cells are survival / capability.*
 
 | Test | Full | Full + floor 60 | Floor only | Reactive |
 | --- | --- | --- | --- | --- |
@@ -371,11 +393,11 @@ The full loop beats the unmodified reactive by +50 to +69 pp at E3–E4 (p = 0.0
 | Glitch E3, absorption | 81 / 0.52 | 100 / 0.53 | 100 / 0.47 | 6 / 0.57 |
 | Reversal E3, detection ticks | 74 / 101 | 100 / 2 | 100 / never | 6 / never |
 
-The dissociation is clean. The loop alone is capable but fragile: it solves forks, attributes disruptions, absorbs glitches and detects reversals, but dies at E3. The floor alone is viable but behaviourally inert: 100% survival, 0–2% fork probing, zero attribution, never detects the reversal, and glitch absorption at the reactive level. Loop + floor is both: 100% survival, 90% fork solving, 0.85 conflict coherence, 0.431 attribution macro-F1, 0.53 absorption and 2-tick reversal detection. The floor alone survives by resting: its fork R/100 is 0.00–0.08. The combination is the only condition that is alive and doing the task.
+The dissociation is clean. The loop alone is capable but fragile: it solves forks, attributes disruptions, absorbs glitches and detects reversals, but dies at E3. The floor alone is viable but behaviorally inert: 100% survival, 0–2% fork probing, zero attribution, never detects the reversal, and glitch absorption at the reactive level. Loop + floor is both: 100% survival, 90% fork solving, 0.85 conflict coherence, 0.431 attribution macro-F1, 0.53 absorption and 2-tick reversal detection. The floor alone survives by resting: its fork R/100 is 0.00–0.08. The combination is the only condition that is alive and doing the task.
 
-### 7.5 A stale self-model is worse than no self-model (V0.1)
+### 7.5 Stale self-models (V0.1)
 
-*Table 11. V0.1 harshness ladder (holdout seeds 10001–10100, 1,600 ticks). Cells are survival / R/100.*
+*Table 14. V0.1 harshness ladder (holdout seeds 10001–10100, 1,600 ticks). Cells are survival / R/100.*
 
 | Rung | B learned | B frozen | C recursive | C meta-off | C frozen | A no self-model |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -385,17 +407,15 @@ The dissociation is clean. The loop alone is capable but fragile: it solves fork
 
 In the benign world the frozen model is inert and even forages slightly more (+0.36 R/100, p = 0.0027). Under stakes it becomes lethal: at V2 learned vs frozen is +96 pp [92, 99], p = 0.0001; the recursive condition vs its frozen self is +97 pp [93, 100]. The meta loop adds no survival benefit (meta-on 97% vs meta-off 100%, p = 0.25), and the raw-sensor control matches the learned filter (98% vs 97%, ns). No self-model survives 100%. The value of learning is avoiding stale-model failure, not outperforming a model-free controller.
 
-### 7.6 What this changes
+### 7.6 Interpretation
 
-The audit's original slogan was "stakes, not architecture." The new data sharpen it in two ways. First, the relevant stakes are **epistemic**, not metabolic: scarcity creates no deaths; fragility creates passivity; only biased, noisy, stale interoception with a lethal cliff creates a survival crossover. Second, stakes do not make the loop a survival mechanism. They reveal a division of labour: **a safety floor buys viability; the loop buys competence.** The loop needs the floor to stay alive long enough to use its epistemic capabilities, and the floor needs the loop to do anything beyond survive. The correct engineering claim is not "add a strange loop for robustness" but "separate the safety mechanism from the epistemic mechanism, then compose them."
+The relevant stakes are **epistemic**: scarcity creates no deaths; fragility creates passivity; only biased, noisy, stale interoception with a lethal cliff creates a survival crossover. Stakes do not make the loop a survival mechanism. They reveal a division of labor: **a safety floor buys viability; the loop buys competence.** The loop needs the floor to stay alive long enough to use its epistemic capabilities, and the floor needs the loop to do anything beyond survive. The engineering rule is to separate the safety mechanism from the epistemic mechanism, then compose them."
 
-## 8. Discussion, limitations, and reproducibility
+## 8. Discussion and limitations
 
-**Why negative results matter.** The V0.1 audit, the V0.2 sign error, the V0.4 tracking cost, the V0.5 non-Pareto outcome and the V0.6 safety-floor result are not appendix material; they are the evidence that the indicator properties are doing work. A benchmark that reported only the V0.3 breakthrough would invite Goodharting: the next architecture could maximise the reported indicator while degrading the system it is supposed to explain. Reporting the frontier makes that trade visible.
+**Safety versus competence.** The viability–competence dissociation is the most consequential result in this work. Under epistemic stakes, the loop alone is a capable but fragile controller: it solves 67% of forks, reaches 0.357 attribution macro-F1 and detects a reversal in 101 ticks, but only 75% of runs survive. A one-parameter energy floor alone is the opposite: 100% survival, but 2% fork probing, zero attribution and no reversal detection. The loop plus the floor is the only condition that is both viable and competent (90% fork solving, 0.431 macro-F1, 2-tick detection, 100% survival). The lesson is architectural: a system that needs to survive and a system that needs to understand its own errors are not the same subsystem. Safety should be a hard constraint; metacognition should be free to spend the remaining budget on epistemic work. Stakes make self-modeling matter, but they do not make the loop a survival mechanism. Viability and competence have to be engineered separately, then composed.
 
-**Safety and competence are different jobs.** The viability–competence dissociation is the most consequential result in this programme. Under epistemic stakes, the loop alone is a capable but fragile controller: it solves 67% of forks, reaches 0.357 attribution macro-F1 and detects a reversal in 101 ticks, but only 75% of runs survive. A one-parameter energy floor alone is the opposite: 100% survival, but 2% fork probing, zero attribution and no reversal detection. The loop plus the floor is the only condition that is both viable and competent (90% fork solving, 0.431 macro-F1, 2-tick detection, 100% survival). The lesson is architectural, not metaphorical: a system that needs to survive and a system that needs to understand its own errors are not the same subsystem. Safety should be a hard constraint; metacognition should be free to spend the remaining budget on epistemic work. The paper's earlier slogan, "stakes, not architecture," is therefore half right. Stakes make self-modeling matter, but they do not make the loop a survival mechanism. They show that viability and competence have to be engineered separately, then composed.
-
-**Functional versus phenomenal.** M₁ and M₂ are predictors and controllers. "Self-model", "meta-model", "attention schema" and "strange loop" name computational objects with measurable behaviour. The lab does not claim that the agent is conscious, sentient or has subjective experience, and no metric is labelled a consciousness score. The contribution to the science of consciousness is methodological: a transparent testbed in which indicator properties can be operationalised, ablated and priced.
+**Functional versus phenomenal.** M₁ and M₂ are predictors and controllers. "Self-model", "meta-model", "attention schema" and "strange loop" name computational objects with measurable behavior. The lab does not claim that the agent is conscious, sentient or has subjective experience, and no metric is labeled a consciousness score. The contribution to the science of consciousness is methodological: a transparent testbed in which indicator properties can be operationalized, ablated and priced.
 
 ### 8.1 Evidence classification
 
@@ -410,11 +430,15 @@ The audit's original slogan was "stakes, not architecture." The new data sharpen
 
 Every evaluated indicator reaches Level 1 (a named, switchable implementation) and most reach Level 2 (a controlled functional dissociation under ablation or matched-compute control). None reaches Level 3, which would require convergent validation across independent tasks, theories and laboratories. This work establishes Level 1–2 evidence only, and zero evidence of phenomenal consciousness.
 
-**Limitations.** The world is small and discrete; the agent is non-neural; the horizon is 900 ticks (1,600 in traps and the V0.1 stress test, 1,200 in the V0.6 fork); the reported generations are six architectures, not a search over architectures. The 20-seed PP-1 pilot for V0.5 and the 40-run AST estimate in V0.4 are smaller samples than the main protocol and are flagged as such. The 100-seed harness does not re-estimate absorption for V0.5. The V0.6 option-value term is an explicit architectural prior; the epistemic-fork result isolates its necessity within this architecture, not the impossibility of physical planners. The safety floor is a policy wrapper applied to the same self-model estimate, not an integrated pessimistic bound; the floor threshold was tuned on seeds 21–30 and evaluated on disjoint development and holdout seeds, but a different safety mechanism might produce a different frontier. The epistemic profile is a constant bias plus one sign flip; slow drift, intermittent dropout and adversarial faults are untested. V0.1 has no passive metabolism by default, so the harshness ladder adds a new term; V2 is a narrow band, and V2b (net rest negative) kills every condition. Gen 1 is still a held-out map, not a structurally different world; structural topologies are untested. Generalisation to neural or open-ended systems is not claimed.
+**Limitations.** The world is small and discrete; the agent is non-neural; the horizon is 900 ticks (1,600 in traps and the V0.1 stress test, 1,200 in the V0.6 fork); the reported generations are six architectures, not a search over architectures. The 20-seed PP-1 pilot for V0.5 and the 40-run AST estimate in V0.4 are smaller samples than the main protocol and are flagged as such. The 100-seed harness does not re-estimate absorption for V0.5. The V0.6 option-value term is an explicit architectural prior; the epistemic-fork result isolates its necessity within this architecture, not the impossibility of physical planners. The safety floor is a policy wrapper applied to the same self-model estimate, not an integrated pessimistic bound; the floor threshold was tuned on seeds 21–30 and evaluated on disjoint development and holdout seeds, but a different safety mechanism might produce a different frontier. The epistemic profile is a constant bias plus one sign flip; slow drift, intermittent dropout and adversarial faults are untested. V0.1 has no passive metabolism by default, so the harshness ladder adds a new term; V2 is a narrow band, and V2b (net rest negative) kills every condition. Gen 1 is still a held-out map, not a structurally different world; structural topologies are untested. The white-box, non-neural substrate is deliberate: it is what makes the mechanism-level ablations identifiable, and generalization to neural or open-ended systems is not claimed.
 
-**Future work.** Five questions follow directly from this record. (1) A finer sweep of the precision-suppression and AST-1 recovery parameters would extend the 9-point curve into a continuous trade-off surface. (2) Decision-VoI and plateau preparation should be stress-tested under multi-step lookahead, delayed or ambiguous effort feedback, and environments where rough terrain is occasionally genuinely lethal. (3) Temporal attribution should be separated into calibration and discrimination under explicitly held-out shift schedules, particularly for the physical-versus-fatigue confusion. (4) The observable-outcome interface used by the learning calls in V0.2–V0.5 should be extended to every evaluation reachable from agent code, so the no-ground-truth guarantee is auditable end to end by the type system rather than by code review alone. (5) The safety floor should be replaced by an integrated pessimistic energy bound (the V0.3 risk-sensitive mechanism) and tested with structural topologies, slow sensor drift and intermittent dropout, to see whether the loop can match the floor's viability without an external wrapper and whether the viability–competence frontier survives harsher environments.
+**Future work.** Three questions follow directly from this record.
 
-### 8.2 Run accounting
+1. Extend the measured frontier: a finer sweep of the precision-suppression and AST-1 recovery parameters, with attribution separated into calibration and discrimination under held-out shift schedules.
+2. Stress-test epistemic probing under multi-step lookahead, delayed or ambiguous effort feedback, and environments where rough terrain is occasionally genuinely lethal.
+3. Replace the external floor with an integrated pessimistic energy bound (the V0.3 risk-sensitive mechanism) and test it with structural topologies, slow sensor drift and intermittent dropout, to see whether the loop can match the floor's viability without a wrapper.
+
+### 8.2 Episode accounting
 
 | Protocol | Cells | Seeds | Episodes |
 | --- | --- | --- | --- |
@@ -431,31 +455,9 @@ Every evaluated indicator reaches Level 1 (a named, switchable implementation) a
 
 The 28,100 main-protocol figure and its 28,900 corruption-inclusive variant exclude both the untouched holdout and the hardening experiments; no episode is counted twice. Experiment 1 contributes 28,500 confirmatory episodes (10,000 survival confirm, 2,400 survival holdout, 3,000 V0.1 holdout, 6,400 capability confirm, 6,400 capability holdout and 300 Gen 3 extended runs) and 7,580 calibration/pilot episodes. The 72,300 confirmatory total is the sum of the two confirmatory subtotals. Calibration and pilot episodes are reported separately because they include tuning seeds and overlapping condition–seed cells; they are not used for the confirmatory claims.
 
-**Reproducibility.** Every run is seeded and deterministic. The repository preserves all six engines, their tests, dashboards and reports. Commands:
+**Data and code availability.** The interactive laboratory is at https://strangeloops.quorly.dev. The complete source, the six engines, their tests, the validation harnesses (including `tools/experiments1.ts`), the per-run JSON artifacts in `research/` and `research/experiments-1/`, the reports in `docs/`, and the figure generator are publicly available at https://github.com/anandjayakumar/strange-loop-lab and archived at https://doi.org/10.5281/zenodo.24371772 (concept DOI, resolving to the latest version). Every figure and statistic in this manuscript can be regenerated from the JSON with `npm run paper:figures` and the validation commands documented in the repository. A SHA-256 manifest (`research/SHA256SUMS.txt`, `research/MANIFEST.json`) records every archived JSON artifact and the exact runtime and dependency versions; `research/HOLDOUT_MANIFEST.json` records the untouched holdout seeds and the unchanged V0.6 engine baseline (commit `30bc9a8`).
 
-```text
-npm run validate        # V0.1, 100 seeds
-npm run validate:v02    # V0.2, 100 seeds
-npm run validate:v03    # V0.3, 100 seeds
-npm run validate:v04    # V0.4, 100 seeds
-npm run validate:v05    # V0.5, 100 seeds (SEEDS=100 default)
-npm run validate:v06    # V0.6, 100 seeds, 87 conditions (8,700 episodes)
-npx tsx tools/experiments1.ts --mode calibrate
-npx tsx tools/experiments1.ts --mode confirm --seeds 100
-npx tsx tools/experiments1.ts --mode capabilityConfirm --seeds 100
-npx tsx tools/experiments1.ts --mode capabilityConfirm --seed-start 10001 --seeds 100 \
-  --out research/experiments-1/capability-holdout.json
-npm run paper:figures   # regenerate paper/figures/*.svg from research/*.json
-npm run typecheck && npm test && npm run build
-```
-
-Raw per-run JSON is in `research/` and `research/experiments-1/`; aggregate reports are in `docs/`. The UI exposes the same numbers with plain-English and statistical layers. The 28,100 total is the main protocol; adding the 800 V0.1 corruption observations gives 28,900 logged development runs, and the 8,700 holdout plus 6,200 hardening episodes give 43,800 confirmatory episodes before Experiment 1. Experiment 1 adds 28,500 confirmatory and 7,580 calibration/pilot episodes, for **79,880 total episodes** (72,300 confirmatory; Table 12).
-
-**Data and code availability.** The interactive laboratory is at https://strangeloops.pages.dev. The complete source, the six engines, their tests, the validation harnesses (including `tools/experiments1.ts`), the per-run JSON artifacts in `research/` and `research/experiments-1/`, the reports in `docs/`, and the figure generator are publicly available at https://github.com/anandjayakumar/strange-loop-lab and archived at https://doi.org/10.5281/zenodo.24371773 (concept DOI https://doi.org/10.5281/zenodo.24371772). Every figure and statistic in this manuscript can be regenerated from the JSON with `npm run paper:figures` and the validation commands listed above. A SHA-256 manifest (`research/SHA256SUMS.txt`, `research/MANIFEST.json`) records every archived JSON artifact and the exact runtime and dependency versions; `research/HOLDOUT_MANIFEST.json` records the untouched holdout seeds and the unchanged V0.6 engine baseline (commit `30bc9a8`).
-
-**Use of AI tools.** Generative AI tools were used in this work as follows. (i) An agentic coding environment (OpenCode, 2026; model identifiers and dates are retained in the project transcript) drafted and edited TypeScript for the engines, validation harnesses, UI and figure generator, and ran the validators. (ii) The same environment drafted and edited prose, tables and the LaTeX/Markdown sources, and assisted in checking reported values against the JSON artifacts. (iii) All figures are produced by deterministic TypeScript from the JSON; no generative image model produced, altered or enhanced any figure or datum. The author specified the research question, design and acceptance criteria, reviewed every change, verified the references against their published sources, and takes full responsibility for all content. Every reported number was regenerated from the checked-in JSON; the 73-test suite and the type check pass on the archived code.
-
-**Declarations.** *Funding:* none. *Competing interests:* none. *Author contributions:* Anand Jayakumar conceived the study, designed the architectures and protocols, directed and audited all code implementations and statistical validations, and edited and verified the final manuscript. *Ethics:* no human participants or animals were involved, and no personal data were processed.
+**Use of AI tools.** Generative AI tools were used for two tasks. An agentic coding environment (OpenCode, 2026) drafted and edited the TypeScript for the engines, validation harnesses, interface and figure generator, and ran the validators; it also drafted and edited prose, tables and the LaTeX/Markdown sources, and helped check reported values against the JSON. All figures are produced by deterministic TypeScript from the JSON, and no generative image model produced, altered or enhanced any figure or datum. The author specified the research question, design and acceptance criteria, reviewed every change, verified the references against their published sources, and takes full responsibility for all content. Every reported number was regenerated from the checked-in JSON, and the test suite and the type check pass on the archived code.
 
 ---
 

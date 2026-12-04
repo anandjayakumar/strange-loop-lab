@@ -38,7 +38,7 @@ export function AboutDialog({ open, onClose }: { open: boolean; onClose: () => v
           <div>
             <div className="mono-label text-lab-amber">Research framing</div>
             <h2 id="about-title" className="mt-1 font-serif text-3xl text-lab-text">
-              A strange loop, not a consciousness claim
+              A strange loop, with no consciousness claim
             </h2>
           </div>
           <button ref={closeRef} className="icon-btn" onClick={onClose} aria-label="Close dialog">
@@ -108,7 +108,7 @@ export function AboutDialog({ open, onClose }: { open: boolean; onClose: () => v
           </div>
           <p className="text-[12px] text-lab-faint">
             The dashboard reports model error, influence, calibration and adaptation. Those are
-            measurements of a computational system, not evidence of experience. The central
+            measurements of a computational system; they say nothing about experience. The central
             question is exploratory: what happens when a model of a system becomes part of the
             system that generates it?
           </p>

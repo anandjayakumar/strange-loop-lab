@@ -51,7 +51,7 @@ const manifest = {
   dependencies: pkg.dependencies,
   devDependencies: pkg.devDependencies,
   protocol: {
-    seeds: "1-100 development; 10001-10100 untouched holdout for V0.6.1",
+    seeds: "1-100 development; 10001-10100 untouched holdout for V0.6",
     tests: "73",
     validators: [
       "npm run validate",

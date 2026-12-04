@@ -1,16 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite this repository and the archived Zenodo release."
-title: "Viability Is Not Competence: Strange Loop Lab"
-abstract: "A deterministic, white-box TypeScript laboratory for self-model, metacognition and consciousness-indicator research across six opt-in generations (V0.1-V0.6.1), with 79,880 seeded episodes (72,300 confirmatory), 100-seed validators, raw per-seed artifacts, an untouched holdout, and a viability-competence dissociation: a safety floor buys survival while the loop buys epistemic competence."
+title: "The Loop and the Floor: Strange Loop Lab"
+abstract: "A deterministic, white-box TypeScript laboratory for self-model, metacognition and consciousness-indicator research across six opt-in generations (V0.1-V0.6), with 79,880 seeded episodes (72,300 confirmatory), 100-seed validators, raw per-seed artifacts, an untouched holdout, and a viability-competence dissociation: a safety floor buys survival while the loop buys epistemic competence."
 authors:
   - family-names: Jayakumar
     given-names: Anand
-version: 0.6.1
-date-released: "2026-12-01"
-doi: "10.5281/zenodo.24371773"
+version: 0.6.2
+date-released: "2026-12-04"
+doi: "10.5281/zenodo.24371772"
 license: MIT
 repository-code: "https://github.com/anandjayakumar/strange-loop-lab"
-url: "https://strangeloops.pages.dev"
+url: "https://strangeloops.quorly.dev"
 type: software
 keywords:
   - self-model

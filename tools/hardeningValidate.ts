@@ -1,5 +1,5 @@
 /**
- * Scientific hardening harness for the frozen V0.1--V0.6.1 engines.
+ * Scientific hardening harness for the frozen V0.1--V0.6 engines.
  *
  *   npm run validate:hardening
  *

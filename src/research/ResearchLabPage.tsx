@@ -167,7 +167,7 @@ export function ResearchLabPage({
         <div className="mx-auto max-w-[1560px] px-5 pt-7 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 pb-4">
             <div>
-              <div className="kicker">Interactive simulation lab · V0.1 → V0.6.1</div>
+              <div className="kicker">Interactive simulation lab · V0.1 → V0.6</div>
               <h1 className="display mt-2 text-[34px] leading-[0.98] sm:text-[44px]">
                 Six generations, <span className="italic text-lab-amber">one organism</span>
               </h1>
@@ -185,9 +185,9 @@ export function ResearchLabPage({
                 }}
                 className="mt-3 inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 border-l-2 border-lab-amber pl-3 text-[11.5px] leading-relaxed text-lab-muted transition-colors hover:text-lab-text"
               >
-                <span className="font-sans text-[8.5px] font-semibold uppercase tracking-[0.16em] text-lab-amber">New · V0.6.1</span>
-                The loop is a competence mechanism, not a survival mechanism. A one-parameter
-                safety floor matches it on survival; the loop retains fork, coherence, attribution
+                <span className="font-sans text-[8.5px] font-semibold uppercase tracking-[0.16em] text-lab-amber">New · V0.6</span>
+                The loop supplies competence; a one-parameter safety floor supplies survival.
+                The floor matches the loop on survival; the loop retains fork, coherence, attribution
                 and reversal capabilities.
                 <ArrowUpRight size={11} />
               </a>

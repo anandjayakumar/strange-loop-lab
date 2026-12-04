@@ -22,7 +22,7 @@ The figures are embedded as PDFs (`\includegraphics`), so no Inkscape or
 shell-escape is needed. The SVG sources remain the canonical vector files and
 are what the web app serves.
 
-Verified with TinyTeX (TeX Live 2026) on Windows: 20 pages, 5 figures,
+Verified with TinyTeX (TeX Live 2026) on Windows: 20 pages, 6 figures,
 14 bibliography entries, no undefined citations or references.
 
 ## Notes

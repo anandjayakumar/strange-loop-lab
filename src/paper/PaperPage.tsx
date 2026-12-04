@@ -41,10 +41,10 @@ export function PaperPage({ onNavigate }: { onNavigate: (target: string) => void
           <div className="min-w-0">
             <div className="kicker">Formal manuscript · 2026</div>
             <h1 className="display mt-3 max-w-[34ch] text-[38px] leading-[0.98] sm:text-[52px]">
-              Viability Is Not <span className="italic text-lab-amber">Competence</span>
+              The Loop and the <span className="italic text-lab-amber">Floor</span>
             </h1>
             <p className="mt-2 max-w-[60ch] font-serif text-[17px] italic leading-snug text-lab-muted">
-              Self-Models, Epistemic Traps, and Consciousness Indicators in a White-Box Agent
+              How competence and survival split in a self-modeling agent
             </p>
             <p className="mt-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-lab-text">
               Anand Jayakumar

@@ -48,7 +48,7 @@ export const DISCOVERIES: Discovery[] = [
     stats:
       "V0.1: frozen-self 64.6 resources vs learned 61.0 (paired −3.5, p = 0.057); frozen-world 76.6 vs learned 62.9; no-world 28.2 vs learned 61.7 (p < 0.001). Under V0.2 harsh dynamics: frozen-self 22.4 vs learned 32.4 (+10.0 versus frozen), 100/100 survival in both. V0.1 harshness ladder (holdout 10001–10100, 1,600 ticks): benign 100% vs 100% survival (frozen even forages more, +0.36 R/100, p = 0.0027); near-lethal 89% vs 100%; lethal 4% vs 100%, while a no-self-model controller survives 100%. Meta-on 97% vs meta-off 100% (p = 0.25). The sign of the self-model's value reverses between the two worlds.",
     evidence:
-      "The V0.1 ablation shows self-modeling is behaviourally inert in a benign world and only changes survival under cliff pressure. The V0.2 result reverses V0.1's sign; the V0.6.1 harshness ladder shows that a frozen model is worse than no model when errors are lethal.",
+      "The V0.1 ablation shows self-modeling is behaviourally inert in a benign world and only changes survival under cliff pressure. The V0.2 result reverses V0.1's sign; the V0.6 harshness ladder shows that a frozen model is worse than no model when errors are lethal.",
     tone: "good",
   },
   {
@@ -57,11 +57,11 @@ export const DISCOVERIES: Discovery[] = [
     title: "First-order self-reference creates psychological vulnerability",
     version: "v03",
     plain:
-      "A self-model is not free. Once the agent trusts its own prediction that rough terrain is catastrophically expensive, it stops going there, and because it never goes there it never learns it was wrong. An agent with no causal self-model cannot develop that phobia — but it also cannot plan.",
+      "A self-model carries a cost. Once the agent trusts its own prediction that rough terrain is catastrophically expensive, it stops going there, and because it never goes there it never learns it was wrong. An agent with no causal self-model avoids the phobia, but it also cannot plan.",
     stats:
-      "V0.3 decoupled trap: an agent carrying the false belief (rough cost 25 vs true 2.2) collected 0.0 resources and made 0/100 rough-terrain visits. The L1 ablation (self-prediction removed from action selection) escaped 86–91% of traps and collected 48.7–52.7 resources — while losing 11–12 resources under a physical regime shift. The loop is load-bearing in opposite directions for different tasks.",
+      "V0.3 decoupled trap: an agent carrying the false belief (rough cost 25 vs true 2.2) collected 0.0 resources and made 0/100 rough-terrain visits. The L1 ablation (self-prediction removed from action selection) escaped 86–91% of traps and collected 48.7–52.7 resources — while losing 11–12 resources under a physical regime shift. The loop is load-bearing in opposite directions for different tasks. The trap is graded in the planted prior: pragmatic escape rises to 26/100 at a prior of 10 and 90/100 at 5, while second-order probing escapes 74–93/100 throughout.",
     evidence:
-      "V0.3 report §8.3: every link is load-bearing for at least one capability; L1 is load-bearing for shift performance, not for trap escape.",
+      "V0.3 report §8.3: every link is load-bearing for at least one capability; L1 carries the shift-performance load; trap escape rests on other links.",
     tone: "warn",
   },
   {
@@ -74,7 +74,7 @@ export const DISCOVERIES: Discovery[] = [
     stats:
       "V0.3-V0.5 trap benchmark: pragmatic 0/100 escape (0.0 resources); uncertainty bonus 0/100; decision-VoI 66/100 with 65.1 resources; V0.5 plateau preparation 74/100 (74%) with 78.1 resources and 0 deaths; random 93/100 with 44.1 resources and 1 death. VoI vs pragmatic +78.14 [69.29, 87.10], dz 1.69, p < 0.001; VoI vs random +34.03 resources [24.01, 43.69], dz 0.68, p < 0.001.",
     evidence:
-      "Random exploration also escapes by luck — the brief's expectation that it would fail is not supported — but it is markedly less resource-efficient.",
+      "Random exploration also escapes, though less resource-efficiently; the brief's expectation that it would fail is not supported.",
     tone: "good",
   },
   {
@@ -179,7 +179,7 @@ export const DISCOVERIES: Discovery[] = [
     stats:
       "V0.6 compound conflict, 100 paired seeds: action switching 0.051 with the bottleneck vs 0.356 without it (difference −0.304 [−0.344, −0.266], dz −1.53, Holm p = 0.0025); goal coherence 0.915 vs 0.666 (+0.249 [0.229, 0.269], dz 2.53). The flat blackboard is statistically indistinguishable from the no-bottleneck ablation, and it forages more (41.51 vs 32.35 resources).",
     evidence:
-      "V0.6 report §5.2; the effect is specific to the competition, not to the number of modules.",
+      "V0.6 report §5.2; the effect comes from the competition, and module count does not explain it.",
     tone: "good",
   },
   {
@@ -227,11 +227,11 @@ export const DISCOVERIES: Discovery[] = [
     title: "A stale self-model is worse than no self-model",
     version: "v0",
     plain:
-      "A frozen self-model is harmless when errors are cheap, lethal when they are not, and worse than having no self-model at all. Under a calibrated metabolic ladder the frozen model survives only 4% of runs, while both the learned model and a controller with no self-model survive 100%. A confident, stale model keeps issuing wrong advice; a model-free controller simply reacts.",
+      "A frozen self-model costs little when errors are cheap, becomes lethal when they are costly, and can be worse than no self-model. Under a calibrated metabolic ladder the frozen model survives only 4% of runs, while both the learned model and a controller with no self-model survive 100%. A confident, stale model keeps issuing wrong advice; a model-free controller simply reacts.",
     stats:
       "V0.1 holdout 10001–10100, 1,600 ticks. Benign: frozen 100% vs learned 100% (frozen forages more, +0.36 R/100, p = 0.0027). Near-lethal: 89% vs 100%. Lethal: frozen 4% vs learned 100% vs no-self-model 100%; recursive frozen 0%. Learned vs frozen +96 pp [92, 99], p = 0.0001. Meta-on 97% vs meta-off 100% (p = 0.25); raw-sensor control 98% vs 97% (ns).",
     evidence:
-      "V0.6.1 V0.1 harshness ladder, holdout seeds 10001–10100; paper §2.3 and §7.5; `research/experiments-1/README.md`.",
+      "V0.6 harshness ladder, holdout seeds 10001–10100; paper §2.3 and §7.5; `research/experiments-1/README.md`.",
     tone: "warn",
   },
   {
@@ -600,15 +600,15 @@ export const VERSIONS: VersionDetail[] = [
     successes: [
       "Recovered most of V0.3's tracking, attribution and trap resources.",
       "Preserved meta-control and the failure-head metrics.",
-      "Explicitly demonstrated the three-way trade-off rather than hiding it.",
+      "Reported the three-way trade-off explicitly.",
     ],
     failures: [
       "No simultaneous three-way optimum: absorption, MAE and attribution remain coupled.",
       "Contextual meta transfer did not appear in the conditional regime.",
       "Learned-world advantage recovered to +4.72 resources (p = 0.027), still far below V0.3.",
-      "Trap escape reached 74/100, not the 90% target.",
+      "Trap escape reached 74/100, short of the 90% target.",
     ],
-    verdict: "The honest endpoint: the architecture is unified in code, but the measured objectives are not jointly maximisable with one precision gain.",
+    verdict: "The architecture is unified in code, but the measured objectives cannot all be maximised with one precision gain.",
     launchMode: "standard · selective gating · conditional regime",
   },
   {
@@ -660,7 +660,7 @@ export const VERSIONS: VersionDetail[] = [
       "4-way attribution macro-F1 is 0.502; shared recall is 0.39.",
       "The fork solve rate is 84%, one point below the 85% target.",
       "AST recovery gain is 0.036, below the +0.04 target, although recovery latency is 19 vs 256 ticks.",
-      "The loop alone is not viable under epistemic stakes; a one-parameter floor matches or beats it, and the loop adds nothing on top of the floor.",
+      "Under epistemic stakes the loop alone fails on viability; a one-parameter floor matches or beats it, and adding the loop to the floor does not raise throughput.",
       "The Gen 1–2 reactive resource advantage is not statistically significant (Δ −2.54 [−8.25, 3.75] and −1.03 [−6.89, 4.41]).",
     ],
     verdict:
@@ -790,7 +790,7 @@ export const GUARDRAILS: Guardrail[] = [
   },
   {
     title: "Goodhart transfer checks",
-    body: "Local meta losses are compared against unoptimised system outcomes (survival, resources, post-shift MAE). A calibration gain with no behavioural transfer is reported as a negative result, not a success.",
+    body: "Local meta losses are compared against unoptimised system outcomes (survival, resources, post-shift MAE). A calibration gain with no behavioural transfer is a negative result.",
   },
   {
     title: "No consciousness claims",

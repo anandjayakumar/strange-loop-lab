@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="980" height="400" role="img">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111111"/></marker>
+</defs>
+<rect width="980" height="400" fill="#ffffff"/>
+<text x="60" y="30" font-family="Helvetica, Arial, sans-serif" font-size="16.8" font-weight="700" fill="#5b6169" text-anchor="start">A</text><text x="78" y="30" font-family="Helvetica, Arial, sans-serif" font-size="16.8" font-weight="700" fill="#111111" text-anchor="start">Survival (%)</text>
+<line x1="60" y1="320" x2="440" y2="320" stroke="#e3e0d8" stroke-width="1" />
+<text x="50" y="323" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">0</text>
+<line x1="60" y1="265" x2="440" y2="265" stroke="#e3e0d8" stroke-width="1" />
+<text x="50" y="268" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">25</text>
+<line x1="60" y1="210" x2="440" y2="210" stroke="#e3e0d8" stroke-width="1" />
+<text x="50" y="213" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">50</text>
+<line x1="60" y1="155" x2="440" y2="155" stroke="#e3e0d8" stroke-width="1" />
+<text x="50" y="158" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">75</text>
+<line x1="60" y1="100" x2="440" y2="100" stroke="#e3e0d8" stroke-width="1" />
+<text x="50" y="103" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">100</text>
+<line x1="60" y1="100" x2="60" y2="320" stroke="#111111" stroke-width="1" />
+<line x1="60" y1="320" x2="440" y2="320" stroke="#111111" stroke-width="1" />
+<text x="60" y="340" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">E0</text>
+<text x="186.66666666666669" y="340" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">E2</text>
+<text x="313.33333333333337" y="340" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">E3</text>
+<text x="440" y="340" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">E4</text>
+<line x1="60" y1="102.19999999999999" x2="186.66666666666669" y2="108.80000000000001" stroke="#1f4e79" stroke-width="2" />
+<line x1="186.66666666666669" y1="108.80000000000001" x2="313.33333333333337" y2="152.8" stroke="#1f4e79" stroke-width="2" />
+<line x1="313.33333333333337" y1="152.8" x2="440" y2="210" stroke="#1f4e79" stroke-width="2" />
+<circle cx="60" cy="102.19999999999999" r="3.4" fill="#1f4e79" stroke="none" stroke-width="0" />
+<circle cx="186.66666666666669" cy="108.80000000000001" r="3.4" fill="#1f4e79" stroke="none" stroke-width="0" />
+<circle cx="313.33333333333337" cy="152.8" r="3.4" fill="#1f4e79" stroke="none" stroke-width="0" />
+<circle cx="440" cy="210" r="3.4" fill="#1f4e79" stroke="none" stroke-width="0" />
+<line x1="60" y1="106.6" x2="186.66666666666669" y2="152.8" stroke="#a6402a" stroke-width="2" />
+<line x1="186.66666666666669" y1="152.8" x2="313.33333333333337" y2="304.6" stroke="#a6402a" stroke-width="2" />
+<line x1="313.33333333333337" y1="304.6" x2="440" y2="320" stroke="#a6402a" stroke-width="2" />
+<circle cx="60" cy="106.6" r="3.4" fill="#a6402a" stroke="none" stroke-width="0" />
+<circle cx="186.66666666666669" cy="152.8" r="3.4" fill="#a6402a" stroke="none" stroke-width="0" />
+<circle cx="313.33333333333337" cy="304.6" r="3.4" fill="#a6402a" stroke="none" stroke-width="0" />
+<circle cx="440" cy="320" r="3.4" fill="#a6402a" stroke="none" stroke-width="0" />
+<line x1="60" y1="100" x2="186.66666666666669" y2="102.19999999999999" stroke="#2f6b45" stroke-width="2" />
+<line x1="186.66666666666669" y1="102.19999999999999" x2="313.33333333333337" y2="100" stroke="#2f6b45" stroke-width="2" />
+<line x1="313.33333333333337" y1="100" x2="440" y2="104.4" stroke="#2f6b45" stroke-width="2" />
+<circle cx="60" cy="100" r="3.4" fill="#2f6b45" stroke="none" stroke-width="0" />
+<circle cx="186.66666666666669" cy="102.19999999999999" r="3.4" fill="#2f6b45" stroke="none" stroke-width="0" />
+<circle cx="313.33333333333337" cy="100" r="3.4" fill="#2f6b45" stroke="none" stroke-width="0" />
+<circle cx="440" cy="104.4" r="3.4" fill="#2f6b45" stroke="none" stroke-width="0" />
+<text x="560" y="30" font-family="Helvetica, Arial, sans-serif" font-size="16.8" font-weight="700" fill="#5b6169" text-anchor="start">B</text><text x="578" y="30" font-family="Helvetica, Arial, sans-serif" font-size="16.8" font-weight="700" fill="#111111" text-anchor="start">Resources per 100 ticks</text>
+<line x1="560" y1="320" x2="940" y2="320" stroke="#e3e0d8" stroke-width="1" />
+<text x="550" y="323" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">0</text>
+<line x1="560" y1="257.14285714285717" x2="940" y2="257.14285714285717" stroke="#e3e0d8" stroke-width="1" />
+<text x="550" y="260.14285714285717" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">2</text>
+<line x1="560" y1="194.28571428571428" x2="940" y2="194.28571428571428" stroke="#e3e0d8" stroke-width="1" />
+<text x="550" y="197.28571428571428" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">4</text>
+<line x1="560" y1="131.42857142857144" x2="940" y2="131.42857142857144" stroke="#e3e0d8" stroke-width="1" />
+<text x="550" y="134.42857142857144" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">6</text>
+<line x1="560" y1="100" x2="560" y2="320" stroke="#111111" stroke-width="1" />
+<line x1="560" y1="320" x2="940" y2="320" stroke="#111111" stroke-width="1" />
+<text x="560" y="340" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">E0</text>
+<text x="686.6666666666666" y="340" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">E2</text>
+<text x="813.3333333333334" y="340" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">E3</text>
+<text x="940" y="340" font-family="Helvetica, Arial, sans-serif" font-size="12.6" font-weight="400" fill="#5b6169" text-anchor="middle">E4</text>
+<line x1="560" y1="155.2619047619048" x2="686.6666666666666" y2="172.41666666666666" stroke="#1f4e79" stroke-width="2" />
+<line x1="686.6666666666666" y1="172.41666666666666" x2="813.3333333333334" y2="195.2285714285714" stroke="#1f4e79" stroke-width="2" />
+<line x1="813.3333333333334" y1="195.2285714285714" x2="940" y2="243.26190476190476" stroke="#1f4e79" stroke-width="2" />
+<circle cx="560" cy="155.2619047619048" r="3.4" fill="#1f4e79" stroke="none" stroke-width="0" />
+<circle cx="686.6666666666666" cy="172.41666666666666" r="3.4" fill="#1f4e79" stroke="none" stroke-width="0" />
+<circle cx="813.3333333333334" cy="195.2285714285714" r="3.4" fill="#1f4e79" stroke="none" stroke-width="0" />
+<circle cx="940" cy="243.26190476190476" r="3.4" fill="#1f4e79" stroke="none" stroke-width="0" />
+<line x1="560" y1="205.1809523809524" x2="686.6666666666666" y2="228.3595238095238" stroke="#a6402a" stroke-width="2" />
+<line x1="686.6666666666666" y1="228.3595238095238" x2="813.3333333333334" y2="308.0833333333333" stroke="#a6402a" stroke-width="2" />
+<line x1="813.3333333333334" y1="308.0833333333333" x2="940" y2="312.5095238095238" stroke="#a6402a" stroke-width="2" />
+<circle cx="560" cy="205.1809523809524" r="3.4" fill="#a6402a" stroke="none" stroke-width="0" />
+<circle cx="686.6666666666666" cy="228.3595238095238" r="3.4" fill="#a6402a" stroke="none" stroke-width="0" />
+<circle cx="813.3333333333334" cy="308.0833333333333" r="3.4" fill="#a6402a" stroke="none" stroke-width="0" />
+<circle cx="940" cy="312.5095238095238" r="3.4" fill="#a6402a" stroke="none" stroke-width="0" />
+<line x1="560" y1="143.10952380952378" x2="686.6666666666666" y2="142.63809523809525" stroke="#2f6b45" stroke-width="2" />
+<line x1="686.6666666666666" y1="142.63809523809525" x2="813.3333333333334" y2="142.66428571428565" stroke="#2f6b45" stroke-width="2" />
+<line x1="813.3333333333334" y1="142.66428571428565" x2="940" y2="152.197619047619" stroke="#2f6b45" stroke-width="2" />
+<circle cx="560" cy="143.10952380952378" r="3.4" fill="#2f6b45" stroke="none" stroke-width="0" />
+<circle cx="686.6666666666666" cy="142.63809523809525" r="3.4" fill="#2f6b45" stroke="none" stroke-width="0" />
+<circle cx="813.3333333333334" cy="142.66428571428565" r="3.4" fill="#2f6b45" stroke="none" stroke-width="0" />
+<circle cx="940" cy="152.197619047619" r="3.4" fill="#2f6b45" stroke="none" stroke-width="0" />
+<line x1="60" y1="372" x2="82" y2="372" stroke="#1f4e79" stroke-width="2.4" />
+<text x="88" y="376" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6169" text-anchor="start">Full loop</text>
+<line x1="310" y1="372" x2="332" y2="372" stroke="#a6402a" stroke-width="2.4" />
+<text x="338" y="376" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6169" text-anchor="start">Reactive</text>
+<line x1="560" y1="372" x2="582" y2="372" stroke="#2f6b45" stroke-width="2.4" />
+<text x="588" y="376" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6169" text-anchor="start">Cautious floor 60</text>
+<text x="28" y="48" font-family="Helvetica, Arial, sans-serif" font-size="13.3" font-weight="400" fill="#5b6169" text-anchor="start" font-style="italic">Gen 1, 100 paired seeds. Each point is a rung of the epistemic-stakes ladder (E0 benign to E4 harsh).</text>
+</svg>

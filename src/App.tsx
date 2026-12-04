@@ -26,7 +26,7 @@ export default function App() {
 
   useEffect(() => {
     const titles: Record<RouteState["name"], string> = {
-      home: "Viability Is Not Competence - Strange Loop Lab",
+      home: "The Loop and the Floor — Strange Loop Lab",
       research: "Interactive simulation lab — Strange Loop Lab",
       findings: "Scientific findings — Strange Loop Lab",
       paper: "Manuscript — Strange Loop Lab",
@@ -89,6 +89,18 @@ export default function App() {
       ) : null}
 
       {route.name === "paper" ? <PaperPage onNavigate={navigate} /> : null}
+
+      <footer className="mt-16 border-t border-lab-line px-5 py-6">
+        <p className="text-center font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-lab-faint">
+          From the makers of{" "}
+          <a
+            className="text-lab-amber underline decoration-lab-amber/40 underline-offset-4 transition-colors hover:decoration-lab-amber"
+            href="https://quorly.dev/"
+          >
+            Quorly
+          </a>
+        </p>
+      </footer>
     </div>
   );
 }

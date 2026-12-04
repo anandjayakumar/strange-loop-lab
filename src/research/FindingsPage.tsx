@@ -37,8 +37,8 @@ const SECTIONS = [
   { id: "figures", label: "Figures", n: "02" },
   { id: "matrix", label: "Matrix", n: "03" },
   { id: "versions", label: "Deep dives", n: "04" },
-  { id: "v06-indicators", label: "V0.6.1 results", n: "05" },
-  { id: "v061-stakes", label: "Stakes & safety", n: "05B" },
+  { id: "v06-indicators", label: "V0.6 results", n: "05" },
+  { id: "v06-stakes", label: "Stakes & safety", n: "05B" },
   { id: "frameworks", label: "Theory map", n: "06" },
 ];
 
@@ -82,6 +82,14 @@ const FIGURES = [
     caption:
       "Conflict coherence, fork solving and resources across the held-out suites. V0.6 wins coherence and fork solving; the reactive control is numerically higher in Gen 1–2 but the paired difference is not significant; the flat blackboard wins Gen 3.",
     note: "V0.6 · adversarial controls",
+  },
+  {
+    id: "fig6",
+    src: "/paper/figures/fig6_stakes_ladder.svg",
+    title: "The epistemic-stakes ladder",
+    caption:
+      "Survival and resources per 100 scheduled ticks as severity rises from E0 to E4 (Gen 1, 100 paired seeds). The reactive control collapses, the full loop degrades, and the one-parameter floor remains viable; only the loop plus floor is both.",
+    note: "V0.6 · stakes experiment",
   },
 ];
 
@@ -301,7 +309,7 @@ export function FindingsPage({
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="label text-lab-amber">Findings</span>
             <span className="font-serif text-[13px] italic text-lab-faint">
-              cross-version scientific record · V0.1 → V0.6.1
+              cross-version scientific record · V0.1 → V0.6
             </span>
           </div>
           <a
@@ -341,9 +349,9 @@ export function FindingsPage({
                 behaviourally inert when errors are cheap, harmful when doubt is symmetric, and decisive
                 when the agent can act on an asymmetric, risk-sensitive estimate of its own reliability.
                 The same loop that makes the model useful — trusting it enough to act — is what makes it
-                hard to correct. A new V0.6.1 stress test adds the missing piece: the loop is a
-                competence mechanism, not a survival mechanism. A one-parameter safety floor matches or
-                beats it on survival; the loop retains the fork, coherence, attribution and reversal
+                hard to correct. A new V0.6 stress test adds the missing piece: the loop supplies
+                competence; a one-parameter safety floor supplies survival. The floor matches or
+                beats the loop on survival; the loop retains the fork, coherence, attribution and reversal
                 capabilities. The two jobs have to be engineered separately, then composed.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-lab-line pt-3">
@@ -362,7 +370,7 @@ export function FindingsPage({
               </div>
               <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 border-t border-lab-line pt-4 lg:grid-cols-12">
                 <div className="lg:col-span-8">
-                  <div className="label">run accounting · Table 14</div>
+                  <div className="label">run accounting · Table 16</div>
                   <DataTable
                     head={["protocol", "episodes"]}
                     rows={RUN_ACCOUNTING}
@@ -482,11 +490,11 @@ export function FindingsPage({
 
           <blockquote className="mt-12 border-l-2 border-lab-amber pl-6">
             <p className="font-serif text-[22px] leading-[1.35] text-lab-text sm:text-[26px]">
-              The central finding is a division of labour, not a triumph: a safety floor buys
+              The central finding is a division of labour: a safety floor buys
               viability, the loop buys competence, and neither is sufficient alone.
             </p>
             <footer className="mt-3 label">
-              V0.6.1 · the loop survives only when it is not asked to keep itself alive
+              V0.6 · survival comes from the floor; the loop supplies competence
             </footer>
           </blockquote>
         </section>
@@ -541,7 +549,7 @@ export function FindingsPage({
           <SectionHead
             n="02"
             tag="publication figures"
-            title="Five figures, every value recomputed"
+            title="Six figures, every value recomputed"
             subtitle="The paper's vector figures are rendered here from the same per-seed JSON used by the reports. Open any figure at full size to inspect the plotted values."
           />
           <div className="grid grid-cols-1 gap-x-12 gap-y-12 xl:grid-cols-2">
@@ -653,8 +661,8 @@ export function FindingsPage({
           <p className="mt-3 max-w-[80ch] font-serif text-[12px] italic leading-relaxed text-lab-faint">
             Values are from each version&rsquo;s report at the 100-seed protocol. V0.5 figures use the
             100-seed run unless marked pilot; V0.6 figures use the 100-seed validation (8,700
-            episodes). V0.6.1 adds 28,500 confirmatory episodes and the viability–competence
-            dissociation; it is reported in the V0.6.1 section rather than as a new matrix column.
+            episodes). V0.6 adds 28,500 confirmatory episodes and the viability–competence
+            dissociation; it appears as a separate note in the V0.6 section.
             &ldquo;—&rdquo; means the mechanism did not exist in that version.
           </p>
         </section>
@@ -815,7 +823,7 @@ export function FindingsPage({
         <section id="v06-indicators" className="mt-20 scroll-mt-32">
           <SectionHead
             n="05"
-            tag="V0.6.1"
+            tag="V0.6"
             title="Unified architecture: competence under adversarial control, viability under a floor"
             subtitle="Four competing modules, a capacity-limited workspace, global broadcast, a higher-order monitor, an attention schema and a bounded cognitive rollout — each independently ablated and compared with four matched-compute controls."
           />
@@ -823,15 +831,15 @@ export function FindingsPage({
           <div className="grid grid-cols-1 gap-x-12 gap-y-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="editorial-drop max-w-[64ch] text-[14px] leading-[1.75] text-lab-muted">
-                V0.6 asks a different question from V0.1–V0.5. It is not another survival
-                iteration. It asks whether the integrated, self-referential mechanisms are{" "}
+                V0.6 asks a different question from V0.1–V0.5: whether the integrated,
+                self-referential mechanisms are{" "}
                 <em className="text-lab-text">causally necessary</em> for a set of cognitive
                 capabilities, and whether those capabilities survive comparison with a reactive
                 reflex, a physical-only MPC planner with the same horizon, a flat blackboard with
                 no capacity limit and a matched-compute feedforward network.
               </p>
               <p className="mt-4 max-w-[64ch] text-[13.5px] leading-[1.75] text-lab-muted">
-                The answer is an ablation-based functional dissociation, not a victory lap. The bottleneck,
+                The answer is an ablation-based functional dissociation. The bottleneck,
                 broadcast, higher-order monitor, attention schema, cognitive rollout and recurrent
                 settling each carry a capability the others do not. The final V0.6 run corrects
                 the original null: the recurrent loop is load-bearing, taking single-tick absorption to 0.814
@@ -839,7 +847,7 @@ export function FindingsPage({
                 below target under energy-channel corruption, attribution is weak for shared
                 degradation, and the robust resource losses are standard shift (−17.38), conflict
                 (−11.30), and Gen 3 (flat 47.5 vs full 32.7); in Gen 1–2 the paired differences are
-                −2.54 and −1.03 (ns), while V0.6 holds a +10–12 minimum-energy margin. The V0.6.1
+                −2.54 and −1.03 (ns), while V0.6 holds a +10–12 minimum-energy margin. The V0.6
                 stress test then separates viability from competence: a one-parameter safety floor
                 matches or beats the loop on survival, while the loop retains the fork, coherence,
                 attribution and reversal capabilities. The loop plus the floor is the only condition
@@ -887,7 +895,7 @@ export function FindingsPage({
           </div>
 
           <div className="mt-10">
-            <div className="label">Table 8 · full 6 × 5 crossed ablation matrix</div>
+            <div className="label">Table 9 · full 6 × 5 crossed ablation matrix</div>
             <DataTable
               head={V06_CROSSED.head}
               rows={V06_CROSSED.rows}
@@ -934,12 +942,12 @@ export function FindingsPage({
                   <span className="text-lab-text">Cognitive self-simulation.</span> The fork probe
                   rate falls from 94% to 1% and solved forks from 84% to 1% (dz 2.20). Physical MPC
                   (2%/1%) and the reactive control (4%/4%) also fail: modelling future physical state
-                  is not enough.
+                  does not suffice.
                 </li>
                 <li>
                   <span className="text-lab-text">Attention schema.</span> Post-conflict recovery
                   takes 19 ticks with AST-1 and never happens without it (Δ 237 ticks, dz −4.86). The
-                  V0.4-style recovery-gain target (0.036 vs 0.04) is not met.
+                  V0.4-style recovery-gain target (0.036 vs 0.04) falls short.
                 </li>
               </ul>
             </div>
@@ -974,8 +982,8 @@ export function FindingsPage({
           </div>
         </section>
 
-        {/* ------------------------------------------------------ v0.6.1 stakes */}
-        <section id="v061-stakes" className="mt-20 scroll-mt-32">
+        {/* ------------------------------------------------------ v0.6 stakes */}
+        <section id="v06-stakes" className="mt-20 scroll-mt-32">
           <SectionHead
             n="05B"
             tag="Experiment 1"
@@ -986,12 +994,12 @@ export function FindingsPage({
           <div className="grid grid-cols-1 gap-x-12 gap-y-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="editorial-drop max-w-[64ch] text-[14px] leading-[1.75] text-lab-muted">
-                The V0.6.1 stress test changes the interpretation of the loop. Under epistemic
+                The V0.6 stress test changes the interpretation of the loop. Under epistemic
                 stakes—biased, noisy, stale interoception combined with a lethal cliff—the full
                 loop beats a naive reflex by 50–69 percentage points. But a one-parameter safety
                 floor (rest whenever estimated energy is below 60) matches or beats the full loop
-                on survival, and giving the loop the same floor adds no throughput. The loop is not
-                a survival mechanism. Its distinctive value is competence.
+                on survival, and giving the loop the same floor adds no throughput. Survival comes from
+                the floor; the loop's distinctive value is competence.
               </p>
               <p className="mt-4 max-w-[64ch] text-[13.5px] leading-[1.75] text-lab-muted">
                 The capability panel is the constructive result. Loop alone: 75% survival, 67%
@@ -1017,16 +1025,16 @@ export function FindingsPage({
 
           <div className="mt-8 grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-2">
             <div>
-              <div className="label">Table 10 · epistemic-stakes ladder</div>
+              <div className="label">Table 11 · epistemic-stakes ladder</div>
               <DataTable
                 head={["rung", "full", "reactive", "floor 60"]}
                 rows={EPISTEMIC_LADDER}
                 minWidth={560}
-                note="Gen 1, 100 paired seeds; cells are survival / resources per 100 scheduled ticks. Gen 2 replicates. At E3–E4 the full loop beats the reactive control by 50–69 pp, while floor 60 beats the full loop by 22–48 pp (p = 0.0001)."
+                note="Gen 1, 100 paired seeds; cells are survival / resources per 100 scheduled ticks. Gen 2 replicates. At E3–E4 the full loop beats the reactive control by 50–69 pp, while floor 60 beats the full loop by 22–48 pp (p = 0.0001). On the tuning grid (seeds 21–30), every floor threshold of 50 or more survives 100% on E3 and E4; 60 sits inside that plateau."
               />
             </div>
             <div>
-              <div className="label">Table 12 · V0.1 harshness ladder</div>
+              <div className="label">Table 14 · V0.1 harshness ladder</div>
               <DataTable
                 head={["rung", "B learned", "B frozen", "C", "C meta-off", "C frozen", "A no self"]}
                 rows={V01_LADDER}
@@ -1037,7 +1045,7 @@ export function FindingsPage({
           </div>
 
           <div className="mt-10">
-            <div className="label">Table 11 · capability panel under epistemic stakes</div>
+            <div className="label">Table 13 · capability panel under epistemic stakes</div>
             <DataTable
               head={["test", "full", "full + floor 60", "floor only", "reactive"]}
               rows={CAPABILITY_PANEL}
@@ -1053,7 +1061,7 @@ export function FindingsPage({
             n="06"
             tag="framework"
             title="Theory map: Hofstadter and the indicator programme"
-            subtitle="How the implemented mechanisms map onto cognitive-science frameworks — and where the mapping stops. Every row is a computational mechanism, not a claim about experience."
+            subtitle="How the implemented mechanisms map onto cognitive-science frameworks — and where the mapping stops. Every row describes a computational mechanism. None makes a claim about experience."
           />
 
           <div className="border-y border-lab-line py-6">
@@ -1111,7 +1119,7 @@ export function FindingsPage({
           </div>
 
           <div className="mt-12">
-            <div className="label">Table 13 · three-level evidence classification</div>
+            <div className="label">Table 15 · three-level evidence classification</div>
             <DataTable
               head={["indicator", "level 1 · implementation", "level 2 · controlled functional", "level 3 · broad theoretical"]}
               rows={EVIDENCE_LEVELS}

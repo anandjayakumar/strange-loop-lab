@@ -1,11 +1,11 @@
 {
-  "title": "Viability Is Not Competence: Strange Loop Lab, a White-Box Laboratory for Self-Model and Consciousness-Indicator Research",
-  "description": "Strange Loop Lab is a deterministic, non-neural TypeScript laboratory for studying self-models, second-order reliability estimates and consciousness-indicator mechanisms. The repository contains six opt-in engines (V0.1–V0.6.1), the browser laboratory, 100-seed validation harnesses, a 79,880-episode research record (72,300 confirmatory), an untouched holdout on seeds 10001–10100, the Experiment 1 stakes/safety panel, figure generators, SHA-256 manifests and the manuscript source. The central result is a viability–competence dissociation: a one-parameter safety floor buys survival, the strange loop buys epistemic competence, and only their composition is both viable and competent. Code is MIT licensed; the manuscript and figures are CC BY 4.0. No claim of phenomenal consciousness is made.",
+  "title": "The Loop and the Floor: Strange Loop Lab, a White-Box Laboratory for Self-Model and Consciousness-Indicator Research",
+  "description": "Strange Loop Lab is a deterministic, non-neural TypeScript laboratory for studying self-models, second-order reliability estimates and consciousness-indicator mechanisms. The repository contains six opt-in engines (V0.1–V0.6), the browser laboratory, 100-seed validation harnesses, a 79,880-episode research record (72,300 confirmatory), an untouched holdout on seeds 10001–10100, the Experiment 1 stakes/safety panel, figure generators, SHA-256 manifests and the manuscript source. The central result is a viability–competence dissociation: a one-parameter safety floor buys survival, the strange loop buys epistemic competence, and only their composition is both viable and competent. Code is MIT licensed; the manuscript and figures are CC BY 4.0. No claim of phenomenal consciousness is made.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
-  "version": "0.6.1",
-  "publication_date": "2026-12-01",
+  "version": "0.6.2",
+  "publication_date": "2026-12-04",
   "language": "eng",
   "creators": [
     {

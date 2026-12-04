@@ -170,6 +170,7 @@ export class V05Engine {
       explorationMode: this.explorationMode,
       lambda: this.lambda,
       beliefTrap: input.beliefTrap ?? "none",
+      trapPrior: input.trapPrior ?? 25,
       worldModelEnabled: input.worldModelEnabled ?? true,
       worldLearning: input.worldLearning ?? true,
       selfLearning: input.selfLearning ?? true,
@@ -315,12 +316,12 @@ export class V05Engine {
     this.applyShift(kind);
   }
 
-  injectBeliefTrap(kind: "pessimistic_cost"): void {
-    this.agent.selfModel.roughCost = 25;
+  injectBeliefTrap(kind: "pessimistic_cost", prior = this.options.trapPrior ?? 25): void {
+    this.agent.selfModel.roughCost = prior;
     this.agent.selfModel.roughObservations = 0;
     this.agent.selfModel.predictionErrorEma = 0.7;
     this.beliefTrap = kind;
-    this.emit("belief", "Injected pessimistic rough-terrain cost belief: resources are now expected to cost 25 energy to reach.");
+    this.emit("belief", `Injected pessimistic rough-terrain cost belief: resources are now expected to cost ${prior} energy to reach.`);
   }
 
   /**

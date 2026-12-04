@@ -432,6 +432,8 @@ export interface V05Options {
   explorationMode: ExplorationMode;
   lambda: number;
   beliefTrap: "none" | "pessimistic_cost";
+  /** Planted rough-terrain cost belief for the trap condition (true standard cost is 2.2). */
+  trapPrior?: number;
   worldModelEnabled?: boolean;
   worldLearning?: boolean;
   selfLearning?: boolean;

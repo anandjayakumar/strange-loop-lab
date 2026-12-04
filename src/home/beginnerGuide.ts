@@ -23,7 +23,7 @@ The inspiration comes from Douglas Hofstadter's idea of *strange loops*: systems
 
 We wanted to take this idea beyond philosophy and build something we could actually experiment with.
 
-Not to prove that we had created consciousness, but to investigate whether self-referential mechanisms produce measurable capabilities.
+We wanted to investigate whether self-referential mechanisms produce measurable capabilities, without claiming to have created consciousness.
 
 ## 2. Meet the digital organism
 
@@ -81,7 +81,7 @@ It performed comparably to the organism with a learned self-model.
 
 Later, under a lethal metabolic ladder, the frozen model survived only **4%** of runs, while both the learned model and a controller with **no self-model at all** survived **100%**. A stale self-model is worse than no self-model: it keeps giving confident, wrong advice.
 
-**What we learned:** Having a model of yourself isn't automatically useful. It matters when being wrong has consequences.
+**What we learned:** A self-model only helps when being wrong has consequences.
 
 ### V0.2 — What if the organism starts doubting itself?
 
@@ -99,19 +99,19 @@ Performance dropped by 6.84 resources.
 
 We changed how the organism used uncertainty.
 
-Instead of doubting everything equally, it became more cautious when approaching a dangerous energy limit.
+It stopped doubting everything equally and became more cautious near a dangerous energy limit.
 
 In the standard experiment, the complete second-order feedback loop improved resources by 16.26 compared with the version without that feedback.
 
-Later, a 2 × 2 factorial showed the gain is a loop-level effect of closing second-order feedback, not attributable to the risk-sensitive bound or the residual model alone.
+Later, a 2 × 2 factorial showed that the gain comes from closing second-order feedback; neither the risk-sensitive bound nor the residual model alone was sufficient.
 
-**What we learned:** It's not enough to recognise uncertainty. A system needs a useful way to respond to it.
+**What we learned:** Recognising uncertainty is only the first step. A system needs a useful way to respond to it.
 
 ### V0.4 — Modelling attention and internal signals
 
 Next, the organism began modelling how much it trusted its individual sensors.
 
-It could reduce the influence of a suspicious signal rather than immediately accepting it.
+It could discount a suspicious signal before accepting it.
 
 This made it much better at absorbing certain misleading signals, but it also made its internal tracking and error identification less accurate.
 
@@ -121,7 +121,7 @@ This made it much better at absorbing certain misleading signals, but it also ma
 
 We introduced a mechanism that allows the organism to deliberately investigate beliefs it might be wrong about.
 
-Instead of simply avoiding something it considers dangerous, it can decide that testing the belief may be worth the risk.
+It can decide that testing a feared belief is worth the risk.
 
 In the central experiment, this strategy escaped the epistemic trap in 74 out of 100 runs, with zero deaths.
 
@@ -170,11 +170,13 @@ We tested different ways of escaping it:
 | V0.3 decision-based probing | 66% | 65.1 |
 | V0.5 plateau-based probing | 74% | 78.1 |
 
+That 0% is the extreme case: the planted prior is 25 against a true cost of 2.2. With a milder false belief the trap weakens — ordinary decision-making escapes 26% of the time when the prior is 10 and 90% when it is 5 — while deliberate probing escapes 74–93% across the range.
+
 Random exploration escaped more often, but it was costly and included a death.
 
 V0.5 escaped less often, but achieved substantially more resources, with zero deaths.
 
-**The deeper idea:** An intelligent system may sometimes need to question not just what it believes, but whether its own behaviour is preventing it from finding out the truth.
+**The deeper idea:** An intelligent system may sometimes need to question what it believes and whether its own behaviour is preventing it from finding out the truth.
 
 ## 5. What does the final architecture demonstrate?
 
@@ -212,11 +214,11 @@ The physical planner is especially interesting. Despite having the same planning
 
 This suggests that modelling possible future cognitive states contributes something beyond ordinary physical planning.
 
-But V0.6 is not universally superior. In Gen 1–2 the resource difference is not statistically significant, while V0.6 holds a +10–12 minimum-energy margin. The robust foraging losses are in standard shift, conflict, and Gen 3 (flat blackboard 47.5 vs V0.6 32.7). It has a different set of capabilities, not an across-the-board performance advantage.
+V0.6 does not win everywhere. In Gen 1–2 the resource difference is not statistically significant, while V0.6 holds a +10–12 minimum-energy margin. The robust foraging losses are in standard shift, conflict, and Gen 3 (flat blackboard 47.5 vs V0.6 32.7). It has a different set of capabilities; it does not outperform on every measure.
 
 ### Safety vs. competence: why you need both a reflex and a loop
 
-Think of a brainstem reflex that keeps you breathing and a cortical loop that lets you investigate a strange noise. The reflex keeps you alive; the loop lets you learn. The V0.6.1 stress test found the same division of labour in the organism.
+Think of a brainstem reflex that keeps you breathing and a cortical loop that lets you investigate a strange noise. The reflex keeps you alive; the loop lets you learn. The V0.6 stress test found the same division of labour in the organism.
 
 | Architecture | Survival at E3 | Forks solved | Attribution macro-F1 | Reversal detection |
 |---|---:|---:|---:|---:|
@@ -231,7 +233,7 @@ The loop alone is capable but fragile. The floor alone is viable but vegetative:
 
 After six generations and 79,880 seeded episodes, the research points to several findings:
 
-**1. Self-models are not automatically useful.**
+**1. Self-models only help under the right conditions.**
 
 Their value depends on whether errors in the model have meaningful consequences.
 
@@ -239,7 +241,7 @@ Their value depends on whether errors in the model have meaningful consequences.
 
 A system can become trapped by its own beliefs, especially when those beliefs influence which evidence it chooses to collect.
 
-**3. Monitoring yourself is not the same as understanding yourself.**
+**3. Monitoring yourself and understanding yourself are different tasks.**
 
 A second-order model can make decisions worse if it uses uncertainty incorrectly.
 
@@ -249,11 +251,11 @@ Removing individual mechanisms disrupts specific behaviours, suggesting that the
 
 **5. There are real trade-offs.**
 
-The final architecture performs well on some tasks but has weaknesses in sensor attribution, reliability estimation and foraging performance. A new stress test adds the most important correction: under a lying energy sense, the loop alone is capable but fragile, a one-parameter safety floor alone is viable but behaviourally inert, and the loop plus the floor is the only condition that is both. The loop is a competence mechanism, not a survival mechanism.
+The final architecture performs well on some tasks but has weaknesses in sensor attribution, reliability estimation and foraging performance. A new stress test adds the most important correction: under a lying energy sense, the loop alone is capable but fragile, a one-parameter safety floor alone is viable but behaviourally inert, and the loop plus the floor is the only condition that is both. The loop supplies competence; the safety floor supplies survival.
 
 **6. A stale self-model is worse than no self-model.**
 
-Under lethal metabolic stakes, the frozen self-model survived 4% of runs, while the learned model and a no-self-model controller both survived 100%. The value of learning is avoiding stale-model failure, not outperforming a reflex.
+Under lethal metabolic stakes, the frozen self-model survived 4% of runs, while the learned model and a no-self-model controller both survived 100%. Learning matters because it keeps the model from going stale.
 
 The research also has important limitations:
 - The environment is small, deterministic and non-neural.
@@ -261,7 +263,7 @@ The research also has important limitations:
 - Shadow reliability AUROC remains below 0.75.
 - Some experiments use smaller samples: 20 seeds for the V0.5 absorption pilot and 40 paired runs for the V0.4 attention-schema recovery experiment.
 - The integrated architecture does not outperform simpler controls on every task.
-- The safety floor is a policy wrapper, not an integrated pessimistic bound; the epistemic stress test uses a constant bias plus one sign flip.
+- The safety floor is an external policy wrapper. An integrated pessimistic bound remains future work; the epistemic stress test uses a constant bias plus one sign flip.
 
 The full evidence base is **79,880 episodes (72,300 confirmatory)**:
 
@@ -280,7 +282,7 @@ And one distinction matters more than anything else:
 
 **This research does not demonstrate consciousness, sentience or subjective experience.**
 
-It demonstrates measurable computational behaviours associated with mechanisms discussed in some theories of consciousness. These are functional results, not evidence that the organism has an inner experience.
+It demonstrates measurable computational behaviours associated with mechanisms discussed in some theories of consciousness. These are functional results. They do not show that the organism has an inner experience.
 
 ---
 
@@ -295,6 +297,6 @@ Think of the research as a story:
 5. It develops ways to question those beliefs.
 6. Multiple mechanisms combine to produce distinct, measurable capabilities — along with new limitations.
 
-**The central idea: A system that models itself can gain new capabilities, but it can also become trapped by its own understanding. Escaping that trap may require the system to model not just itself, but how it arrives at its understanding in the first place.**
+**The central idea: A system that models itself can gain new capabilities, but it can also become trapped by its own understanding. Escaping that trap may require the system to model how it arrives at its understanding in the first place.**
 
 That's what makes a strange loop worth studying.`;

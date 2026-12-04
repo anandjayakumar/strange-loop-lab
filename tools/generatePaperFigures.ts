@@ -505,7 +505,7 @@ function fig2() {
   body.push(text(cx + cw, 360, "V0.4 pays the illusion cost; V0.5 recovers part of it", { size: 9, fill: MUTED, italic: true, anchor: "end" }));
 
   body.push(
-    text(28, 384, "Error bars: 95% seed-level percentile bootstrap intervals (2,000 resamples) from the per-seed JSON. Values recomputed by tools/generatePaperFigures.ts.", {
+    text(28, 384, "Error bars: 95% seed-level percentile bootstrap intervals (2,000 resamples) from the per-seed JSON.", {
       size: 8.5,
       fill: MUTED,
     }),
@@ -788,6 +788,99 @@ function fig5() {
   return svg(w, h, body.join("\n"));
 }
 
+/* ------------------------------------------------------------------- fig6 */
+
+function fig6() {
+  const w = 980;
+  const h = 400;
+  const body: string[] = [];
+  const confirm = readJson<{
+    summaries: {
+      arm: string;
+      env: string;
+      rung: string;
+      arch: string;
+      survival: number;
+      rph: { mean: number };
+    }[];
+  }>("experiments-1/confirm.json");
+  const rungs = ["E0", "E2", "E3", "E4"];
+  const series = [
+    { label: "Full loop", arch: "full", color: BLUE },
+    { label: "Reactive", arch: "reactive", color: RED },
+    { label: "Cautious floor 60", arch: "cautious60", color: GREEN },
+  ];
+  const cell = (rung: string, arch: string) => {
+    const row = confirm.summaries.find(
+      (entry) =>
+        entry.arm === "1d" &&
+        entry.env === "gen1" &&
+        entry.rung === rung &&
+        entry.arch === arch,
+    );
+    if (!row) throw new Error(`fig6: missing ${rung}/${arch}`);
+    return row;
+  };
+
+  const panel = (
+    x0: number,
+    letter: string,
+    title: string,
+    maxY: number,
+    ticks: number[],
+    value: (row: { survival: number; rph: { mean: number } }) => number,
+  ) => {
+    const y0 = 100;
+    const y1 = 320;
+    const x1 = x0 + 380;
+    body.push(panelTitle(x0, 30, letter, title));
+    for (const tick of ticks) {
+      const y = y1 - (tick / maxY) * (y1 - y0);
+      body.push(line(x0, y, x1, y, GRID, 1));
+      body.push(tickLabel(x0 - 10, y + 3, String(tick)));
+    }
+    body.push(line(x0, y0, x0, y1, INK, 1));
+    body.push(line(x0, y1, x1, y1, INK, 1));
+    const step = (x1 - x0) / (rungs.length - 1);
+    rungs.forEach((rung, index) => body.push(tickLabel(x0 + index * step, y1 + 20, rung)));
+
+    for (const s of series) {
+      const points = rungs.map((rung, index) => {
+        const row = cell(rung, s.arch);
+        return {
+          x: x0 + index * step,
+          y: y1 - (value(row) / maxY) * (y1 - y0),
+        };
+      });
+      for (let index = 1; index < points.length; index += 1) {
+        body.push(
+          line(points[index - 1].x, points[index - 1].y, points[index].x, points[index].y, s.color, 2),
+        );
+      }
+      for (const point of points) body.push(circle(point.x, point.y, 3.4, s.color));
+    }
+  };
+
+  panel(60, "A", "Survival (%)", 100, [0, 25, 50, 75, 100], (row) => row.survival * 100);
+  panel(560, "B", "Resources per 100 ticks", 7, [0, 2, 4, 6], (row) => row.rph.mean);
+
+  series.forEach((s, index) => {
+    const lx = 60 + index * 250;
+    body.push(line(lx, 372, lx + 22, 372, s.color, 2.4));
+    body.push(text(lx + 28, 376, s.label, { size: 10, fill: MUTED }));
+  });
+  body.push(
+    text(
+      28,
+      48,
+      "Gen 1, 100 paired seeds. Each point is a rung of the epistemic-stakes ladder (E0 benign to E4 harsh).",
+      { size: 9.5, fill: MUTED, italic: true },
+    ),
+  );
+
+  return svg(w, h, body.join("\n"));
+}
+
 /* ------------------------------------------------------------------ write */
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -799,6 +892,7 @@ const figures: [string, string][] = [
   ["fig3_epistemic_trap_escape.svg", fig3()],
   ["fig4_trilemma_pareto.svg", fig4()],
   ["fig5_double_dissociation.svg", fig5()],
+  ["fig6_stakes_ladder.svg", fig6()],
 ];
 
 for (const [name, content] of figures) {
@@ -827,6 +921,7 @@ if (browser) {
     fig3_epistemic_trap_escape: [960, 488],
     fig4_trilemma_pareto: [980, 520],
     fig5_double_dissociation: [980, 432],
+    fig6_stakes_ladder: [980, 400],
   };
   const tmp = path.join(OUT_DIR, ".pdfbuild");
   fs.mkdirSync(tmp, { recursive: true });

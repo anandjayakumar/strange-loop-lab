@@ -181,7 +181,7 @@ export function HomePage({ onNavigate }: { onNavigate: (target: string) => void 
 
             <p className="mt-5 max-w-[60ch] font-sans text-[13.5px] leading-[1.75] text-[#5d5144]">
               Six generations of a non-neural agent exploring self-modelling, metacognition, epistemic
-              traps, and the measurable trade-offs of consciousness indicators — plus a V0.6.1 stress
+              traps, and the measurable trade-offs of consciousness indicators — plus a V0.6 stress
               test showing that safety and competence are different jobs. Evidence base: 79,880
               episodes (72,300 confirmatory).
             </p>
@@ -311,7 +311,7 @@ export function HomePage({ onNavigate }: { onNavigate: (target: string) => void 
                 Explore the evidence
               </div>
               <p className="mt-3 max-w-[70ch] font-serif text-[24px] leading-[1.35] text-[#1c1915]">
-                A falsifiable instrument for studying self-reference — not a conscious creature.
+                A falsifiable instrument for studying self-reference, built with no claim of consciousness.
               </p>
               <p className="mt-3 max-w-[72ch] text-[13.5px] leading-[1.75] text-[#5d5144]">
                 The code, the seeds and the full statistical record are open. Read the cross-version

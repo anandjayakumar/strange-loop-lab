@@ -1,6 +1,6 @@
 # Strange Loop Lab
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24371773.svg)](https://doi.org/10.5281/zenodo.24371773)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24371772.svg)](https://doi.org/10.5281/zenodo.24371772)
 
 A deterministic, browser-based computational laboratory for observing self-reference and
 level-crossing dynamics in a small digital organism.
@@ -10,22 +10,21 @@ question: **can a system learn a useful model of itself, and can that model beco
 entangled with the processes that produce it?** It does not claim that the agent is conscious.
 It does not contain an LLM, a neural-network library, a pretrained model or a backend.
 
-The repository now contains the full **V0.1–V0.6** research ladder plus the **V0.6.1** stakes
-stress test: six opt-in engines, 281 development conditions, an untouched V0.6 holdout, a
+The repository contains the full **V0.1–V0.6** research ladder, including the stakes stress
+test: six opt-in engines, 281 development conditions, an untouched V0.6 holdout, a
 viability–competence dissociation, and a manuscript. The interactive laboratory is at
-**https://strangeloops.pages.dev**; the paper, figures and findings are reachable from `/paper`
+**https://strangeloops.quorly.dev**; the paper, figures and findings are reachable from `/paper`
 and `/findings`.
 
 ### Current paper
 
-> **Viability Is Not Competence: Self-Models, Epistemic Traps, and Consciousness Indicators in a
-> White-Box Agent**
+> **The Loop and the Floor: How Competence and Survival Split in a Self-Modeling Agent**
 
 `paper/main.pdf` and `paper/arxiv/main.pdf`. The manuscript reports 28,100 main-protocol
 episodes, 800 V0.1 corruption probes, an 8,700-episode untouched V0.6 holdout, 6,200 hardening
 episodes and 36,080 Experiment 1 episodes — **79,880 seeded episodes** in total (72,300
 confirmatory). It documents positive and negative results, including weak off-policy reliability
-discrimination (AUROC 0.43–0.59), the Gen 1–2 null resource result, and the V0.6.1
+discrimination (AUROC 0.43–0.59), the Gen 1–2 null resource result, and the V0.6
 viability–competence dissociation: a one-parameter safety floor matches or beats the loop on
 survival, while the loop retains fork, coherence, attribution and reversal capabilities.
 
@@ -308,11 +307,11 @@ from **Findings** and **Paper**.
 
 ## Publication and reproducibility
 
-- **Manuscript:** `paper/main.pdf` (20 pages, 5 figures); arXiv source `paper/arxiv/main.pdf`
-  (16 pages) and `paper/arxiv/arxiv-submission.zip`.
-- **Title:** *Viability Is Not Competence: Self-Models, Epistemic Traps, and Consciousness
-  Indicators in a White-Box Agent*.
-- **Paper page:** `/paper`; **findings:** `/findings`; **live lab:** https://strangeloops.pages.dev.
+- **Manuscript:** `paper/main.pdf` (20 pages, 6 figures); arXiv source `paper/arxiv/main.pdf`
+  (17 pages) and `paper/arxiv/arxiv-submission.zip`.
+- **Title:** *The Loop and the Floor: How Competence and Survival Split in a Self-Modeling
+  Agent*.
+- **Paper page:** `/paper`; **findings:** `/findings`; **live lab:** https://strangeloops.quorly.dev.
 
 | Protocol | Cells | Seeds | Episodes |
 | --- | ---: | ---: | ---: |
@@ -327,7 +326,7 @@ from **Findings** and **Paper**.
 | Experiment 1 calibration/pilot | | | 7,580 |
 | **Total episodes run** | | | **79,880** |
 
-- **Archived release:** [10.5281/zenodo.24371773](https://doi.org/10.5281/zenodo.24371773)
+- **Archived release:** [10.5281/zenodo.24371772](https://doi.org/10.5281/zenodo.24371772)
   (concept DOI: [10.5281/zenodo.24371772](https://doi.org/10.5281/zenodo.24371772)).
 - The repository is **public** at https://github.com/anandjayakumar/strange-loop-lab.
 - `research/SHA256SUMS.txt` and `research/MANIFEST.json` record checksums and exact runtime /
@@ -344,10 +343,10 @@ If you use the software, cite the archived release:
 ```bibtex
 @software{jayakumar_strange_loop_lab_2026,
   author       = {Jayakumar, Anand},
-  title        = {Viability Is Not Competence: Self-Models, Epistemic Traps, and Consciousness Indicators in a White-Box Agent},
-  version      = {0.6.1},
+  title        = {The Loop and the Floor: How Competence and Survival Split in a Self-Modeling Agent},
+  version      = {0.6.2},
   year         = {2026},
-  doi          = {10.5281/zenodo.24371773},
+  doi          = {10.5281/zenodo.24371772},
   url          = {https://github.com/anandjayakumar/strange-loop-lab}
 }
 ```
