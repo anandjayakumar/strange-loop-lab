@@ -4,11 +4,13 @@ In 1979, the cognitive scientist Douglas Hofstadter published *Gödel, Escher, B
 
 More recently, a coalition of twenty leading neuroscientists, philosophers, and AI researchers (including Patrick Butlin, Robert Long, Yoshua Bengio, David Chalmers, and Stephen Fleming) published a framework (preprint 2023; *Trends in Cognitive Sciences*, 2025) asking how we could ever test for consciousness-linked properties in artificial systems. Their answer: look past chatbots that merely *say* they are self-aware and toward specific **computational mechanisms**—like top-down predictive models, metacognitive monitors that distinguish internal knowledge from sensory static, and attention schemas that track how the mind focuses.
 
-We set out to test both ideas directly. 
+We set out to test two claims that are usually run together: that a self-model buys useful capabilities, and that those capabilities keep the organism alive. In our sandbox they come apart.
 
-We built **Strange Loop Lab** as a completely transparent, "white-box" digital organism living in a 2D survival world. A massive, inscrutable Large Language Model would make it hard to tell genuine self-monitoring from clever text mimicry. Every thought, belief, error, and confidence score inside the organism’s brain is a simple, readable mathematical equation. And to keep ourselves honest, we ran every experiment across 100 identical parallel universes (random seeds), trying to break our own system across six evolutionary generations (**V0.1 through V0.6**).
+The result is a division of labor. A one-parameter safety floor—rest whenever estimated energy falls below a threshold—keeps the organism alive but leaves it behaviorally inert. The full strange loop solves epistemic forks, attributes sensor failures, absorbs glitches and detects reversals, but it survives fewer runs when the senses start lying. Only the loop plus the floor is both viable and competent: 100% survival, 90% fork solving, 0.431 attribution macro-F1 and 2-tick reversal detection. The loop buys competence. The floor buys viability.
 
-What we found was a series of lessons about why brains need self-models, how self-awareness creates its own psychological traps, and why even the smartest mind faces unavoidable trade-offs.
+We built **Strange Loop Lab** as a completely transparent, "white-box" digital organism living in a 2D survival world. A massive, inscrutable Large Language Model would make it hard to tell genuine self-monitoring from clever text mimicry. Every thought, belief, error, and confidence score inside the organism’s brain is a simple, readable mathematical equation. And to keep ourselves honest, we ran every experiment across 100 identical parallel universes (random seeds), across six generations (**V0.1 through V0.6**).
+
+The six generations below trace how we got there: a self-model that only matters when errors are costly, a meta-model that turns doubt into caution, a self-confirming trap that second-order probing escapes, and an integrated architecture whose mechanisms can be ablated one at a time. The epistemic trap is one step in that story—the clearest demonstration of what a self-model can do to itself—not the whole story. What it cannot do is keep the organism alive on its own.
 
 ---
 
